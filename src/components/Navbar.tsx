@@ -31,7 +31,7 @@ export function Navbar({ visible, onOpenReserve }: NavbarProps) {
 
   return (
     <header
-      className={`fixed top-0 inset-x-0 z-40 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+      className={`fixed top-0 inset-x-0 z-40 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
         visible
           ? "opacity-100 translate-y-0"
           : "opacity-0 -translate-y-2 pointer-events-none"

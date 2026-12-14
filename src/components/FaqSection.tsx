@@ -22,18 +22,23 @@ export function FaqSection({ onCopyEmail, onOpenReserve }: FaqSectionProps) {
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        gsap.from(".faq-row", {
-          opacity: 0,
-          y: 18,
-          duration: 0.5,
-          stagger: 0.06,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: ".faq-list",
-            start: "top 86%",
-            once: true,
-          },
-        });
+        gsap.fromTo(
+          ".faq-row",
+          { opacity: 0.01, y: 14 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.42,
+            stagger: 0.04,
+            ease: "power3.out",
+            clearProps: "opacity,transform",
+            scrollTrigger: {
+              trigger: ".faq-list",
+              start: "top 94%",
+              once: true,
+            },
+          }
+        );
       });
     }, sectionRef);
 

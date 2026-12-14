@@ -23,18 +23,23 @@ export function AmenitiesAndSanctuary() {
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        gsap.from(".amenity-row", {
-          opacity: 0,
-          y: 16,
-          duration: 0.45,
-          stagger: 0.05,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: ".amenities-list",
-            start: "top 86%",
-            once: true,
-          },
-        });
+        gsap.fromTo(
+          ".amenity-row",
+          { opacity: 0.01, y: 14 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.42,
+            stagger: 0.04,
+            ease: "power3.out",
+            clearProps: "opacity,transform",
+            scrollTrigger: {
+              trigger: ".amenities-list",
+              start: "top 94%",
+              once: true,
+            },
+          }
+        );
 
         if (sanctuaryCardRef.current) {
           gsap.fromTo(

@@ -83,6 +83,9 @@ export function AryanHotelClient() {
 
   const handleIntroComplete = useCallback(() => {
     setIntroDone(true);
+    requestAnimationFrame(() => {
+      ScrollTrigger.refresh();
+    });
   }, []);
 
   const showToast = useCallback((msg: string) => {

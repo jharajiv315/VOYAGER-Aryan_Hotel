@@ -43,7 +43,7 @@ export function HeroSection({
 
   const activeSlide = HERO_SLIDES[slideIdx];
 
-  // Improved GPU-Only Intro Animation (Zero Layout Shift, Silky Reference-2 Clip-Path Expansion)
+  // Silky Apple-Style Continuous Intro Choreography (Zero Snap, Overlapping Entrances)
   useEffect(() => {
     const prefersReduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
@@ -62,46 +62,38 @@ export function HeroSection({
 
     const isMobile = window.innerWidth < 640;
     const initialClip = isMobile
-      ? "inset(24% 12% 24% 12% round 24px)"
-      : "inset(24% 33% 24% 33% round 24px)";
+      ? "inset(18% 9% 18% 9% round 26px)"
+      : "inset(19% 30% 19% 30% round 28px)";
 
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline({
-        defaults: { ease: "expo.inOut" },
+      const tl = gsap.timeline();
+
+      gsap.set(frameRef.current, { clipPath: initialClip });
+      gsap.set(imgWrapRef.current, { scale: 1.09 });
+      gsap.set(watermarkRef.current, {
+        y: 44,
+        scale: 0.74,
+        opacity: 0.8,
       });
 
-      if (frameRef.current) {
-        gsap.set(frameRef.current, { clipPath: initialClip });
-      }
-      if (imgWrapRef.current) {
-        gsap.set(imgWrapRef.current, { scale: 1.14 });
-      }
-      if (watermarkRef.current) {
-        gsap.set(watermarkRef.current, {
-          y: 28,
-          scale: 0.82,
-          opacity: 0.9,
-        });
-      }
-
+      // Continuous fluid expansion (starts gently with zero abrupt pause)
       tl.to(
         frameRef.current,
         {
           clipPath: "inset(0% 0% 0% 0% round 26px)",
-          duration: 1.1,
-          delay: 0.22,
+          duration: 1.25,
+          ease: "power3.inOut",
         },
-        0
+        0.04
       )
         .to(
           imgWrapRef.current,
           {
             scale: 1,
-            duration: 1.25,
-            ease: "power3.out",
-            delay: 0.22,
+            duration: 1.5,
+            ease: "power2.out",
           },
-          0
+          0.04
         )
         .to(
           watermarkRef.current,
@@ -109,86 +101,106 @@ export function HeroSection({
             y: 0,
             scale: 1,
             opacity: 1,
-            duration: 1.15,
+            duration: 1.35,
             ease: "power3.out",
-            delay: 0.25,
           },
-          0
+          0.08
         )
+        // Overlap navbar + hero copy smoothly before frame finishes expanding
         .call(
           () => {
             setCopyVisible(true);
             onIntroComplete();
           },
           undefined,
-          0.95
+          0.72
         );
     }, sectionRef);
 
     return () => ctx.revert();
   }, [onIntroComplete]);
 
-  // Apple-like Continuous 2D Scroll-Scrubbed Depth Settle on Hero & Intro
+  // Continuous 2D Scroll-Scrubbed Depth Settle (Never hides copy at scrollY = 0)
   useEffect(() => {
     if (!copyVisible) return;
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         if (frameRef.current) {
-          gsap.to(frameRef.current, {
-            scale: 0.955,
-            borderRadius: "36px",
-            ease: "none",
-            scrollTrigger: {
-              trigger: sectionRef.current,
-              start: "top top",
-              end: "68% top",
-              scrub: 0.75,
-            },
-          });
+          gsap.fromTo(
+            frameRef.current,
+            { scale: 1, borderRadius: "26px" },
+            {
+              scale: 0.96,
+              borderRadius: "34px",
+              ease: "none",
+              immediateRender: false,
+              scrollTrigger: {
+                trigger: sectionRef.current,
+                start: "20px top",
+                end: "70% top",
+                scrub: 0.8,
+              },
+            }
+          );
         }
         if (imgWrapRef.current) {
-          gsap.to(imgWrapRef.current, {
-            yPercent: 10,
-            ease: "none",
-            scrollTrigger: {
-              trigger: sectionRef.current,
-              start: "top top",
-              end: "75% top",
-              scrub: 0.75,
-            },
-          });
+          gsap.fromTo(
+            imgWrapRef.current,
+            { yPercent: 0 },
+            {
+              yPercent: 9,
+              ease: "none",
+              immediateRender: false,
+              scrollTrigger: {
+                trigger: sectionRef.current,
+                start: "20px top",
+                end: "75% top",
+                scrub: 0.8,
+              },
+            }
+          );
         }
         if (watermarkRef.current) {
-          gsap.to(watermarkRef.current, {
-            yPercent: -16,
-            opacity: 0.15,
-            ease: "none",
-            scrollTrigger: {
-              trigger: sectionRef.current,
-              start: "top top",
-              end: "55% top",
-              scrub: 0.75,
-            },
-          });
+          gsap.fromTo(
+            watermarkRef.current,
+            { yPercent: 0, opacity: 1 },
+            {
+              yPercent: -16,
+              opacity: 0.15,
+              ease: "none",
+              immediateRender: false,
+              scrollTrigger: {
+                trigger: sectionRef.current,
+                start: "20px top",
+                end: "55% top",
+                scrub: 0.8,
+              },
+            }
+          );
         }
         if (heroCopyRef.current) {
-          gsap.to(heroCopyRef.current, {
-            y: -20,
-            opacity: 0.15,
-            ease: "none",
-            scrollTrigger: {
-              trigger: sectionRef.current,
-              start: "top top",
-              end: "48% top",
-              scrub: 0.75,
-            },
-          });
+          gsap.fromTo(
+            heroCopyRef.current,
+            { y: 0, opacity: 1 },
+            {
+              y: -20,
+              opacity: 0.12,
+              ease: "none",
+              immediateRender: false,
+              scrollTrigger: {
+                trigger: sectionRef.current,
+                start: "30px top",
+                end: "48% top",
+                scrub: 0.8,
+              },
+            }
+          );
         }
         if (introBlockRef.current) {
           gsap.fromTo(
             introBlockRef.current,
-            { y: 26, opacity: 0.55 },
+            { y: 24, opacity: 0.65 },
             {
               y: 0,
               opacity: 1,
@@ -196,8 +208,8 @@ export function HeroSection({
               scrollTrigger: {
                 trigger: introBlockRef.current,
                 start: "top 92%",
-                end: "top 45%",
-                scrub: 0.65,
+                end: "top 48%",
+                scrub: 0.7,
               },
             }
           );
@@ -220,8 +232,8 @@ export function HeroSection({
       <div className="flex min-h-[92vh] sm:min-h-[96vh] w-full items-center justify-center p-2.5 sm:p-4">
         <div
           ref={frameRef}
-          style={{ clipPath: "inset(24% 33% 24% 33% round 24px)" }}
-          className="relative h-[88vh] sm:h-[92vh] w-full overflow-hidden rounded-[22px] sm:rounded-[28px] bg-[#0E1012] shadow-elevated will-change-[transform,clip-path]"
+          style={{ clipPath: "inset(19% 30% 19% 30% round 28px)" }}
+          className="relative h-[88vh] sm:h-[92vh] w-full overflow-hidden rounded-[22px] sm:rounded-[26px] bg-[#0E1012] shadow-elevated will-change-[transform,clip-path]"
         >
           {/* Architectural Background Photography */}
           <div
@@ -247,10 +259,10 @@ export function HeroSection({
             ))}
           </div>
 
-          {/* Crisp Atmospheric Scrim */}
+          {/* Balanced Atmospheric Scrim for Crisp Text Legibility */}
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-b from-[#0E1012]/45 via-[#0E1012]/15 to-[#0E1012]/80"
+            className="absolute inset-0 bg-gradient-to-b from-[#0E1012]/40 via-[#0E1012]/15 to-[#0E1012]/85"
           />
 
           {/* Reference-2 Signature Oversized Watermark Behind Horizon */}
@@ -259,62 +271,42 @@ export function HeroSection({
             aria-hidden="true"
             className="pointer-events-none select-none absolute inset-x-0 top-[14%] sm:top-[12%] flex justify-center will-change-transform"
           >
-            <span className="text-[clamp(4.5rem,17vw,14rem)] font-semibold tracking-[-0.045em] leading-none text-white/[0.16]">
+            <span className="font-display text-[clamp(4.5rem,17vw,14rem)] font-semibold tracking-[-0.045em] leading-none text-white/[0.16]">
               Aryan
             </span>
           </div>
 
-          {/* Foreground Bottom Hero Copy & Controls */}
+          {/* Foreground Bottom Hero Copy & Controls (Transitions.dev Staggered Texts Reveal) */}
           <div
             ref={heroCopyRef}
-            className={`relative z-10 flex h-full flex-col justify-end p-6 sm:p-10 lg:p-14 transition-opacity duration-500 will-change-transform ${
-              copyVisible
-                ? "opacity-100"
-                : "opacity-0 pointer-events-none"
-            }`}
+            className="relative z-10 flex h-full flex-col justify-end p-6 sm:p-10 lg:p-14 will-change-transform"
           >
-            <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+            <div
+              className={`t-stagger flex flex-col lg:flex-row lg:items-end justify-between gap-6 ${
+                copyVisible ? "is-shown" : "pointer-events-none"
+              }`}
+            >
               <div className="max-w-2xl">
-                <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-white/75 mb-3">
+                <p className="t-stagger-line t-stagger-line--1 text-[11px] font-medium uppercase tracking-[0.16em] text-white/80 mb-3">
                   42 Mercer Avenue &middot; {activeSlide.caption}
                 </p>
 
-                <GeneratedBlock
-                  trigger="mount"
-                  active={copyVisible}
-                  style={
-                    {
-                      "--tig-line": "rgba(255, 255, 255, 0.55)",
-                      "--tig-strong": "rgba(255, 255, 255, 0.96)",
-                    } as React.CSSProperties
-                  }
-                  options={{
-                    variant: "text",
-                    duration: 1950,
-                    fadeDelay: 80,
-                    fade: 110,
-                    fadeStagger: 35,
-                    fadeBy: "character",
-                    particles: true,
-                  }}
-                >
-                  <h1 className="traced-heading text-3xl sm:text-5xl lg:text-[58px] font-medium tracking-[-0.035em] leading-[1.06] text-white">
-                    {slideIdx === 0 ? (
-                      <>
-                        Find Your{" "}
-                        <span className="font-editorial italic font-normal text-[1.08em] tracking-[-0.02em]">
-                          Quiet Stay
-                        </span>{" "}
-                        at Aryan Hotel.
-                      </>
-                    ) : (
-                      activeSlide.headline
-                    )}
-                  </h1>
-                </GeneratedBlock>
+                <h1 className="t-stagger-line t-stagger-line--2 font-display text-3xl sm:text-5xl lg:text-[58px] font-medium tracking-[-0.035em] leading-[1.06] text-white">
+                  {slideIdx === 0 ? (
+                    <>
+                      Find Your{" "}
+                      <span className="font-editorial italic font-normal text-[1.08em] tracking-[-0.02em]">
+                        Quiet Stay
+                      </span>{" "}
+                      at Aryan Hotel.
+                    </>
+                  ) : (
+                    activeSlide.headline
+                  )}
+                </h1>
               </div>
 
-              <div className="flex flex-wrap items-center gap-3">
+              <div className="t-stagger-line t-stagger-line--3 flex flex-wrap items-center gap-3">
                 <LearnMoreButton
                   label="Explore Rooms"
                   href="#rooms"

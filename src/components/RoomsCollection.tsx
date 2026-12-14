@@ -93,18 +93,23 @@ export function RoomsCollection({
           );
         }
 
-        gsap.from(".room-thumb-item", {
-          opacity: 0,
-          y: 16,
-          duration: 0.55,
-          stagger: 0.06,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: ".room-thumb-grid",
-            start: "top 90%",
-            once: true,
-          },
-        });
+        gsap.fromTo(
+          ".room-thumb-item",
+          { opacity: 0.01, y: 14 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.45,
+            stagger: 0.04,
+            ease: "power3.out",
+            clearProps: "opacity,transform",
+            scrollTrigger: {
+              trigger: ".room-thumb-grid",
+              start: "top 95%",
+              once: true,
+            },
+          }
+        );
       });
     }, sectionRef);
 
