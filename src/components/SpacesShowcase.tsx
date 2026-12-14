@@ -13,18 +13,18 @@ const ARC_CARDS = [
     title: "Oak Suite Corner",
     meta: "Floors 2–4",
     image: "/images/story-1.jpg",
-    baseY: 28,
-    baseRotate: -4.5,
-    clusterX: 160,
+    baseY: 32,
+    baseRotate: -5.5,
+    clusterX: 210,
   },
   {
     id: "arc-2",
     title: "Deluxe King",
     meta: "34 m² · Courtyard",
     image: "/images/room-deluxe.jpg",
-    baseY: 10,
-    baseRotate: -2.2,
-    clusterX: 75,
+    baseY: 12,
+    baseRotate: -2.6,
+    clusterX: 105,
   },
   {
     id: "arc-3",
@@ -40,38 +40,77 @@ const ARC_CARDS = [
     title: "Corner Soaking Tub",
     meta: "72 m² · Skyline",
     image: "/images/room-corner.jpg",
-    baseY: 10,
-    baseRotate: 2.2,
-    clusterX: -75,
+    baseY: 12,
+    baseRotate: 2.6,
+    clusterX: -105,
   },
   {
     id: "arc-5",
     title: "Basalt Lap Pool",
     meta: "Level B1 · 28°C",
     image: "/images/sanctuary-pool.jpg",
-    baseY: 28,
-    baseRotate: 4.5,
-    clusterX: -160,
+    baseY: 32,
+    baseRotate: 5.5,
+    clusterX: -210,
   },
 ];
 
 export function SpacesShowcase() {
   const rootRef = useRef<HTMLDivElement | null>(null);
+  const leftCardRef = useRef<HTMLDivElement | null>(null);
+  const rightColRef = useRef<HTMLDivElement | null>(null);
   const leftMediaRef = useRef<HTMLDivElement | null>(null);
   const rightTopRef = useRef<HTMLDivElement | null>(null);
   const rightBotRef = useRef<HTMLDivElement | null>(null);
+  const arcHeaderRef = useRef<HTMLDivElement | null>(null);
   const arcTrackRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
+        // Opposing Card Drift + Inner Photo Parallax
+        if (leftCardRef.current) {
+          gsap.fromTo(
+            leftCardRef.current,
+            { y: 36 },
+            {
+              y: -18,
+              ease: "none",
+              scrollTrigger: {
+                trigger: "#spaces",
+                start: "top bottom",
+                end: "bottom top",
+                scrub: true,
+              },
+            }
+          );
+        }
+
+        if (rightColRef.current) {
+          gsap.fromTo(
+            rightColRef.current,
+            { y: 56 },
+            {
+              y: -26,
+              ease: "none",
+              scrollTrigger: {
+                trigger: "#spaces",
+                start: "top bottom",
+                end: "bottom top",
+                scrub: true,
+              },
+            }
+          );
+        }
+
         if (leftMediaRef.current) {
           gsap.fromTo(
             leftMediaRef.current,
-            { yPercent: -5 },
+            { yPercent: -7, scale: 1.08 },
             {
-              yPercent: 5,
+              yPercent: 7,
+              scale: 1.01,
               ease: "none",
               scrollTrigger: {
                 trigger: "#spaces",
@@ -86,9 +125,10 @@ export function SpacesShowcase() {
         if (rightTopRef.current) {
           gsap.fromTo(
             rightTopRef.current,
-            { yPercent: 5 },
+            { yPercent: 6, scale: 1.06 },
             {
-              yPercent: -5,
+              yPercent: -6,
+              scale: 1,
               ease: "none",
               scrollTrigger: {
                 trigger: "#spaces",
@@ -103,9 +143,10 @@ export function SpacesShowcase() {
         if (rightBotRef.current) {
           gsap.fromTo(
             rightBotRef.current,
-            { yPercent: 4 },
+            { yPercent: 5, scale: 1.06 },
             {
-              yPercent: -4,
+              yPercent: -5,
+              scale: 1,
               ease: "none",
               scrollTrigger: {
                 trigger: "#spaces",
@@ -117,6 +158,7 @@ export function SpacesShowcase() {
           );
         }
 
+        // Apple Sticky Dwell + Scrubbed 2D Arc Fan-Out Chapter (/lets-scroll)
         mm.add("(min-width: 768px)", () => {
           const cards = gsap.utils.toArray<HTMLElement>(".arc-card");
           const arcTl = gsap.timeline({
@@ -128,6 +170,15 @@ export function SpacesShowcase() {
             },
           });
 
+          if (arcHeaderRef.current) {
+            arcTl.fromTo(
+              arcHeaderRef.current,
+              { y: 28, opacity: 0.3 },
+              { y: 0, opacity: 1, ease: "power2.out", duration: 0.4 },
+              0
+            );
+          }
+
           cards.forEach((card, idx) => {
             const item = ARC_CARDS[idx];
             if (!item) return;
@@ -135,10 +186,10 @@ export function SpacesShowcase() {
               card,
               {
                 x: item.clusterX,
-                y: item.baseY + 46,
+                y: item.baseY + 80,
                 rotate: 0,
-                scale: 0.92,
-                opacity: 0.72,
+                scale: 0.85,
+                opacity: 0.5,
               },
               {
                 x: 0,
@@ -147,7 +198,7 @@ export function SpacesShowcase() {
                 scale: 1,
                 opacity: 1,
                 ease: "power2.out",
-                duration: 0.65,
+                duration: 0.6,
               },
               0
             );
@@ -156,13 +207,13 @@ export function SpacesShowcase() {
           if (arcTrackRef.current) {
             arcTl.fromTo(
               arcTrackRef.current,
-              { xPercent: 1.5 },
+              { xPercent: 3.5 },
               {
-                xPercent: -1.5,
+                xPercent: -3.5,
                 ease: "none",
-                duration: 0.35,
+                duration: 0.4,
               },
-              0.65
+              0.6
             );
           }
         });
@@ -196,8 +247,11 @@ export function SpacesShowcase() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-            <div className="group lg:col-span-7 relative h-[360px] sm:h-[520px] overflow-hidden rounded-[24px] bg-[#F5F5F7] shadow-soft transition-shadow duration-500 hover:shadow-elevated">
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 items-start">
+            <div
+              ref={leftCardRef}
+              className="group lg:col-span-7 relative h-[360px] sm:h-[520px] overflow-hidden rounded-[24px] bg-[#F5F5F7] shadow-soft transition-shadow duration-500 hover:shadow-elevated will-change-transform"
+            >
               <div
                 ref={leftMediaRef}
                 className="absolute -inset-y-8 inset-x-0 will-change-transform"
@@ -226,7 +280,10 @@ export function SpacesShowcase() {
               </div>
             </div>
 
-            <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
+            <div
+              ref={rightColRef}
+              className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4 will-change-transform"
+            >
               <div className="group relative h-[240px] sm:h-[252px] overflow-hidden rounded-[24px] bg-[#F5F5F7] shadow-soft transition-shadow duration-500 hover:shadow-elevated">
                 <div
                   ref={rightTopRef}
@@ -285,10 +342,13 @@ export function SpacesShowcase() {
         </div>
       </section>
 
-      {/* Sticky Dwell Runway + 2D Fanned Arc Gallery */}
-      <section className="arc-runway relative bg-white lg:min-h-[120vh] py-16 lg:py-20">
-        <div className="lg:sticky lg:top-16 overflow-x-clip py-8 sm:py-10">
-          <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12 text-center">
+      {/* Apple Sticky Dwell Walkthrough + Scrubbed 2D Fanned Arc */}
+      <section className="arc-runway relative bg-white lg:min-h-[160vh] py-16 lg:py-24">
+        <div className="lg:sticky lg:top-16 overflow-x-clip py-8 sm:py-12">
+          <div
+            ref={arcHeaderRef}
+            className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12 text-center will-change-transform"
+          >
             <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#787F8A]">
               Inside Aryan Hotel
             </p>

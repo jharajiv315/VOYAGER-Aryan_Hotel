@@ -43,15 +43,16 @@ export function AmenitiesAndSanctuary() {
         if (sanctuaryCardRef.current) {
           gsap.fromTo(
             sanctuaryCardRef.current,
-            { scale: 0.96, opacity: 0.85 },
+            { scale: 0.92, y: 44, opacity: 0.45 },
             {
               scale: 1,
+              y: 0,
               opacity: 1,
               ease: "none",
               scrollTrigger: {
                 trigger: "#sanctuary",
-                start: "top 90%",
-                end: "top 38%",
+                start: "top 92%",
+                end: "top 36%",
                 scrub: true,
               },
             }
@@ -61,10 +62,10 @@ export function AmenitiesAndSanctuary() {
         if (poolBgRef.current) {
           gsap.fromTo(
             poolBgRef.current,
-            { scale: 1.09, yPercent: -4 },
+            { scale: 1.15, yPercent: -6 },
             {
-              scale: 1.01,
-              yPercent: 4,
+              scale: 1.0,
+              yPercent: 6,
               ease: "none",
               scrollTrigger: {
                 trigger: "#sanctuary",

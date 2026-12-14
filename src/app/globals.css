@@ -148,11 +148,13 @@ h1, h2, h3 {
 @keyframes roomSwapIn {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(10px);
+    filter: blur(2px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
+    filter: blur(0);
   }
 }
 
@@ -598,16 +600,20 @@ h1, h2, h3 {
   overflow: hidden;
   opacity: 0;
   transform: translateY(-6px);
+  filter: blur(2px);
   transition:
     opacity 180ms var(--acc-ease),
-    transform 180ms var(--acc-ease);
+    transform 180ms var(--acc-ease),
+    filter 180ms var(--acc-ease);
 }
 .t-acc[data-open="true"] .t-acc-panel-inner {
   opacity: 1;
   transform: translateY(0);
+  filter: blur(0);
   transition:
     opacity var(--acc-expand) var(--acc-ease) 40ms,
-    transform var(--acc-expand) var(--acc-ease) 40ms;
+    transform var(--acc-expand) var(--acc-ease) 40ms,
+    filter var(--acc-expand) var(--acc-ease) 40ms;
 }
 .t-acc-chevron {
   display: inline-flex;

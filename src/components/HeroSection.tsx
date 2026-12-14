@@ -8,6 +8,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { HERO_SLIDES } from "@/data/hotel";
 import { LearnMoreButton } from "./LearnMoreLink";
 import { BookingDock } from "./BookingDock";
+import { GeneratedBlock } from "./GenerateEffects";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -75,24 +76,7 @@ export function HeroSection({
             scrollFrameRef.current,
             { scale: 1 },
             {
-              scale: 0.97,
-              ease: "none",
-              immediateRender: false,
-              scrollTrigger: {
-                trigger: sectionRef.current,
-                start: "20px top",
-                end: "70% top",
-                scrub: true,
-              },
-            }
-          );
-        }
-        if (scrollImgRef.current) {
-          gsap.fromTo(
-            scrollImgRef.current,
-            { yPercent: 0 },
-            {
-              yPercent: 8,
+              scale: 0.94,
               ease: "none",
               immediateRender: false,
               scrollTrigger: {
@@ -104,19 +88,37 @@ export function HeroSection({
             }
           );
         }
-        if (scrollMarkRef.current) {
+        if (scrollImgRef.current) {
           gsap.fromTo(
-            scrollMarkRef.current,
-            { yPercent: 0, opacity: 1 },
+            scrollImgRef.current,
+            { yPercent: 0, scale: 1 },
             {
-              yPercent: -14,
-              opacity: 0.15,
+              yPercent: 12,
+              scale: 1.05,
               ease: "none",
               immediateRender: false,
               scrollTrigger: {
                 trigger: sectionRef.current,
                 start: "20px top",
-                end: "55% top",
+                end: "80% top",
+                scrub: true,
+              },
+            }
+          );
+        }
+        if (scrollMarkRef.current) {
+          gsap.fromTo(
+            scrollMarkRef.current,
+            { yPercent: 0, opacity: 1 },
+            {
+              yPercent: -22,
+              opacity: 0.08,
+              ease: "none",
+              immediateRender: false,
+              scrollTrigger: {
+                trigger: sectionRef.current,
+                start: "20px top",
+                end: "60% top",
                 scrub: true,
               },
             }
@@ -127,14 +129,14 @@ export function HeroSection({
             heroCopyRef.current,
             { y: 0, opacity: 1 },
             {
-              y: -16,
-              opacity: 0.15,
+              y: -24,
+              opacity: 0,
               ease: "none",
               immediateRender: false,
               scrollTrigger: {
                 trigger: sectionRef.current,
                 start: "30px top",
-                end: "48% top",
+                end: "45% top",
                 scrub: true,
               },
             }
@@ -143,7 +145,7 @@ export function HeroSection({
         if (introBlockRef.current) {
           gsap.fromTo(
             introBlockRef.current,
-            { y: 18, opacity: 0.85 },
+            { y: 36, opacity: 0.4 },
             {
               y: 0,
               opacity: 1,
@@ -151,7 +153,7 @@ export function HeroSection({
               scrollTrigger: {
                 trigger: introBlockRef.current,
                 start: "top 95%",
-                end: "top 60%",
+                end: "top 50%",
                 scrub: true,
               },
             }
@@ -287,13 +289,26 @@ export function HeroSection({
       >
         <div className="grid grid-cols-1 gap-6 sm:gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-6">
-            <h2 className="font-display text-[clamp(1.75rem,6vw,2.75rem)] font-medium tracking-[-0.035em] leading-[1.1] text-[#111315] max-w-[19ch]">
-              Sixty-four quiet rooms for{" "}
-              <span className="font-editorial italic font-normal text-[1.08em] tracking-[-0.015em]">
-                unhurried
-              </span>{" "}
-              city stays.
-            </h2>
+            <GeneratedBlock
+              trigger="visible"
+              options={{
+                variant: "text",
+                duration: 1650,
+                fadeDelay: 60,
+                fade: 90,
+                fadeStagger: 45,
+                fadeBy: "word",
+                particles: true,
+              }}
+            >
+              <h2 className="traced-heading font-display text-[clamp(1.75rem,6vw,2.75rem)] font-medium tracking-[-0.035em] leading-[1.1] text-[#111315] max-w-[19ch]">
+                Sixty-four quiet rooms for{" "}
+                <span className="font-editorial italic font-normal text-[1.08em] tracking-[-0.015em]">
+                  unhurried
+                </span>{" "}
+                city stays.
+              </h2>
+            </GeneratedBlock>
           </div>
 
           <div className="lg:col-span-6 flex flex-col gap-3.5 sm:gap-4 lg:pb-1">

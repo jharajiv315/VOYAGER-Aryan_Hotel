@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Copy } from "lucide-react";
 import { FAQS } from "@/data/hotel";
+import { GeneratedBlock } from "./GenerateEffects";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -57,15 +58,28 @@ export function FaqSection({ onCopyEmail, onOpenReserve }: FaqSectionProps) {
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Left Sticky Header + Concierge Card */}
           <div className="lg:col-span-5 lg:sticky lg:top-28 lg:self-start">
-            <h2 className="text-3xl sm:text-5xl font-medium tracking-[-0.03em] leading-[1.08] text-[#111315]">
-              Got Questions?
-              <br />
-              We&apos;re Here{" "}
-              <span className="font-editorial italic font-normal text-[1.12em] tracking-[-0.015em]">
-                to Help
-              </span>
-              .
-            </h2>
+            <GeneratedBlock
+              trigger="visible"
+              options={{
+                variant: "text",
+                duration: 1650,
+                fadeDelay: 60,
+                fade: 90,
+                fadeStagger: 45,
+                fadeBy: "word",
+                particles: true,
+              }}
+            >
+              <h2 className="traced-heading text-3xl sm:text-5xl font-medium tracking-[-0.03em] leading-[1.08] text-[#111315]">
+                Got Questions?
+                <br />
+                We&apos;re Here{" "}
+                <span className="font-editorial italic font-normal text-[1.12em] tracking-[-0.015em]">
+                  to Help
+                </span>
+                .
+              </h2>
+            </GeneratedBlock>
 
             <p className="mt-4 text-sm sm:text-base leading-relaxed text-[#5E646E] max-w-[38ch]">
               Everything you need to know before arrival, from check-in hours to
