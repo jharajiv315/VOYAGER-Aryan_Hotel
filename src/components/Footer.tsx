@@ -1,7 +1,11 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import Image from "next/image";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+gsap.registerPlugin(ScrollTrigger);
 
 interface FooterProps {
   onOpenReserve: () => void;
@@ -9,8 +13,39 @@ interface FooterProps {
 }
 
 export function Footer({ onOpenReserve, onCopyEmail }: FooterProps) {
+  const footerRef = useRef<HTMLElement | null>(null);
+  const wordmarkRef = useRef<HTMLSpanElement | null>(null);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      const mm = gsap.matchMedia();
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        if (wordmarkRef.current) {
+          gsap.fromTo(
+            wordmarkRef.current,
+            { y: 56, scale: 0.94, opacity: 0.15 },
+            {
+              y: 0,
+              scale: 1,
+              opacity: 1,
+              ease: "none",
+              scrollTrigger: {
+                trigger: footerRef.current,
+                start: "top 78%",
+                end: "bottom bottom",
+                scrub: 0.85,
+              },
+            }
+          );
+        }
+      });
+    }, footerRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <footer className="px-2.5 sm:px-4 pb-2.5 sm:pb-4 bg-white">
+    <footer ref={footerRef} className="px-2.5 sm:px-4 pb-2.5 sm:pb-4 bg-white">
       <div className="relative overflow-hidden rounded-[24px] sm:rounded-[32px] bg-[#0E1012] text-white pt-16 sm:pt-24 pb-8 px-6 sm:px-12 lg:px-16">
         <div className="mx-auto max-w-[1280px]">
           {/* Reference-2 Top CTA Headline */}
@@ -129,12 +164,15 @@ export function Footer({ onOpenReserve, onCopyEmail }: FooterProps) {
             </div>
           </div>
 
-          {/* Reference-2 Giant Full-Width Closing Wordmark */}
+          {/* Reference-2 Giant Full-Width Closing Wordmark with Scrubbed Rise */}
           <div
             aria-hidden="true"
             className="select-none pt-4 pb-2 text-center overflow-hidden"
           >
-            <span className="block text-[clamp(4.5rem,20vw,16.5rem)] font-semibold leading-[0.82] tracking-[-0.05em] text-white">
+            <span
+              ref={wordmarkRef}
+              className="block text-[clamp(4.5rem,20vw,16.5rem)] font-semibold leading-[0.82] tracking-[-0.05em] text-white will-change-transform"
+            >
               Aryan
             </span>
           </div>

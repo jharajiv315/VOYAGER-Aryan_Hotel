@@ -12,6 +12,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 export function AmenitiesAndSanctuary() {
   const rootRef = useRef<HTMLDivElement | null>(null);
+  const sanctuaryCardRef = useRef<HTMLDivElement | null>(null);
   const poolBgRef = useRef<HTMLDivElement | null>(null);
 
   const [tourOpen, setTourOpen] = useState(false);
@@ -35,18 +36,36 @@ export function AmenitiesAndSanctuary() {
           },
         });
 
+        if (sanctuaryCardRef.current) {
+          gsap.fromTo(
+            sanctuaryCardRef.current,
+            { clipPath: "inset(5% 4% 5% 4% round 34px)" },
+            {
+              clipPath: "inset(0% 0% 0% 0% round 28px)",
+              ease: "none",
+              scrollTrigger: {
+                trigger: "#sanctuary",
+                start: "top 88%",
+                end: "top 32%",
+                scrub: 0.85,
+              },
+            }
+          );
+        }
+
         if (poolBgRef.current) {
           gsap.fromTo(
             poolBgRef.current,
-            { scale: 1.07 },
+            { scale: 1.12, yPercent: -4 },
             {
-              scale: 1,
+              scale: 1.01,
+              yPercent: 4,
               ease: "none",
               scrollTrigger: {
                 trigger: "#sanctuary",
                 start: "top bottom",
                 end: "bottom top",
-                scrub: 0.8,
+                scrub: 0.85,
               },
             }
           );
@@ -85,7 +104,7 @@ export function AmenitiesAndSanctuary() {
       <section id="amenities" className="py-20 sm:py-28">
         <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-4">
+            <div className="lg:col-span-4 lg:sticky lg:top-28 lg:self-start">
               <GeneratedBlock
                 trigger="visible"
                 options={{ variant: "small-text", duration: 1200 }}
@@ -135,9 +154,12 @@ export function AmenitiesAndSanctuary() {
         </div>
       </section>
 
-      {/* Inset Rounded Sanctuary Showcase */}
+      {/* Inset Rounded Sanctuary Showcase with Scroll-Scrubbed Clip Reveal */}
       <section id="sanctuary" className="px-3 sm:px-6 pb-20 sm:pb-28">
-        <div className="group relative mx-auto max-w-[1360px] min-h-[460px] sm:min-h-[560px] overflow-hidden rounded-[24px] sm:rounded-[28px] bg-[#0E1012] flex items-end shadow-soft transition-shadow duration-500 hover:shadow-elevated">
+        <div
+          ref={sanctuaryCardRef}
+          className="group relative mx-auto max-w-[1360px] min-h-[460px] sm:min-h-[560px] overflow-hidden rounded-[24px] sm:rounded-[28px] bg-[#0E1012] flex items-end shadow-soft transition-shadow duration-500 hover:shadow-elevated will-change-[clip-path]"
+        >
           <div ref={poolBgRef} className="absolute inset-0 will-change-transform">
             <Image
               src="/images/sanctuary-pool.jpg"

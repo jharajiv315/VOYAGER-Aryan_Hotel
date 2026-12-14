@@ -38,6 +38,8 @@ export function HeroSection({
   const frameRef = useRef<HTMLDivElement | null>(null);
   const imgWrapRef = useRef<HTMLDivElement | null>(null);
   const watermarkRef = useRef<HTMLDivElement | null>(null);
+  const heroCopyRef = useRef<HTMLDivElement | null>(null);
+  const introBlockRef = useRef<HTMLDivElement | null>(null);
 
   const activeSlide = HERO_SLIDES[slideIdx];
 
@@ -126,7 +128,7 @@ export function HeroSection({
     return () => ctx.revert();
   }, [onIntroComplete]);
 
-  // Subtle 2D Scroll-Scrubbed Scale Settle on the Hero Frame
+  // Apple-like Continuous 2D Scroll-Scrubbed Depth Settle on Hero & Intro
   useEffect(() => {
     if (!copyVisible) return;
     const ctx = gsap.context(() => {
@@ -134,27 +136,71 @@ export function HeroSection({
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         if (frameRef.current) {
           gsap.to(frameRef.current, {
-            scale: 0.965,
+            scale: 0.955,
+            borderRadius: "36px",
             ease: "none",
             scrollTrigger: {
               trigger: sectionRef.current,
               start: "top top",
-              end: "70% top",
-              scrub: 0.7,
+              end: "68% top",
+              scrub: 0.75,
             },
           });
         }
         if (imgWrapRef.current) {
           gsap.to(imgWrapRef.current, {
-            yPercent: 8,
+            yPercent: 10,
             ease: "none",
             scrollTrigger: {
               trigger: sectionRef.current,
               start: "top top",
-              end: "bottom top",
-              scrub: 0.7,
+              end: "75% top",
+              scrub: 0.75,
             },
           });
+        }
+        if (watermarkRef.current) {
+          gsap.to(watermarkRef.current, {
+            yPercent: -16,
+            opacity: 0.15,
+            ease: "none",
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: "top top",
+              end: "55% top",
+              scrub: 0.75,
+            },
+          });
+        }
+        if (heroCopyRef.current) {
+          gsap.to(heroCopyRef.current, {
+            y: -20,
+            opacity: 0.15,
+            ease: "none",
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: "top top",
+              end: "48% top",
+              scrub: 0.75,
+            },
+          });
+        }
+        if (introBlockRef.current) {
+          gsap.fromTo(
+            introBlockRef.current,
+            { y: 26, opacity: 0.55 },
+            {
+              y: 0,
+              opacity: 1,
+              ease: "none",
+              scrollTrigger: {
+                trigger: introBlockRef.current,
+                start: "top 92%",
+                end: "top 45%",
+                scrub: 0.65,
+              },
+            }
+          );
         }
       });
     }, sectionRef);
@@ -220,7 +266,8 @@ export function HeroSection({
 
           {/* Foreground Bottom Hero Copy & Controls */}
           <div
-            className={`relative z-10 flex h-full flex-col justify-end p-6 sm:p-10 lg:p-14 transition-opacity duration-500 ${
+            ref={heroCopyRef}
+            className={`relative z-10 flex h-full flex-col justify-end p-6 sm:p-10 lg:p-14 transition-opacity duration-500 will-change-transform ${
               copyVisible
                 ? "opacity-100"
                 : "opacity-0 pointer-events-none"
@@ -298,7 +345,10 @@ export function HeroSection({
       </div>
 
       {/* Reference-2 Asymmetric Editorial Intro + Full-Width Apple Booking Pill Dock */}
-      <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12 pt-10 pb-16 sm:pt-14 sm:pb-20">
+      <div
+        ref={introBlockRef}
+        className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12 pt-10 pb-16 sm:pt-14 sm:pb-20 will-change-transform"
+      >
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-6">
             <GeneratedBlock

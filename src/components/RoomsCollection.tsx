@@ -42,6 +42,7 @@ export function RoomsCollection({
   const [activeIndex, setActiveIndex] = useState(0);
 
   const sectionRef = useRef<HTMLElement | null>(null);
+  const photoParallaxRef = useRef<HTMLDivElement | null>(null);
   const tabBarRef = useRef<HTMLDivElement | null>(null);
   const pillRef = useRef<HTMLSpanElement | null>(null);
   const tabRefs = useRef<Record<string, HTMLButtonElement | null>>({});
@@ -58,17 +59,39 @@ export function RoomsCollection({
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        gsap.from(".rooms-card-shell", {
-          opacity: 0,
-          y: 26,
-          duration: 0.75,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: ".rooms-card-shell",
-            start: "top 86%",
-            once: true,
-          },
-        });
+        gsap.fromTo(
+          ".rooms-card-shell",
+          { opacity: 0.6, y: 34, scale: 0.965 },
+          {
+            opacity: 1,
+            y: 0,
+            scale: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: ".rooms-card-shell",
+              start: "top 92%",
+              end: "top 42%",
+              scrub: 0.75,
+            },
+          }
+        );
+
+        if (photoParallaxRef.current) {
+          gsap.fromTo(
+            photoParallaxRef.current,
+            { yPercent: -5 },
+            {
+              yPercent: 5,
+              ease: "none",
+              scrollTrigger: {
+                trigger: ".rooms-card-shell",
+                start: "top bottom",
+                end: "bottom top",
+                scrub: 0.75,
+              },
+            }
+          );
+        }
 
         gsap.from(".room-thumb-item", {
           opacity: 0,
@@ -308,26 +331,31 @@ export function RoomsCollection({
               </div>
             </div>
 
-            {/* Right Rounded High-Resolution Photograph with Crossfade + Scale Settle */}
+            {/* Right Rounded High-Resolution Photograph with Scrubbed Parallax */}
             <div className="group lg:col-span-7 relative min-h-[300px] sm:min-h-[430px] lg:min-h-[490px] overflow-hidden rounded-[22px] bg-[#0E1012]">
-              {ROOMS.map((room) => (
-                <div
-                  key={room.id}
-                  className={`absolute inset-0 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                    room.id === activeRoom.id
-                      ? "opacity-100 scale-100"
-                      : "opacity-0 scale-[1.04] pointer-events-none"
-                  }`}
-                >
-                  <Image
-                    src={room.image}
-                    alt={`${room.name} interior at Aryan Hotel`}
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 56vw"
-                    className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
-                  />
-                </div>
-              ))}
+              <div
+                ref={photoParallaxRef}
+                className="absolute -inset-y-6 inset-x-0 will-change-transform"
+              >
+                {ROOMS.map((room) => (
+                  <div
+                    key={room.id}
+                    className={`absolute inset-0 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                      room.id === activeRoom.id
+                        ? "opacity-100 scale-100"
+                        : "opacity-0 scale-[1.04] pointer-events-none"
+                    }`}
+                  >
+                    <Image
+                      src={room.image}
+                      alt={`${room.name} interior at Aryan Hotel`}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 56vw"
+                      className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
+                    />
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
         </div>

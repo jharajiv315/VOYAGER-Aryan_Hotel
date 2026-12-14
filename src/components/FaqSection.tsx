@@ -1,9 +1,13 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Copy } from "lucide-react";
 import { FAQS } from "@/data/hotel";
 import { GeneratedBlock } from "./GenerateEffects";
+
+gsap.registerPlugin(ScrollTrigger);
 
 interface FaqSectionProps {
   onCopyEmail: () => void;
@@ -12,17 +16,40 @@ interface FaqSectionProps {
 
 export function FaqSection({ onCopyEmail, onOpenReserve }: FaqSectionProps) {
   const [openId, setOpenId] = useState<string | null>(FAQS[0].id);
+  const sectionRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      const mm = gsap.matchMedia();
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.from(".faq-row", {
+          opacity: 0,
+          y: 18,
+          duration: 0.5,
+          stagger: 0.06,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: ".faq-list",
+            start: "top 86%",
+            once: true,
+          },
+        });
+      });
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
 
   const toggle = (id: string) => {
     setOpenId((prev) => (prev === id ? null : id));
   };
 
   return (
-    <section id="faq" className="bg-white py-20 sm:py-28">
+    <section ref={sectionRef} id="faq" className="bg-white py-20 sm:py-28">
       <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Left Sticky Header + Concierge Card */}
-          <div className="lg:col-span-5">
+          <div className="lg:col-span-5 lg:sticky lg:top-28 lg:self-start">
             <GeneratedBlock
               trigger="visible"
               options={{
@@ -79,13 +106,13 @@ export function FaqSection({ onCopyEmail, onOpenReserve }: FaqSectionProps) {
           </div>
 
           {/* Right Transitions.dev Accordion */}
-          <div className="lg:col-span-7 divide-y divide-[#E6E8EB] border-y border-[#E6E8EB]">
+          <div className="faq-list lg:col-span-7 divide-y divide-[#E6E8EB] border-y border-[#E6E8EB]">
             {FAQS.map((item) => {
               const isOpen = openId === item.id;
               return (
                 <div
                   key={item.id}
-                  className="t-acc"
+                  className="t-acc faq-row"
                   data-open={isOpen ? "true" : "false"}
                 >
                   <button

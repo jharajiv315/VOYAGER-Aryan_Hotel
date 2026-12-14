@@ -301,6 +301,7 @@ export function ReservationModal({
         role="dialog"
         aria-modal="true"
         aria-label="Direct Reservation at Aryan Hotel"
+        data-lenis-prevent
         onClick={(e) => e.stopPropagation()}
         className={`t-modal relative w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-[24px] border border-[#E6E8EB] bg-white shadow-elevated ${
           isOpen ? "is-open" : ""

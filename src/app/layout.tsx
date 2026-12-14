@@ -6,6 +6,7 @@ import {
 } from "next/font/google";
 import "@/lib/ui-generation.css";
 import "@/lib/text-image-generation.css";
+import "lenis/dist/lenis.css";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -45,7 +46,7 @@ export default function RootLayout({
     <html
       lang="en"
       data-theme="light"
-      className={`${manrope.variable} ${dmSans.variable} ${instrumentSerif.variable} h-full scroll-smooth antialiased`}
+      className={`${manrope.variable} ${dmSans.variable} ${instrumentSerif.variable} h-full antialiased`}
     >
       <body className="min-h-full bg-[#FFFFFF] text-[#111315] font-sans selection:bg-[#111315]/10 selection:text-[#111315]">
         {children}
