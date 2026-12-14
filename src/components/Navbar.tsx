@@ -22,7 +22,7 @@ export function Navbar({ visible, onOpenReserve }: NavbarProps) {
 
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > window.innerHeight * 0.65);
+      setScrolled(window.scrollY > window.innerHeight * 0.55);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -35,19 +35,19 @@ export function Navbar({ visible, onOpenReserve }: NavbarProps) {
         visible
           ? "opacity-100 translate-y-0"
           : "opacity-0 -translate-y-2 pointer-events-none"
-      } ${scrolled ? "pt-3 px-4 sm:px-6" : "pt-6 px-6 sm:px-10"}`}
+      } ${scrolled ? "pt-3.5 px-4 sm:px-6" : "pt-6 px-5 sm:px-10"}`}
     >
       <div
-        className={`mx-auto flex max-w-[1360px] items-center justify-between transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        className={`mx-auto flex items-center justify-between transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           scrolled
-            ? "rounded-full border border-[#E6E8EB] bg-white/88 px-5 py-2.5 text-[#111315] shadow-soft backdrop-blur-md"
-            : "px-3 py-2 text-white"
+            ? "liquid-glass-nav max-w-[920px] rounded-full px-4 sm:px-5 py-2 text-[#111315]"
+            : "max-w-[1360px] rounded-full border border-transparent px-3 py-2 text-white"
         }`}
       >
         {/* Minimalist Dual-Type Wordmark */}
         <a
           href="#top"
-          className="group inline-flex items-baseline gap-1.5 text-base sm:text-[18px] tracking-[-0.03em] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111315] rounded-full px-1"
+          className="group inline-flex items-baseline gap-1.5 text-base sm:text-[18px] tracking-[-0.03em] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111315] rounded-full px-1.5 py-0.5"
         >
           <span className="font-semibold">Aryan</span>
           <span className="font-editorial italic text-[20px] sm:text-[22px] font-normal opacity-85 transition-opacity duration-200 group-hover:opacity-100">
@@ -55,19 +55,19 @@ export function Navbar({ visible, onOpenReserve }: NavbarProps) {
           </span>
         </a>
 
-        {/* Clean center navigation with underline-draw hover */}
+        {/* Clean Center Navigation with Translucent Pill Hover */}
         <nav
           aria-label="Primary navigation"
-          className="hidden md:flex items-center gap-7"
+          className="hidden md:flex items-center gap-1.5"
         >
           {NAV_LINKS.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className={`nav-link-underline text-xs font-medium tracking-[-0.01em] transition-colors duration-200 ${
+              className={`rounded-full px-3.5 py-1.5 text-xs font-medium tracking-[-0.01em] transition-all duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                 scrolled
-                  ? "text-[#5E646E] hover:text-[#111315]"
-                  : "text-white/80 hover:text-white"
+                  ? "text-[#2A2E35] hover:bg-[#111315]/[0.06] hover:text-[#111315]"
+                  : "text-white/85 hover:bg-white/15 hover:text-white"
               }`}
             >
               {item.label}
@@ -80,7 +80,7 @@ export function Navbar({ visible, onOpenReserve }: NavbarProps) {
           <button
             type="button"
             onClick={onOpenReserve}
-            className={`btn-sweep cursor-pointer rounded-full px-4 py-2 text-xs font-medium tracking-[-0.01em] ${
+            className={`btn-sweep cursor-pointer rounded-full px-4.5 py-2 text-xs font-medium tracking-[-0.01em] ${
               scrolled
                 ? "btn-sweep--dark"
                 : "btn-sweep--hero-light"
@@ -94,10 +94,10 @@ export function Navbar({ visible, onOpenReserve }: NavbarProps) {
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((o) => !o)}
-            className={`md:hidden cursor-pointer inline-flex h-9 w-9 items-center justify-center rounded-full border transition-colors ${
+            className={`md:hidden cursor-pointer inline-flex h-9 w-9 items-center justify-center rounded-full border transition-all duration-200 ${
               scrolled
-                ? "border-[#E6E8EB] text-[#111315] hover:bg-[#F5F5F7]"
-                : "border-white/25 text-white hover:bg-white/10"
+                ? "border-[#111315]/12 bg-white/50 text-[#111315] hover:bg-white/85"
+                : "border-white/25 bg-white/10 text-white backdrop-blur-md hover:bg-white/20"
             }`}
           >
             {mobileOpen ? (
@@ -109,23 +109,23 @@ export function Navbar({ visible, onOpenReserve }: NavbarProps) {
         </div>
       </div>
 
-      {/* Mobile Drawer */}
+      {/* Liquid Glass Mobile Drawer */}
       <div
-        className={`md:hidden overflow-hidden transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-          mobileOpen ? "max-h-80 opacity-100 mt-2" : "max-h-0 opacity-0"
+        className={`md:hidden mx-auto max-w-[920px] overflow-hidden transition-all duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          mobileOpen ? "max-h-80 opacity-100 mt-2.5" : "max-h-0 opacity-0"
         }`}
       >
         <nav
           aria-label="Mobile navigation"
-          className="rounded-2xl border border-[#E6E8EB] bg-white p-3 text-[#111315] shadow-elevated"
+          className="liquid-glass-panel rounded-3xl p-2.5 text-[#111315]"
         >
-          <ul className="flex flex-col divide-y divide-[#E6E8EB]">
+          <ul className="flex flex-col divide-y divide-[#111315]/[0.06]">
             {NAV_LINKS.map((item) => (
               <li key={item.href}>
                 <a
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
-                  className="block px-3 py-3 text-xs font-medium text-[#111315] hover:text-[#5E646E] transition-colors"
+                  className="block rounded-xl px-4 py-3 text-xs font-medium text-[#111315] hover:bg-[#111315]/[0.05] transition-colors"
                 >
                   {item.label}
                 </a>
