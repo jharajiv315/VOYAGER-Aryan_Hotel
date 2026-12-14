@@ -193,7 +193,7 @@ export function BookingDock({
                 : "hover:bg-[#F5F5F7]/75"
             }`}
           >
-            <span className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-[0.14em] text-[#8A9099] whitespace-nowrap">
+            <span className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.12em] text-[#787F8A] whitespace-nowrap">
               <Calendar className="h-3 w-3 shrink-0" aria-hidden="true" />
               <span>Check-In</span>
             </span>
@@ -204,7 +204,7 @@ export function BookingDock({
 
           {/* Subtle Hairline + Night Count Pill */}
           <div className="hidden lg:flex items-center justify-center px-1">
-            <span className="rounded-full bg-[#F5F5F7] px-2.5 py-1 text-[10px] font-mono text-[#5E646E] whitespace-nowrap tabular-nums">
+            <span className="rounded-full bg-[#F5F5F7] px-2.5 py-1 text-[11px] font-medium text-[#5E646E] whitespace-nowrap tabular-nums">
               {nightCount} {nightCount === 1 ? "night" : "nights"}
             </span>
           </div>
@@ -224,7 +224,7 @@ export function BookingDock({
                 : "hover:bg-[#F5F5F7]/75"
             }`}
           >
-            <span className="flex items-center justify-between gap-2 text-[10px] font-mono uppercase tracking-[0.14em] text-[#8A9099] whitespace-nowrap">
+            <span className="flex items-center justify-between gap-2 text-[11px] font-medium uppercase tracking-[0.12em] text-[#787F8A] whitespace-nowrap">
               <span className="inline-flex items-center gap-1.5">
                 <Calendar className="h-3 w-3 shrink-0" aria-hidden="true" />
                 <span>Check-Out</span>
@@ -244,7 +244,7 @@ export function BookingDock({
           {/* Guests Stepper */}
           <div className="flex-1 flex items-center justify-between gap-4 rounded-2xl lg:rounded-full px-5 py-3 hover:bg-[#F5F5F7]/50 transition-colors">
             <div>
-              <span className="flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-[0.14em] text-[#8A9099] whitespace-nowrap">
+              <span className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.12em] text-[#787F8A] whitespace-nowrap">
                 <Users className="h-3 w-3 shrink-0" aria-hidden="true" />
                 <span>Guests</span>
               </span>
@@ -363,7 +363,7 @@ export function BookingDock({
             {monthLabel}
           </p>
 
-          <div className="mt-3 grid grid-cols-7 text-center text-[10px] font-mono uppercase text-[#8A9099]">
+          <div className="mt-3 grid grid-cols-7 text-center text-[11px] font-medium uppercase tracking-[0.06em] text-[#787F8A]">
             {WEEKDAYS.map((w) => (
               <span key={w} className="py-1.5">
                 {w}
@@ -404,7 +404,7 @@ export function BookingDock({
           </div>
 
           <div className="mt-4 flex items-center justify-between border-t border-[#E6E8EB] pt-3.5 text-xs">
-            <span className="font-mono text-[11px] text-[#5E646E] tabular-nums">
+            <span className="text-xs font-medium text-[#5E646E] tabular-nums">
               {nightCount} {nightCount === 1 ? "night" : "nights"} selected
             </span>
             <button

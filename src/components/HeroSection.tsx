@@ -228,7 +228,7 @@ export function HeroSection({
           >
             <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
               <div className="max-w-2xl">
-                <p className="text-xs font-mono uppercase tracking-[0.14em] text-white/75 mb-3">
+                <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-white/75 mb-3">
                   42 Mercer Avenue &middot; {activeSlide.caption}
                 </p>
 
@@ -329,7 +329,7 @@ export function HeroSection({
               steps from the riverfront galleries. Direct reservations include
               conservatory breakfast and thermal bath access.
             </p>
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] font-mono uppercase tracking-[0.12em] text-[#8A9099]">
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] font-medium uppercase tracking-[0.12em] text-[#787F8A]">
               <span>Direct Rate Guarantee</span>
               <span aria-hidden="true">&middot;</span>
               <span>48h Flexible Changes</span>

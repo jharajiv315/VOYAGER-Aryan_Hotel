@@ -90,7 +90,7 @@ export function AmenitiesAndSanctuary() {
                 trigger="visible"
                 options={{ variant: "small-text", duration: 1200 }}
               >
-                <p className="text-xs font-mono uppercase tracking-[0.14em] text-[#8A9099]">
+                <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#787F8A]">
                   In-House Access
                 </p>
               </GeneratedBlock>
@@ -115,7 +115,7 @@ export function AmenitiesAndSanctuary() {
                   className="amenity-row group grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 py-5 px-3 rounded-xl transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#F5F5F7]/85"
                 >
                   <div className="sm:col-span-5 flex items-baseline gap-3">
-                    <span className="font-mono text-[11px] text-[#8A9099] transition-colors duration-200 group-hover:text-[#111315]">
+                    <span className="text-xs font-medium text-[#787F8A] tabular-nums transition-colors duration-200 group-hover:text-[#111315]">
                       0{idx + 1}
                     </span>
                     <h3 className="text-base sm:text-lg font-medium tracking-[-0.015em] text-[#111315] transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1">
@@ -125,7 +125,7 @@ export function AmenitiesAndSanctuary() {
                   <p className="sm:col-span-5 text-xs sm:text-sm leading-relaxed text-[#5E646E]">
                     {item.detail}
                   </p>
-                  <div className="sm:col-span-2 sm:text-right font-mono text-[11px] text-[#8A9099] self-center transition-colors duration-200 group-hover:text-[#111315]">
+                  <div className="sm:col-span-2 sm:text-right text-xs font-medium text-[#787F8A] tabular-nums self-center transition-colors duration-200 group-hover:text-[#111315]">
                     {item.hours}
                   </div>
                 </div>
@@ -154,7 +154,7 @@ export function AmenitiesAndSanctuary() {
 
           <div className="relative z-10 flex w-full flex-col sm:flex-row sm:items-end justify-between gap-6 p-7 sm:p-12 lg:p-14 text-white">
             <div className="max-w-xl">
-              <p className="text-[11px] font-mono uppercase tracking-[0.16em] text-white/70">
+              <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-white/70">
                 Level B1 &middot; Resident Guests Only
               </p>
               <h2 className="mt-2.5 text-3xl sm:text-5xl font-medium tracking-[-0.03em] leading-[1.08]">
@@ -224,7 +224,7 @@ export function AmenitiesAndSanctuary() {
 
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 p-6 sm:p-8">
               <div>
-                <p className="text-[11px] font-mono uppercase tracking-[0.14em] text-white/60">
+                <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-white/60">
                   {activeTour.label} &middot; {activeTour.hours}
                 </p>
                 <h3 className="mt-1.5 text-2xl sm:text-3xl font-medium tracking-[-0.02em] text-white">
@@ -250,7 +250,7 @@ export function AmenitiesAndSanctuary() {
                 >
                   <ChevronLeft className="h-4 w-4" />
                 </button>
-                <span className="px-2 font-mono text-xs text-white/70 tabular-nums">
+                <span className="px-2 text-xs font-medium text-white/70 tabular-nums">
                   0{tourIndex + 1} / 0{SANCTUARY_GALLERY.length}
                 </span>
                 <button

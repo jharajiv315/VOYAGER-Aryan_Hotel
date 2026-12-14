@@ -102,7 +102,7 @@ export function RoomDetailModal({
         <div className="p-6 sm:p-8">
           <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-[#E6E8EB] pb-5">
             <div>
-              <p className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#8A9099]">
+              <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-[#787F8A]">
                 {active.floors} &middot; {active.view}
               </p>
               <h3 className="mt-1 text-2xl sm:text-3xl font-medium tracking-[-0.025em] text-[#111315]">
@@ -308,7 +308,7 @@ export function ReservationModal({
       >
         <div className="sticky top-0 z-20 flex items-center justify-between border-b border-[#E6E8EB] bg-white/95 px-6 py-4 backdrop-blur-sm">
           <div>
-            <p className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#8A9099]">
+            <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-[#787F8A]">
               Direct Booking &middot; Best Rate
             </p>
             <h3 className="text-xl font-medium tracking-[-0.02em] text-[#111315]">
@@ -348,7 +348,7 @@ export function ReservationModal({
               </span>
             </div>
 
-            <p className="mt-5 font-mono text-xs uppercase tracking-[0.18em] text-[#8A9099]">
+            <p className="mt-5 text-xs font-medium uppercase tracking-[0.16em] text-[#787F8A]">
               Reference {confirmedCode}
             </p>
             <h4 className="mt-2 text-2xl sm:text-3xl font-medium tracking-[-0.025em] text-[#111315]">
@@ -375,27 +375,27 @@ export function ReservationModal({
             >
               <div className="flex justify-between">
                 <span className="text-[#5E646E]">Check-In</span>
-                <span className="font-mono text-[#111315]">
+                <span className="font-medium text-[#111315] tabular-nums">
                   {searchQuery.checkIn} · from 3:00 PM
                 </span>
               </div>
               <div className="flex justify-between">
                 <span className="text-[#5E646E]">Check-Out</span>
-                <span className="font-mono text-[#111315]">
+                <span className="font-medium text-[#111315] tabular-nums">
                   {searchQuery.checkOut} ·{" "}
                   {addLateCheckout ? "2:00 PM (Late)" : "12:00 PM"}
                 </span>
               </div>
               <div className="flex justify-between">
                 <span className="text-[#5E646E]">Guests</span>
-                <span className="font-mono text-[#111315]">
+                <span className="font-medium text-[#111315] tabular-nums">
                   {searchQuery.guests}{" "}
                   {searchQuery.guests === 1 ? "Adult" : "Adults"}
                 </span>
               </div>
               <div className="flex justify-between border-t border-[#E6E8EB] pt-2.5 font-medium text-sm">
                 <span className="text-[#111315]">Estimated Total</span>
-                <span className="font-mono text-[#111315] tabular-nums">
+                <span className="font-semibold text-[#111315] tabular-nums">
                   ${total.toLocaleString("en-US")}
                 </span>
               </div>
@@ -412,7 +412,7 @@ export function ReservationModal({
         ) : (
           <form onSubmit={handleConfirm} noValidate className="p-6 space-y-6">
             <div>
-              <label className="block text-[11px] font-mono uppercase tracking-[0.14em] text-[#8A9099] mb-2">
+              <label className="block text-[11px] font-medium uppercase tracking-[0.14em] text-[#787F8A] mb-2">
                 1. Accommodation
               </label>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -437,7 +437,7 @@ export function ReservationModal({
                           {room.sizeSqm} m&sup2; &middot; {room.bed}
                         </p>
                       </div>
-                      <span className="font-mono text-xs text-[#111315] tabular-nums">
+                      <span className="text-xs font-medium text-[#111315] tabular-nums">
                         ${room.pricePerNight}
                       </span>
                     </button>
@@ -507,7 +507,7 @@ export function ReservationModal({
             </div>
 
             <div>
-              <span className="block text-[11px] font-mono uppercase tracking-[0.14em] text-[#8A9099] mb-2">
+              <span className="block text-[11px] font-medium uppercase tracking-[0.14em] text-[#787F8A] mb-2">
                 2. Optional Arrival Additions
               </span>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -521,7 +521,7 @@ export function ReservationModal({
                     />
                     <span>Private Chauffeur Pickup</span>
                   </span>
-                  <span className="font-mono text-[#5E646E]">+$85</span>
+                  <span className="font-medium text-[#5E646E] tabular-nums">+$85</span>
                 </label>
 
                 <label className="cursor-pointer flex items-center justify-between rounded-xl border border-[#E6E8EB] bg-white px-3.5 py-3 text-xs">
@@ -534,7 +534,7 @@ export function ReservationModal({
                     />
                     <span>Late 2:00 PM Check-Out</span>
                   </span>
-                  <span className="font-mono text-[#5E646E]">+$60</span>
+                  <span className="font-medium text-[#5E646E] tabular-nums">+$60</span>
                 </label>
               </div>
             </div>
@@ -543,7 +543,7 @@ export function ReservationModal({
               <div ref={nameWrapRef} className="t-input-wrap">
                 <label
                   htmlFor="res-name"
-                  className="block text-[10px] font-mono uppercase tracking-[0.12em] text-[#5E646E] mb-1.5"
+                  className="block text-[11px] font-medium uppercase tracking-[0.1em] text-[#5E646E] mb-1.5"
                 >
                   Full Name *
                 </label>
@@ -574,7 +574,7 @@ export function ReservationModal({
               <div ref={emailWrapRef} className="t-input-wrap">
                 <label
                   htmlFor="res-email"
-                  className="block text-[10px] font-mono uppercase tracking-[0.12em] text-[#5E646E] mb-1.5"
+                  className="block text-[11px] font-medium uppercase tracking-[0.1em] text-[#5E646E] mb-1.5"
                 >
                   Email Address *
                 </label>
@@ -606,7 +606,7 @@ export function ReservationModal({
             <div>
               <label
                 htmlFor="res-notes"
-                className="block text-[10px] font-mono uppercase tracking-[0.12em] text-[#5E646E] mb-1.5"
+                className="block text-[11px] font-medium uppercase tracking-[0.1em] text-[#5E646E] mb-1.5"
               >
                 Arrival Notes (Optional)
               </label>
@@ -626,21 +626,21 @@ export function ReservationModal({
                   {activeRoom.name} ({nights}{" "}
                   {nights === 1 ? "night" : "nights"})
                 </span>
-                <span className="font-mono tabular-nums text-[#111315]">
+                <span className="font-medium tabular-nums text-[#111315]">
                   ${roomSubtotal.toLocaleString("en-US")}
                 </span>
               </div>
               {extras > 0 && (
                 <div className="flex justify-between text-[#5E646E]">
                   <span>Arrival Additions</span>
-                  <span className="font-mono tabular-nums text-[#111315]">
+                  <span className="font-medium tabular-nums text-[#111315]">
                     ${extras.toLocaleString("en-US")}
                   </span>
                 </div>
               )}
               <div className="flex justify-between text-[#5E646E]">
                 <span>Local Occupancy Taxes (12%)</span>
-                <span className="font-mono tabular-nums text-[#111315]">
+                <span className="font-medium tabular-nums text-[#111315]">
                   ${taxes.toLocaleString("en-US")}
                 </span>
               </div>

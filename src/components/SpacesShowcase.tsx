@@ -155,7 +155,7 @@ export function SpacesShowcase() {
                 trigger="visible"
                 options={{ variant: "small-text", duration: 1300 }}
               >
-                <p className="text-xs font-mono uppercase tracking-[0.14em] text-[#8A9099]">
+                <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#787F8A]">
                   Architecture &amp; Light
                 </p>
               </GeneratedBlock>
@@ -194,7 +194,7 @@ export function SpacesShowcase() {
               />
               <div className="absolute bottom-6 left-6 right-6 flex items-end justify-between text-white transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1">
                 <div>
-                  <p className="text-[11px] font-mono uppercase tracking-[0.14em] text-white/75">
+                  <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-white/75">
                     East Courtyard &middot; 7:00 AM – 10:30 PM
                   </p>
                   <p className="mt-1 text-xl sm:text-2xl font-medium tracking-[-0.02em]">
@@ -224,7 +224,7 @@ export function SpacesShowcase() {
                   className="absolute inset-0 bg-gradient-to-t from-[#0E1012]/75 via-transparent to-transparent"
                 />
                 <div className="absolute bottom-5 left-5 text-white transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1">
-                  <p className="text-[10px] font-mono uppercase tracking-[0.14em] text-white/75">
+                  <p className="text-[10px] font-medium uppercase tracking-[0.14em] text-white/75">
                     Ground Level
                   </p>
                   <p className="mt-0.5 text-lg font-medium tracking-[-0.02em]">
@@ -246,7 +246,7 @@ export function SpacesShowcase() {
                   className="absolute inset-0 bg-gradient-to-t from-[#0E1012]/75 via-transparent to-transparent"
                 />
                 <div className="absolute bottom-5 left-5 text-white transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1">
-                  <p className="text-[10px] font-mono uppercase tracking-[0.14em] text-white/75">
+                  <p className="text-[10px] font-medium uppercase tracking-[0.14em] text-white/75">
                     Floors 2–10
                   </p>
                   <p className="mt-0.5 text-lg font-medium tracking-[-0.02em]">
@@ -266,7 +266,7 @@ export function SpacesShowcase() {
             trigger="visible"
             options={{ variant: "small-text", duration: 1200 }}
           >
-            <p className="text-xs font-mono uppercase tracking-[0.14em] text-[#8A9099]">
+            <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#787F8A]">
               Inside Aryan Hotel
             </p>
           </GeneratedBlock>
@@ -329,7 +329,7 @@ export function SpacesShowcase() {
                   className="absolute inset-0 bg-gradient-to-t from-[#0E1012]/75 via-transparent to-transparent"
                 />
                 <div className="absolute bottom-3.5 left-4 right-4 text-left text-white transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-0.5">
-                  <p className="text-[10px] font-mono uppercase tracking-[0.12em] text-white/75">
+                  <p className="text-[10px] font-medium uppercase tracking-[0.12em] text-white/75">
                     {card.meta}
                   </p>
                   <p className="mt-0.5 text-sm font-medium tracking-[-0.01em]">

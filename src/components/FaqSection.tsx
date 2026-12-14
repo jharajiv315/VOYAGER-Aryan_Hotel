@@ -52,7 +52,7 @@ export function FaqSection({ onCopyEmail, onOpenReserve }: FaqSectionProps) {
             </p>
 
             <div className="mt-8 rounded-2xl bg-[#F5F5F7] p-6 transition-shadow duration-300 hover:shadow-soft">
-              <p className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#8A9099]">
+              <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-[#787F8A]">
                 24-Hour Floor Desk
               </p>
               <p className="mt-1.5 text-lg font-medium tracking-[-0.015em] text-[#111315]">

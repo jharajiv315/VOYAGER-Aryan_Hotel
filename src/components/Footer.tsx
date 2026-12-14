@@ -15,7 +15,7 @@ export function Footer({ onOpenReserve, onCopyEmail }: FooterProps) {
         <div className="mx-auto max-w-[1280px]">
           {/* Reference-2 Top CTA Headline */}
           <div className="flex flex-col items-center text-center pb-16 border-b border-white/10">
-            <p className="text-[11px] font-mono uppercase tracking-[0.16em] text-white/55">
+            <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-white/55">
               42 Mercer Avenue &middot; Riverfront District
             </p>
             <h2 className="mt-3 text-3xl sm:text-5xl lg:text-[54px] font-medium tracking-[-0.035em] leading-[1.06] text-white max-w-2xl">
@@ -50,7 +50,7 @@ export function Footer({ onOpenReserve, onCopyEmail }: FooterProps) {
             </div>
 
             <div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/45">
+              <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-white/45">
                 Explore
               </p>
               <ul className="mt-4 space-y-2.5 text-white/75">
@@ -98,7 +98,7 @@ export function Footer({ onOpenReserve, onCopyEmail }: FooterProps) {
             </div>
 
             <div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/45">
+              <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-white/45">
                 Hours
               </p>
               <ul className="mt-4 space-y-2.5 text-white/75">
@@ -110,7 +110,7 @@ export function Footer({ onOpenReserve, onCopyEmail }: FooterProps) {
             </div>
 
             <div>
-              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-white/45">
+              <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-white/45">
                 Direct Desk
               </p>
               <ul className="mt-4 space-y-2.5 text-white/75">
@@ -123,7 +123,7 @@ export function Footer({ onOpenReserve, onCopyEmail }: FooterProps) {
                     concierge@aryanhotel.com
                   </button>
                 </li>
-                <li className="font-mono">+1 (212) 555-0194</li>
+                <li className="tabular-nums">+1 (212) 555-0194</li>
                 <li className="text-white/45">24-hour arrival concierge</li>
               </ul>
             </div>
