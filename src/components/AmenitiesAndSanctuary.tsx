@@ -9,14 +9,107 @@ import { AMENITIES, SANCTUARY_GALLERY } from "@/data/hotel";
 
 gsap.registerPlugin(ScrollTrigger);
 
+const AMENITY_PREVIEW_IMAGES: Record<string, { src: string; alt: string }> = {
+  wifi: {
+    src: "/images/room-deluxe.jpg",
+    alt: "Monolithic travertine desk with dedicated 10 Gbps fiber",
+  },
+  parking: {
+    src: "/images/hero-lobby.jpg",
+    alt: "Courtyard arrival and travertine lounge",
+  },
+  dining: {
+    src: "/images/story-2.jpg",
+    alt: "The Conservatory skylit limestone dining room",
+  },
+  spa: {
+    src: "/images/room-corner.jpg",
+    alt: "Honed limestone bath and soaking stone vessel",
+  },
+  fitness: {
+    src: "/images/room-atelier.jpg",
+    alt: "Private movement and wellness studio suite",
+  },
+  pool: {
+    src: "/images/sanctuary-pool.jpg",
+    alt: "25-meter heated basalt indoor lap pool",
+  },
+};
+
 export function AmenitiesAndSanctuary() {
   const rootRef = useRef<HTMLDivElement | null>(null);
   const sanctuaryCardRef = useRef<HTMLDivElement | null>(null);
   const poolBgRef = useRef<HTMLDivElement | null>(null);
+  const previewWrapRef = useRef<HTMLDivElement | null>(null);
 
+  const xToRef = useRef<gsap.QuickToFunc | null>(null);
+  const yToRef = useRef<gsap.QuickToFunc | null>(null);
+  const rotToRef = useRef<gsap.QuickToFunc | null>(null);
+  const lastClientXRef = useRef<number>(0);
+  const rotResetTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const [hoveredAmenityId, setHoveredAmenityId] = useState<string | null>(null);
   const [tourOpen, setTourOpen] = useState(false);
   const [tourClosing, setTourClosing] = useState(false);
   const [tourIndex, setTourIndex] = useState(0);
+
+  // Initialize silky 120fps mouse-sticky quickTo tracking on fine-pointer devices
+  useEffect(() => {
+    const el = previewWrapRef.current;
+    if (!el) return;
+    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!finePointer || reduced) return;
+
+    xToRef.current = gsap.quickTo(el, "x", { duration: 0.36, ease: "power3.out" });
+    yToRef.current = gsap.quickTo(el, "y", { duration: 0.36, ease: "power3.out" });
+    rotToRef.current = gsap.quickTo(el, "rotation", { duration: 0.42, ease: "power3.out" });
+
+    return () => {
+      if (rotResetTimerRef.current) clearTimeout(rotResetTimerRef.current);
+      xToRef.current = null;
+      yToRef.current = null;
+      rotToRef.current = null;
+    };
+  }, []);
+
+  const getClampedCoords = (clientX: number, clientY: number) => {
+    const cardW = 228;
+    const cardH = 160;
+    const tx = Math.min(clientX + 26, window.innerWidth - cardW - 20);
+    const ty = Math.max(16, Math.min(clientY - cardH * 0.55, window.innerHeight - cardH - 20));
+    return { tx, ty };
+  };
+
+  const handleListMouseEnter = (e: React.MouseEvent<HTMLDivElement>) => {
+    const el = previewWrapRef.current;
+    if (!el || !xToRef.current) return;
+    const { tx, ty } = getClampedCoords(e.clientX, e.clientY);
+    lastClientXRef.current = e.clientX;
+    gsap.set(el, { x: tx, y: ty, rotation: 0 });
+  };
+
+  const handleListMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!xToRef.current || !yToRef.current) return;
+    const { tx, ty } = getClampedCoords(e.clientX, e.clientY);
+    const dx = e.clientX - lastClientXRef.current;
+    lastClientXRef.current = e.clientX;
+    const tilt = Math.max(-2.5, Math.min(2.5, dx * 0.14));
+
+    xToRef.current(tx);
+    yToRef.current(ty);
+    rotToRef.current?.(tilt);
+
+    if (rotResetTimerRef.current) clearTimeout(rotResetTimerRef.current);
+    rotResetTimerRef.current = setTimeout(() => {
+      rotToRef.current?.(0);
+    }, 90);
+  };
+
+  const handleListMouseLeave = () => {
+    setHoveredAmenityId(null);
+    rotToRef.current?.(0);
+  };
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -128,10 +221,16 @@ export function AmenitiesAndSanctuary() {
               </p>
             </div>
 
-            <div className="amenities-list lg:col-span-8 divide-y divide-[#E6E8EB] border-y border-[#E6E8EB]">
+            <div
+              className="amenities-list lg:col-span-8 divide-y divide-[#E6E8EB] border-y border-[#E6E8EB]"
+              onMouseEnter={handleListMouseEnter}
+              onMouseMove={handleListMouseMove}
+              onMouseLeave={handleListMouseLeave}
+            >
               {AMENITIES.map((item, idx) => (
                 <div
                   key={item.id}
+                  onMouseEnter={() => setHoveredAmenityId(item.id)}
                   className="amenity-row group grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 py-5 px-3 rounded-xl transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#F5F5F7]/85"
                 >
                   <div className="sm:col-span-5 flex items-baseline gap-3">
@@ -151,6 +250,48 @@ export function AmenitiesAndSanctuary() {
                 </div>
               ))}
             </div>
+          </div>
+        </div>
+
+        {/* Floating Cursor-Sticky Amenity Image Preview (Desktop Fine Pointer) */}
+        <div
+          ref={previewWrapRef}
+          aria-hidden="true"
+          className="hidden lg:block fixed top-0 left-0 z-40 pointer-events-none will-change-transform"
+        >
+          <div
+            className={`relative h-[160px] w-[228px] overflow-hidden rounded-2xl bg-[#0E1012] shadow-elevated ring-1 ring-white/30 will-change-[transform,opacity] ${
+              hoveredAmenityId
+                ? "opacity-100 scale-100 transition-[opacity,transform] duration-[250ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
+                : "opacity-0 scale-[0.92] transition-[opacity,transform] duration-[150ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
+            }`}
+          >
+            {AMENITIES.map((item, idx) => {
+              const media = AMENITY_PREVIEW_IMAGES[item.id];
+              const active = hoveredAmenityId === item.id;
+              if (!media) return null;
+              return (
+                <div
+                  key={item.id}
+                  className={`absolute inset-0 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    active ? "opacity-100 scale-100" : "opacity-0 scale-[1.05]"
+                  }`}
+                >
+                  <Image
+                    src={media.src}
+                    alt={media.alt}
+                    fill
+                    sizes="228px"
+                    className="object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0E1012]/75 via-transparent to-transparent" />
+                  <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-[11px] font-medium text-white">
+                    <span className="truncate">{item.title}</span>
+                    <span className="ml-2 text-white/70 tabular-nums">0{idx + 1}</span>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
