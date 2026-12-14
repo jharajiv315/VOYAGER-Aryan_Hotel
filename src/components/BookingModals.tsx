@@ -1,0 +1,671 @@
+"use client";
+
+import React, { useEffect, useRef, useState } from "react";
+import Image from "next/image";
+import {
+  BedDouble,
+  Calendar,
+  Check,
+  Maximize2,
+  Users,
+  X,
+} from "lucide-react";
+import { ROOMS, RoomType } from "@/data/hotel";
+import { SearchQuery } from "./HeroSection";
+import { SubtleNumber } from "./SubtleNumber";
+import { GeneratedBlock } from "./GenerateEffects";
+
+interface RoomDetailModalProps {
+  room: RoomType | null;
+  onClose: () => void;
+  onReserve: (room: RoomType) => void;
+}
+
+export function RoomDetailModal({
+  room,
+  onClose,
+  onReserve,
+}: RoomDetailModalProps) {
+  const [closing, setClosing] = useState(false);
+  const [renderedRoom, setRenderedRoom] = useState<RoomType | null>(room);
+
+  useEffect(() => {
+    if (room) {
+      const raf = requestAnimationFrame(() => {
+        setRenderedRoom(room);
+        setClosing(false);
+      });
+      return () => cancelAnimationFrame(raf);
+    } else if (renderedRoom) {
+      const raf = requestAnimationFrame(() => setClosing(true));
+      const t = setTimeout(() => {
+        setClosing(false);
+        setRenderedRoom(null);
+      }, 150);
+      return () => {
+        cancelAnimationFrame(raf);
+        clearTimeout(t);
+      };
+    }
+  }, [room, renderedRoom]);
+
+  useEffect(() => {
+    if (!room) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [room, onClose]);
+
+  if (!renderedRoom && !closing) return null;
+  const active = room ?? renderedRoom;
+  if (!active) return null;
+
+  const isOpen = Boolean(room) && !closing;
+
+  return (
+    <div
+      className={`t-modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-[#0E1012]/70 p-4 sm:p-6 backdrop-blur-sm ${
+        isOpen ? "is-open" : ""
+      } ${closing ? "is-closing" : ""}`}
+      onClick={onClose}
+    >
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label={active.name}
+        onClick={(e) => e.stopPropagation()}
+        className={`t-modal relative w-full max-w-3xl overflow-hidden rounded-[24px] border border-[#E6E8EB] bg-white shadow-elevated ${
+          isOpen ? "is-open" : ""
+        } ${closing ? "is-closing" : ""}`}
+      >
+        <button
+          type="button"
+          aria-label="Close room details"
+          onClick={onClose}
+          className="cursor-pointer absolute right-4 top-4 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-[#111315] shadow-sm hover:bg-white transition-colors"
+        >
+          <X className="h-4 w-4" />
+        </button>
+
+        <div className="relative h-64 sm:h-80 w-full bg-[#0E1012]">
+          <Image
+            src={active.image}
+            alt={active.name}
+            fill
+            sizes="(max-width: 768px) 100vw, 768px"
+            className="object-cover"
+          />
+        </div>
+
+        <div className="p-6 sm:p-8">
+          <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-[#E6E8EB] pb-5">
+            <div>
+              <p className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#8A9099]">
+                {active.floors} &middot; {active.view}
+              </p>
+              <h3 className="mt-1 text-2xl sm:text-3xl font-medium tracking-[-0.025em] text-[#111315]">
+                {active.name}
+              </h3>
+            </div>
+            <div className="text-right">
+              <span className="text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-[#111315] tabular-nums">
+                ${active.pricePerNight}
+              </span>
+              <span className="ml-1.5 text-xs text-[#5E646E]">/ night</span>
+            </div>
+          </div>
+
+          <p className="mt-5 text-sm leading-relaxed text-[#5E646E]">
+            {active.description}
+          </p>
+
+          <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            {active.highlights.map((h) => (
+              <div
+                key={h}
+                className="flex items-start gap-2.5 rounded-xl bg-[#F5F5F7] px-3.5 py-3 text-xs text-[#111315]"
+              >
+                <Check className="h-3.5 w-3.5 shrink-0 text-[#111315] mt-0.5" />
+                <span>{h}</span>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-[#E6E8EB] pt-5">
+            <div className="flex items-center gap-5 text-xs text-[#5E646E]">
+              <span className="inline-flex items-center gap-1.5">
+                <Maximize2 className="h-3.5 w-3.5" />
+                {active.sizeSqm} m&sup2;
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <BedDouble className="h-3.5 w-3.5" />
+                {active.bed}
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <Users className="h-3.5 w-3.5" />
+                {active.occupancy}
+              </span>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => {
+                onClose();
+                onReserve(active);
+              }}
+              className="btn-sweep btn-sweep--dark cursor-pointer rounded-full px-6 py-2.5 text-xs font-medium"
+            >
+              <span>Reserve This Suite</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+interface ReservationModalProps {
+  open: boolean;
+  initialRoom: RoomType;
+  searchQuery: SearchQuery;
+  onChangeSearch: (next: SearchQuery) => void;
+  onClose: () => void;
+}
+
+export function ReservationModal({
+  open,
+  initialRoom,
+  searchQuery,
+  onChangeSearch,
+  onClose,
+}: ReservationModalProps) {
+  const [closing, setClosing] = useState(false);
+  const [visible, setVisible] = useState(open);
+
+  const [selectedRoomId, setSelectedRoomId] = useState(initialRoom.id);
+  const [addTransfer, setAddTransfer] = useState(false);
+  const [addLateCheckout, setAddLateCheckout] = useState(false);
+  const [guestName, setGuestName] = useState("");
+  const [guestEmail, setGuestEmail] = useState("");
+  const [specialRequest, setSpecialRequest] = useState("");
+
+  const [confirmedCode, setConfirmedCode] = useState<string | null>(null);
+
+  const nameWrapRef = useRef<HTMLDivElement | null>(null);
+  const nameInputRef = useRef<HTMLDivElement | null>(null);
+  const emailWrapRef = useRef<HTMLDivElement | null>(null);
+  const emailInputRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (open) {
+      const raf = requestAnimationFrame(() => {
+        setSelectedRoomId(initialRoom.id);
+        setConfirmedCode(null);
+        setVisible(true);
+        setClosing(false);
+      });
+      return () => cancelAnimationFrame(raf);
+    } else if (visible) {
+      const raf = requestAnimationFrame(() => setClosing(true));
+      const t = setTimeout(() => {
+        setClosing(false);
+        setVisible(false);
+      }, 150);
+      return () => {
+        cancelAnimationFrame(raf);
+        clearTimeout(t);
+      };
+    }
+  }, [open, initialRoom.id, visible]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open, onClose]);
+
+  if (!visible && !closing) return null;
+
+  const activeRoom =
+    ROOMS.find((r) => r.id === selectedRoomId) ?? initialRoom;
+
+  const nights = (() => {
+    const start = new Date(searchQuery.checkIn);
+    const end = new Date(searchQuery.checkOut);
+    const diff = Math.round(
+      (end.getTime() - start.getTime()) / (1000 * 60 * 60 * 24)
+    );
+    return Number.isFinite(diff) && diff > 0 ? diff : 1;
+  })();
+
+  const roomSubtotal = activeRoom.pricePerNight * nights;
+  const extras = (addTransfer ? 85 : 0) + (addLateCheckout ? 60 : 0);
+  const taxes = Math.round((roomSubtotal + extras) * 0.12);
+  const total = roomSubtotal + extras + taxes;
+
+  const triggerFieldError = (
+    wrapEl: HTMLDivElement | null,
+    inputEl: HTMLDivElement | null
+  ) => {
+    if (!wrapEl || !inputEl) return;
+    wrapEl.classList.add("is-error");
+    inputEl.classList.add("is-error");
+    inputEl.classList.remove("is-shaking");
+    void inputEl.offsetWidth;
+    inputEl.classList.add("is-shaking");
+    setTimeout(() => inputEl.classList.remove("is-shaking"), 300);
+  };
+
+  const clearFieldError = (
+    wrapEl: HTMLDivElement | null,
+    inputEl: HTMLDivElement | null
+  ) => {
+    wrapEl?.classList.remove("is-error");
+    inputEl?.classList.remove("is-error");
+  };
+
+  const handleConfirm = (e: React.FormEvent) => {
+    e.preventDefault();
+    let hasError = false;
+
+    if (guestName.trim().length < 2) {
+      triggerFieldError(nameWrapRef.current, nameInputRef.current);
+      hasError = true;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(guestEmail.trim())) {
+      triggerFieldError(emailWrapRef.current, emailInputRef.current);
+      hasError = true;
+    }
+
+    if (hasError) return;
+
+    const code = `ARY-${Math.floor(1000 + Math.random() * 9000)}`;
+    setConfirmedCode(code);
+  };
+
+  const isOpen = open && !closing;
+
+  return (
+    <div
+      className={`t-modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-[#0E1012]/70 p-4 sm:p-6 backdrop-blur-sm ${
+        isOpen ? "is-open" : ""
+      } ${closing ? "is-closing" : ""}`}
+      onClick={onClose}
+    >
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Direct Reservation at Aryan Hotel"
+        onClick={(e) => e.stopPropagation()}
+        className={`t-modal relative w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-[24px] border border-[#E6E8EB] bg-white shadow-elevated ${
+          isOpen ? "is-open" : ""
+        } ${closing ? "is-closing" : ""}`}
+      >
+        <div className="sticky top-0 z-20 flex items-center justify-between border-b border-[#E6E8EB] bg-white/95 px-6 py-4 backdrop-blur-sm">
+          <div>
+            <p className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#8A9099]">
+              Direct Booking &middot; Best Rate
+            </p>
+            <h3 className="text-xl font-medium tracking-[-0.02em] text-[#111315]">
+              {confirmedCode ? "Reservation Confirmed" : "Complete Your Stay"}
+            </h3>
+          </div>
+          <button
+            type="button"
+            aria-label="Close reservation dialog"
+            onClick={onClose}
+            className="cursor-pointer flex h-9 w-9 items-center justify-center rounded-full border border-[#E6E8EB] bg-[#F5F5F7] text-[#111315] hover:bg-[#E6E8EB] transition-colors"
+          >
+            <X className="h-4 w-4" />
+          </button>
+        </div>
+
+        {confirmedCode ? (
+          <div className="p-8 sm:p-10 text-center">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#111315] text-white">
+              <span
+                className="t-success-check"
+                data-state="in"
+                aria-hidden="true"
+              >
+                <svg
+                  width="28"
+                  height="28"
+                  viewBox="0 0 32 32"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.4"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M7 16.5L13 22.5L25 10.5" />
+                </svg>
+              </span>
+            </div>
+
+            <p className="mt-5 font-mono text-xs uppercase tracking-[0.18em] text-[#8A9099]">
+              Reference {confirmedCode}
+            </p>
+            <h4 className="mt-2 text-2xl sm:text-3xl font-medium tracking-[-0.025em] text-[#111315]">
+              We look forward to welcoming you, {guestName}.
+            </h4>
+            <p className="mt-2 text-sm text-[#5E646E] max-w-md mx-auto">
+              A confirmation summary for{" "}
+              <span className="font-medium text-[#111315]">
+                {activeRoom.name}
+              </span>{" "}
+              ({nights} {nights === 1 ? "night" : "nights"}) has been prepared
+              for <span className="font-medium">{guestEmail}</span>.
+            </p>
+
+            <GeneratedBlock
+              trigger="mount"
+              options={{
+                variant: "generation",
+                duration: 1450,
+                fadeAt: 800,
+                fadeIn: 420,
+              }}
+              className="mt-7 rounded-2xl bg-[#F5F5F7] p-5 text-left text-xs space-y-2.5"
+            >
+              <div className="flex justify-between">
+                <span className="text-[#5E646E]">Check-In</span>
+                <span className="font-mono text-[#111315]">
+                  {searchQuery.checkIn} · from 3:00 PM
+                </span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-[#5E646E]">Check-Out</span>
+                <span className="font-mono text-[#111315]">
+                  {searchQuery.checkOut} ·{" "}
+                  {addLateCheckout ? "2:00 PM (Late)" : "12:00 PM"}
+                </span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-[#5E646E]">Guests</span>
+                <span className="font-mono text-[#111315]">
+                  {searchQuery.guests}{" "}
+                  {searchQuery.guests === 1 ? "Adult" : "Adults"}
+                </span>
+              </div>
+              <div className="flex justify-between border-t border-[#E6E8EB] pt-2.5 font-medium text-sm">
+                <span className="text-[#111315]">Estimated Total</span>
+                <span className="font-mono text-[#111315] tabular-nums">
+                  ${total.toLocaleString("en-US")}
+                </span>
+              </div>
+            </GeneratedBlock>
+
+            <button
+              type="button"
+              onClick={onClose}
+              className="btn-sweep btn-sweep--dark cursor-pointer mt-7 rounded-full px-8 py-3 text-xs font-medium"
+            >
+              <span>Done</span>
+            </button>
+          </div>
+        ) : (
+          <form onSubmit={handleConfirm} noValidate className="p-6 space-y-6">
+            <div>
+              <label className="block text-[11px] font-mono uppercase tracking-[0.14em] text-[#8A9099] mb-2">
+                1. Accommodation
+              </label>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                {ROOMS.map((room) => {
+                  const selected = room.id === activeRoom.id;
+                  return (
+                    <button
+                      key={room.id}
+                      type="button"
+                      onClick={() => setSelectedRoomId(room.id)}
+                      className={`cursor-pointer flex items-center justify-between rounded-xl border px-3.5 py-3 text-left transition-all ${
+                        selected
+                          ? "border-[#111315] bg-[#F5F5F7]"
+                          : "border-[#E6E8EB] bg-white hover:bg-[#F5F5F7]/60"
+                      }`}
+                    >
+                      <div>
+                        <p className="text-sm font-medium text-[#111315]">
+                          {room.name}
+                        </p>
+                        <p className="text-[11px] text-[#5E646E]">
+                          {room.sizeSqm} m&sup2; &middot; {room.bed}
+                        </p>
+                      </div>
+                      <span className="font-mono text-xs text-[#111315] tabular-nums">
+                        ${room.pricePerNight}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <label className="rounded-xl bg-[#F5F5F7] px-3.5 py-2.5">
+                <span className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.12em] text-[#5E646E]">
+                  <Calendar className="h-3 w-3" /> Check-In
+                </span>
+                <input
+                  type="date"
+                  value={searchQuery.checkIn}
+                  min="2026-12-14"
+                  onChange={(e) =>
+                    onChangeSearch({
+                      ...searchQuery,
+                      checkIn: e.target.value,
+                    })
+                  }
+                  className="mt-1 w-full bg-transparent text-xs font-medium text-[#111315] focus:outline-none"
+                />
+              </label>
+
+              <label className="rounded-xl bg-[#F5F5F7] px-3.5 py-2.5">
+                <span className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.12em] text-[#5E646E]">
+                  <Calendar className="h-3 w-3" /> Check-Out
+                </span>
+                <input
+                  type="date"
+                  value={searchQuery.checkOut}
+                  min={searchQuery.checkIn}
+                  onChange={(e) =>
+                    onChangeSearch({
+                      ...searchQuery,
+                      checkOut: e.target.value,
+                    })
+                  }
+                  className="mt-1 w-full bg-transparent text-xs font-medium text-[#111315] focus:outline-none"
+                />
+              </label>
+
+              <label className="rounded-xl bg-[#F5F5F7] px-3.5 py-2.5">
+                <span className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.12em] text-[#5E646E]">
+                  <Users className="h-3 w-3" /> Guests
+                </span>
+                <select
+                  value={searchQuery.guests}
+                  onChange={(e) =>
+                    onChangeSearch({
+                      ...searchQuery,
+                      guests: Number(e.target.value),
+                    })
+                  }
+                  className="mt-1 w-full bg-transparent text-xs font-medium text-[#111315] focus:outline-none cursor-pointer"
+                >
+                  {[1, 2, 3, 4].map((n) => (
+                    <option key={n} value={n}>
+                      {n} {n === 1 ? "Adult" : "Adults"}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            </div>
+
+            <div>
+              <span className="block text-[11px] font-mono uppercase tracking-[0.14em] text-[#8A9099] mb-2">
+                2. Optional Arrival Additions
+              </span>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <label className="cursor-pointer flex items-center justify-between rounded-xl border border-[#E6E8EB] bg-white px-3.5 py-3 text-xs">
+                  <span className="flex items-center gap-2.5">
+                    <input
+                      type="checkbox"
+                      checked={addTransfer}
+                      onChange={(e) => setAddTransfer(e.target.checked)}
+                      className="accent-[#111315] h-4 w-4"
+                    />
+                    <span>Private Chauffeur Pickup</span>
+                  </span>
+                  <span className="font-mono text-[#5E646E]">+$85</span>
+                </label>
+
+                <label className="cursor-pointer flex items-center justify-between rounded-xl border border-[#E6E8EB] bg-white px-3.5 py-3 text-xs">
+                  <span className="flex items-center gap-2.5">
+                    <input
+                      type="checkbox"
+                      checked={addLateCheckout}
+                      onChange={(e) => setAddLateCheckout(e.target.checked)}
+                      className="accent-[#111315] h-4 w-4"
+                    />
+                    <span>Late 2:00 PM Check-Out</span>
+                  </span>
+                  <span className="font-mono text-[#5E646E]">+$60</span>
+                </label>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div ref={nameWrapRef} className="t-input-wrap">
+                <label
+                  htmlFor="res-name"
+                  className="block text-[10px] font-mono uppercase tracking-[0.12em] text-[#5E646E] mb-1.5"
+                >
+                  Full Name *
+                </label>
+                <div
+                  ref={nameInputRef}
+                  className="t-input rounded-xl border border-[#D0D4DA] bg-white px-3.5 py-2.5 focus-within:border-[#111315]"
+                >
+                  <input
+                    id="res-name"
+                    type="text"
+                    placeholder="Aarav Mehta"
+                    value={guestName}
+                    onChange={(e) => {
+                      setGuestName(e.target.value);
+                      clearFieldError(
+                        nameWrapRef.current,
+                        nameInputRef.current
+                      );
+                    }}
+                    className="w-full bg-transparent text-sm text-[#111315] placeholder:text-[#8A9099] focus:outline-none"
+                  />
+                </div>
+                <p className="t-error-msg mt-1 text-[11px] text-[#B43C32]">
+                  Please enter your full name.
+                </p>
+              </div>
+
+              <div ref={emailWrapRef} className="t-input-wrap">
+                <label
+                  htmlFor="res-email"
+                  className="block text-[10px] font-mono uppercase tracking-[0.12em] text-[#5E646E] mb-1.5"
+                >
+                  Email Address *
+                </label>
+                <div
+                  ref={emailInputRef}
+                  className="t-input rounded-xl border border-[#D0D4DA] bg-white px-3.5 py-2.5 focus-within:border-[#111315]"
+                >
+                  <input
+                    id="res-email"
+                    type="email"
+                    placeholder="guest@domain.com"
+                    value={guestEmail}
+                    onChange={(e) => {
+                      setGuestEmail(e.target.value);
+                      clearFieldError(
+                        emailWrapRef.current,
+                        emailInputRef.current
+                      );
+                    }}
+                    className="w-full bg-transparent text-sm text-[#111315] placeholder:text-[#8A9099] focus:outline-none"
+                  />
+                </div>
+                <p className="t-error-msg mt-1 text-[11px] text-[#B43C32]">
+                  Please enter a valid email address.
+                </p>
+              </div>
+            </div>
+
+            <div>
+              <label
+                htmlFor="res-notes"
+                className="block text-[10px] font-mono uppercase tracking-[0.12em] text-[#5E646E] mb-1.5"
+              >
+                Arrival Notes (Optional)
+              </label>
+              <input
+                id="res-notes"
+                type="text"
+                placeholder="High floor, feather-free pillows, arrival time..."
+                value={specialRequest}
+                onChange={(e) => setSpecialRequest(e.target.value)}
+                className="w-full rounded-xl border border-[#D0D4DA] bg-white px-3.5 py-2.5 text-sm text-[#111315] placeholder:text-[#8A9099] focus:border-[#111315] focus:outline-none"
+              />
+            </div>
+
+            <div className="rounded-2xl bg-[#F5F5F7] p-4 space-y-2 text-xs">
+              <div className="flex justify-between text-[#5E646E]">
+                <span>
+                  {activeRoom.name} ({nights}{" "}
+                  {nights === 1 ? "night" : "nights"})
+                </span>
+                <span className="font-mono tabular-nums text-[#111315]">
+                  ${roomSubtotal.toLocaleString("en-US")}
+                </span>
+              </div>
+              {extras > 0 && (
+                <div className="flex justify-between text-[#5E646E]">
+                  <span>Arrival Additions</span>
+                  <span className="font-mono tabular-nums text-[#111315]">
+                    ${extras.toLocaleString("en-US")}
+                  </span>
+                </div>
+              )}
+              <div className="flex justify-between text-[#5E646E]">
+                <span>Local Occupancy Taxes (12%)</span>
+                <span className="font-mono tabular-nums text-[#111315]">
+                  ${taxes.toLocaleString("en-US")}
+                </span>
+              </div>
+              <div className="flex items-baseline justify-between border-t border-[#E6E8EB] pt-3">
+                <span className="text-sm font-medium text-[#111315]">
+                  Estimated Stay Total
+                </span>
+                <SubtleNumber
+                  value={total}
+                  className="text-2xl font-semibold tracking-[-0.02em] text-[#111315]"
+                />
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              className="btn-sweep btn-sweep--dark cursor-pointer w-full rounded-full py-3.5 text-xs font-medium"
+            >
+              <span>
+                Confirm Reservation &middot; ${total.toLocaleString("en-US")}
+              </span>
+            </button>
+          </form>
+        )}
+      </div>
+    </div>
+  );
+}

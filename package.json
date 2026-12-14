@@ -1,5 +1,5 @@
 {
-  "name": "aryan-hotel-tmp",
+  "name": "aryan-hotel",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -9,6 +9,8 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "gsap": "^3.15.1",
+    "lucide-react": "^1.91.0",
     "next": "16.5.1",
     "react": "19.3.1",
     "react-dom": "19.3.1"

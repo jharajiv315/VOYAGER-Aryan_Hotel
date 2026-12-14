@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# design reference media (kept locally)
+reference-1.jpg
+reference-2.mp4
