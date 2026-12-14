@@ -178,6 +178,65 @@ h1, h2, h3 {
     0 24px 56px rgba(17, 19, 21, 0.12);
 }
 
+/* ── Reference-2 Seamless GPU Hero Intro (Runs at First Paint) ──── */
+.hero-intro-frame {
+  transform-origin: center center;
+  animation: heroFrameExpand 1150ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-intro-media {
+  animation: heroMediaSettle 1350ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-intro-mark {
+  animation: heroMarkSettle 1250ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes heroFrameExpand {
+  0% {
+    opacity: 0;
+    transform: scale(0.52);
+  }
+  18% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes heroMediaSettle {
+  0% {
+    transform: scale(1.12);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes heroMarkSettle {
+  0% {
+    opacity: 0;
+    transform: translateY(22px) scale(0.9);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-intro-frame,
+  .hero-intro-media,
+  .hero-intro-mark {
+    animation: none !important;
+  }
+}
+
 /* ── Apple Liquid Glass Navigation Material ─────────────────────── */
 .liquid-glass-nav {
   background: linear-gradient(
