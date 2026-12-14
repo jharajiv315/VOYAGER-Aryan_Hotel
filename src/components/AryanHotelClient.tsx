@@ -43,9 +43,9 @@ export function AryanHotelClient() {
     if (prefersReduced) return;
 
     const lenis = new Lenis({
-      lerp: 0.085,
+      lerp: 0.12,
       smoothWheel: true,
-      wheelMultiplier: 0.95,
+      wheelMultiplier: 1,
       anchors: true,
     });
     lenisRef.current = lenis;

@@ -24,7 +24,7 @@ export function Footer({ onOpenReserve, onCopyEmail }: FooterProps) {
         if (wordmarkRef.current) {
           gsap.fromTo(
             wordmarkRef.current,
-            { y: 56, scale: 0.94, opacity: 0.15 },
+            { y: 40, scale: 0.96, opacity: 0.2 },
             {
               y: 0,
               scale: 1,
@@ -32,9 +32,9 @@ export function Footer({ onOpenReserve, onCopyEmail }: FooterProps) {
               ease: "none",
               scrollTrigger: {
                 trigger: footerRef.current,
-                start: "top 78%",
+                start: "top 80%",
                 end: "bottom bottom",
-                scrub: 0.85,
+                scrub: true,
               },
             }
           );

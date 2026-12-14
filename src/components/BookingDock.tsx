@@ -3,7 +3,6 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Calendar, ChevronLeft, ChevronRight, Users } from "lucide-react";
 import { SearchQuery } from "./HeroSection";
-import { GeneratedBlock } from "./GenerateEffects";
 
 interface BookingDockProps {
   searchQuery: SearchQuery;
@@ -170,16 +169,7 @@ export function BookingDock({
 
   return (
     <div ref={containerRef} className="relative mt-10 sm:mt-12">
-      <GeneratedBlock
-        trigger="visible"
-        options={{
-          variant: "generation",
-          duration: 1500,
-          fadeAt: 800,
-          fadeIn: 450,
-        }}
-        className="mx-auto max-w-[980px] rounded-[24px] lg:rounded-full border border-[#E6E8EB] bg-white p-2 sm:p-2.5 shadow-soft transition-shadow duration-300 hover:shadow-elevated"
-      >
+      <div className="mx-auto max-w-[980px] rounded-[24px] lg:rounded-full border border-[#E6E8EB] bg-white p-2 sm:p-2.5 shadow-soft transition-shadow duration-300 hover:shadow-elevated">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-row lg:items-center gap-1 sm:gap-2 lg:gap-0">
           {/* Check-In Trigger */}
           <button
@@ -300,7 +290,7 @@ export function BookingDock({
             </button>
           </div>
         </div>
-      </GeneratedBlock>
+      </div>
 
       {/* Apple-Style Anchored Calendar Popover (Transitions.dev 05-menu-dropdown) */}
       {(activeField || closing) && (

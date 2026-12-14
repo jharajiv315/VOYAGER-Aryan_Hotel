@@ -7,7 +7,6 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { HERO_SLIDES } from "@/data/hotel";
 import { LearnMoreButton } from "./LearnMoreLink";
-import { GeneratedBlock } from "./GenerateEffects";
 import { BookingDock } from "./BookingDock";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -43,7 +42,7 @@ export function HeroSection({
 
   const activeSlide = HERO_SLIDES[slideIdx];
 
-  // Subtle, Seamless Apple-Style Deceleration Intro (Visible immediately at 50ms, gently settles)
+  // Zero-Clip-Path Pure GPU Intro (120fps smooth scale + opacity settle)
   useEffect(() => {
     const prefersReduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
@@ -51,38 +50,27 @@ export function HeroSection({
 
     if (prefersReduced) {
       const raf = requestAnimationFrame(() => {
-        if (frameRef.current) {
-          frameRef.current.style.clipPath = "inset(0% 0% 0% 0% round 24px)";
-        }
         setCopyVisible(true);
         onIntroComplete();
       });
       return () => cancelAnimationFrame(raf);
     }
 
-    const isMobile = window.innerWidth < 640;
-    const initialClip = isMobile
-      ? "inset(3% 3% 3% 3% round 28px)"
-      : "inset(4% 6% 4% 6% round 32px)";
-
     const ctx = gsap.context(() => {
       const tl = gsap.timeline();
 
-      gsap.set(frameRef.current, { clipPath: initialClip });
-      gsap.set(imgWrapRef.current, { scale: 1.05 });
-      gsap.set(watermarkRef.current, {
-        y: 16,
-        scale: 0.96,
-        opacity: 0.72,
-      });
+      gsap.set(frameRef.current, { scale: 0.96, opacity: 0.88 });
+      gsap.set(imgWrapRef.current, { scale: 1.04 });
+      gsap.set(watermarkRef.current, { y: 14, opacity: 0.65 });
 
-      // Pure smooth deceleration (no abrupt acceleration spike)
       tl.to(
         frameRef.current,
         {
-          clipPath: "inset(0% 0% 0% 0% round 24px)",
-          duration: 1.05,
+          scale: 1,
+          opacity: 1,
+          duration: 0.85,
           ease: "power3.out",
+          clearProps: "opacity",
         },
         0
       )
@@ -90,7 +78,7 @@ export function HeroSection({
           imgWrapRef.current,
           {
             scale: 1,
-            duration: 1.25,
+            duration: 1.05,
             ease: "power2.out",
           },
           0
@@ -99,12 +87,11 @@ export function HeroSection({
           watermarkRef.current,
           {
             y: 0,
-            scale: 1,
             opacity: 1,
-            duration: 1.1,
+            duration: 0.95,
             ease: "power3.out",
           },
-          0.04
+          0.03
         )
         .call(
           () => {
@@ -112,14 +99,14 @@ export function HeroSection({
             onIntroComplete();
           },
           undefined,
-          0.22
+          0.16
         );
     }, sectionRef);
 
     return () => ctx.revert();
   }, [onIntroComplete]);
 
-  // Continuous 2D Scroll-Scrubbed Depth Settle
+  // Pure GPU Scroll Scrubbing synced directly to Lenis (scrub: true = zero double-lag)
   useEffect(() => {
     if (!copyVisible) return;
     const ctx = gsap.context(() => {
@@ -128,17 +115,16 @@ export function HeroSection({
         if (frameRef.current) {
           gsap.fromTo(
             frameRef.current,
-            { scale: 1, borderRadius: "24px" },
+            { scale: 1 },
             {
-              scale: 0.965,
-              borderRadius: "32px",
+              scale: 0.97,
               ease: "none",
               immediateRender: false,
               scrollTrigger: {
                 trigger: sectionRef.current,
                 start: "20px top",
                 end: "70% top",
-                scrub: 0.8,
+                scrub: true,
               },
             }
           );
@@ -148,14 +134,14 @@ export function HeroSection({
             imgWrapRef.current,
             { yPercent: 0 },
             {
-              yPercent: 9,
+              yPercent: 8,
               ease: "none",
               immediateRender: false,
               scrollTrigger: {
                 trigger: sectionRef.current,
                 start: "20px top",
                 end: "75% top",
-                scrub: 0.8,
+                scrub: true,
               },
             }
           );
@@ -173,7 +159,7 @@ export function HeroSection({
                 trigger: sectionRef.current,
                 start: "20px top",
                 end: "55% top",
-                scrub: 0.8,
+                scrub: true,
               },
             }
           );
@@ -183,15 +169,15 @@ export function HeroSection({
             heroCopyRef.current,
             { y: 0, opacity: 1 },
             {
-              y: -18,
-              opacity: 0.12,
+              y: -16,
+              opacity: 0.15,
               ease: "none",
               immediateRender: false,
               scrollTrigger: {
                 trigger: sectionRef.current,
                 start: "30px top",
                 end: "48% top",
-                scrub: 0.8,
+                scrub: true,
               },
             }
           );
@@ -199,16 +185,16 @@ export function HeroSection({
         if (introBlockRef.current) {
           gsap.fromTo(
             introBlockRef.current,
-            { y: 20, opacity: 0.7 },
+            { y: 18, opacity: 0.85 },
             {
               y: 0,
               opacity: 1,
               ease: "none",
               scrollTrigger: {
                 trigger: introBlockRef.current,
-                start: "top 92%",
-                end: "top 52%",
-                scrub: 0.7,
+                start: "top 95%",
+                end: "top 60%",
+                scrub: true,
               },
             }
           );
@@ -227,12 +213,10 @@ export function HeroSection({
 
   return (
     <section ref={sectionRef} id="top" className="bg-white">
-      {/* Subtle Inset Hero Container using Small Viewport Height (svh) for Mobile Stability */}
       <div className="flex w-full items-center justify-center p-2 sm:p-4">
         <div
           ref={frameRef}
-          style={{ clipPath: "inset(3% 3% 3% 3% round 28px)" }}
-          className="relative h-[84svh] min-h-[540px] max-h-[860px] sm:h-[92svh] w-full overflow-hidden rounded-[22px] sm:rounded-[26px] bg-[#0E1012] shadow-elevated will-change-[transform,clip-path]"
+          className="relative h-[84svh] min-h-[540px] max-h-[860px] sm:h-[92svh] w-full overflow-hidden rounded-[22px] sm:rounded-[26px] bg-[#0E1012] shadow-elevated will-change-transform"
         >
           {/* Architectural Background Photography */}
           <div
@@ -258,13 +242,11 @@ export function HeroSection({
             ))}
           </div>
 
-          {/* Balanced Atmospheric Scrim */}
           <div
             aria-hidden="true"
             className="absolute inset-0 bg-gradient-to-b from-[#0E1012]/45 via-[#0E1012]/15 to-[#0E1012]/85"
           />
 
-          {/* Subtle Oversized Watermark Behind Horizon */}
           <div
             ref={watermarkRef}
             aria-hidden="true"
@@ -342,26 +324,13 @@ export function HeroSection({
       >
         <div className="grid grid-cols-1 gap-6 sm:gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-6">
-            <GeneratedBlock
-              trigger="visible"
-              options={{
-                variant: "text",
-                duration: 2100,
-                fadeDelay: 80,
-                fade: 90,
-                fadeStagger: 35,
-                fadeBy: "word",
-                particles: true,
-              }}
-            >
-              <h2 className="traced-heading text-[clamp(1.75rem,6vw,2.75rem)] font-medium tracking-[-0.035em] leading-[1.1] text-[#111315] max-w-[19ch]">
-                Sixty-four quiet rooms for{" "}
-                <span className="font-editorial italic font-normal text-[1.08em] tracking-[-0.015em]">
-                  unhurried
-                </span>{" "}
-                city stays.
-              </h2>
-            </GeneratedBlock>
+            <h2 className="font-display text-[clamp(1.75rem,6vw,2.75rem)] font-medium tracking-[-0.035em] leading-[1.1] text-[#111315] max-w-[19ch]">
+              Sixty-four quiet rooms for{" "}
+              <span className="font-editorial italic font-normal text-[1.08em] tracking-[-0.015em]">
+                unhurried
+              </span>{" "}
+              city stays.
+            </h2>
           </div>
 
           <div className="lg:col-span-6 flex flex-col gap-3.5 sm:gap-4 lg:pb-1">

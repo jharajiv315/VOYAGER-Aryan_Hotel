@@ -18,7 +18,6 @@ import {
 import { ROOMS, RoomCategory, RoomType } from "@/data/hotel";
 import { LearnMoreButton } from "./LearnMoreLink";
 import { SubtleNumber } from "./SubtleNumber";
-import { GeneratedBlock } from "./GenerateEffects";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -61,7 +60,7 @@ export function RoomsCollection({
       mm.add("(prefers-reduced-motion: no-preference)", () => {
         gsap.fromTo(
           ".rooms-card-shell",
-          { opacity: 0.6, y: 34, scale: 0.965 },
+          { opacity: 0.72, y: 24, scale: 0.975 },
           {
             opacity: 1,
             y: 0,
@@ -70,8 +69,8 @@ export function RoomsCollection({
             scrollTrigger: {
               trigger: ".rooms-card-shell",
               start: "top 92%",
-              end: "top 42%",
-              scrub: 0.75,
+              end: "top 48%",
+              scrub: true,
             },
           }
         );
@@ -79,15 +78,15 @@ export function RoomsCollection({
         if (photoParallaxRef.current) {
           gsap.fromTo(
             photoParallaxRef.current,
-            { yPercent: -5 },
+            { yPercent: -4 },
             {
-              yPercent: 5,
+              yPercent: 4,
               ease: "none",
               scrollTrigger: {
                 trigger: ".rooms-card-shell",
                 start: "top bottom",
                 end: "bottom top",
-                scrub: 0.75,
+                scrub: true,
               },
             }
           );
@@ -162,35 +161,16 @@ export function RoomsCollection({
         {/* Header + Sliding Pill Tabs */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div>
-            <GeneratedBlock
-              trigger="visible"
-              options={{ variant: "small-text", duration: 1200 }}
-            >
-              <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#787F8A]">
-                Accommodations
-              </p>
-            </GeneratedBlock>
-
-            <GeneratedBlock
-              trigger="visible"
-              options={{
-                variant: "text",
-                duration: 2000,
-                fadeDelay: 80,
-                fade: 90,
-                fadeStagger: 35,
-                fadeBy: "word",
-                particles: true,
-              }}
-            >
-              <h2 className="traced-heading mt-2 text-3xl sm:text-5xl font-medium tracking-[-0.03em] text-[#111315]">
-                Discover your{" "}
-                <span className="font-editorial italic font-normal text-[1.08em] tracking-[-0.015em]">
-                  ideal room
-                </span>
-                .
-              </h2>
-            </GeneratedBlock>
+            <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#787F8A]">
+              Accommodations
+            </p>
+            <h2 className="mt-2 text-3xl sm:text-5xl font-medium tracking-[-0.03em] text-[#111315]">
+              Discover your{" "}
+              <span className="font-editorial italic font-normal text-[1.08em] tracking-[-0.015em]">
+                ideal room
+              </span>
+              .
+            </h2>
           </div>
 
           <div

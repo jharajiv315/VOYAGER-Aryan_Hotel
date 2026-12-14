@@ -4,7 +4,6 @@ import React, { useEffect, useRef } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { GeneratedBlock } from "./GenerateEffects";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -67,20 +66,18 @@ export function SpacesShowcase() {
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        // Opposing 2D Parallax on the Architectural Spaces Grid
         if (leftMediaRef.current) {
           gsap.fromTo(
             leftMediaRef.current,
-            { yPercent: -6, scale: 1.07 },
+            { yPercent: -5 },
             {
-              yPercent: 6,
-              scale: 1.01,
+              yPercent: 5,
               ease: "none",
               scrollTrigger: {
                 trigger: "#spaces",
                 start: "top bottom",
                 end: "bottom top",
-                scrub: 0.75,
+                scrub: true,
               },
             }
           );
@@ -89,16 +86,15 @@ export function SpacesShowcase() {
         if (rightTopRef.current) {
           gsap.fromTo(
             rightTopRef.current,
-            { yPercent: 6, scale: 1.06 },
+            { yPercent: 5 },
             {
-              yPercent: -6,
-              scale: 1,
+              yPercent: -5,
               ease: "none",
               scrollTrigger: {
                 trigger: "#spaces",
                 start: "top bottom",
                 end: "bottom top",
-                scrub: 0.75,
+                scrub: true,
               },
             }
           );
@@ -107,30 +103,28 @@ export function SpacesShowcase() {
         if (rightBotRef.current) {
           gsap.fromTo(
             rightBotRef.current,
-            { yPercent: 4, scale: 1.05 },
+            { yPercent: 4 },
             {
-              yPercent: -5,
-              scale: 1,
+              yPercent: -4,
               ease: "none",
               scrollTrigger: {
                 trigger: "#spaces",
                 start: "top bottom",
                 end: "bottom top",
-                scrub: 0.75,
+                scrub: true,
               },
             }
           );
         }
 
-        // Apple-Style Sticky Dwell + Scrubbed 2D Arc Fan-Out (Desktop/Tablet only; mobile uses swipe carousel)
-        mm.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
+        mm.add("(min-width: 768px)", () => {
           const cards = gsap.utils.toArray<HTMLElement>(".arc-card");
           const arcTl = gsap.timeline({
             scrollTrigger: {
               trigger: ".arc-runway",
               start: "top 75%",
               end: "bottom bottom",
-              scrub: 0.85,
+              scrub: true,
             },
           });
 
@@ -141,10 +135,10 @@ export function SpacesShowcase() {
               card,
               {
                 x: item.clusterX,
-                y: item.baseY + 56,
+                y: item.baseY + 46,
                 rotate: 0,
-                scale: 0.9,
-                opacity: 0.65,
+                scale: 0.92,
+                opacity: 0.72,
               },
               {
                 x: 0,
@@ -162,9 +156,9 @@ export function SpacesShowcase() {
           if (arcTrackRef.current) {
             arcTl.fromTo(
               arcTrackRef.current,
-              { xPercent: 2 },
+              { xPercent: 1.5 },
               {
-                xPercent: -2,
+                xPercent: -1.5,
                 ease: "none",
                 duration: 0.35,
               },
@@ -185,14 +179,9 @@ export function SpacesShowcase() {
         <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div>
-              <GeneratedBlock
-                trigger="visible"
-                options={{ variant: "small-text", duration: 1300 }}
-              >
-                <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#787F8A]">
-                  Architecture &amp; Light
-                </p>
-              </GeneratedBlock>
+              <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#787F8A]">
+                Architecture &amp; Light
+              </p>
               <h2 className="mt-2 text-3xl sm:text-4xl font-medium tracking-[-0.03em] text-[#111315]">
                 Quiet spaces across{" "}
                 <span className="font-editorial italic font-normal text-[1.12em] tracking-[-0.015em]">
@@ -208,7 +197,6 @@ export function SpacesShowcase() {
           </div>
 
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
-            {/* Large Left Feature Card */}
             <div className="group lg:col-span-7 relative h-[360px] sm:h-[520px] overflow-hidden rounded-[24px] bg-[#F5F5F7] shadow-soft transition-shadow duration-500 hover:shadow-elevated">
               <div
                 ref={leftMediaRef}
@@ -238,7 +226,6 @@ export function SpacesShowcase() {
               </div>
             </div>
 
-            {/* Right Stacked Cards */}
             <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4">
               <div className="group relative h-[240px] sm:h-[252px] overflow-hidden rounded-[24px] bg-[#F5F5F7] shadow-soft transition-shadow duration-500 hover:shadow-elevated">
                 <div
@@ -298,40 +285,20 @@ export function SpacesShowcase() {
         </div>
       </section>
 
-      {/* Apple Sticky Dwell Runway + Scrubbed 2D Fanned Arc Gallery */}
-      <section className="arc-runway relative bg-white lg:min-h-[145vh] py-16 lg:py-24">
-        <div className="lg:sticky lg:top-16 overflow-x-clip py-8 sm:py-12">
+      {/* Sticky Dwell Runway + 2D Fanned Arc Gallery */}
+      <section className="arc-runway relative bg-white lg:min-h-[120vh] py-16 lg:py-20">
+        <div className="lg:sticky lg:top-16 overflow-x-clip py-8 sm:py-10">
           <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12 text-center">
-            <GeneratedBlock
-              trigger="visible"
-              options={{ variant: "small-text", duration: 1200 }}
-            >
-              <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#787F8A]">
-                Inside Aryan Hotel
-              </p>
-            </GeneratedBlock>
-
-            <GeneratedBlock
-              trigger="visible"
-              options={{
-                variant: "text",
-                duration: 2100,
-                fadeDelay: 80,
-                fade: 90,
-                fadeStagger: 35,
-                fadeBy: "word",
-                particles: true,
-              }}
-            >
-              <h2 className="traced-heading mt-3 text-3xl sm:text-5xl font-medium tracking-[-0.03em] text-[#111315] max-w-xl mx-auto leading-[1.08]">
-                Calm Materials,{" "}
-                <span className="font-editorial italic font-normal text-[1.1em] tracking-[-0.015em]">
-                  Measured
-                </span>{" "}
-                Proportions.
-              </h2>
-            </GeneratedBlock>
-
+            <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#787F8A]">
+              Inside Aryan Hotel
+            </p>
+            <h2 className="mt-3 text-3xl sm:text-5xl font-medium tracking-[-0.03em] text-[#111315] max-w-xl mx-auto leading-[1.08]">
+              Calm Materials,{" "}
+              <span className="font-editorial italic font-normal text-[1.1em] tracking-[-0.015em]">
+                Measured
+              </span>{" "}
+              Proportions.
+            </h2>
             <p className="mt-4 text-sm sm:text-base text-[#5E646E] max-w-md mx-auto leading-relaxed">
               Every suite, lounge, and subterranean pool shares the same honest
               stone, timber, and quiet daylight.

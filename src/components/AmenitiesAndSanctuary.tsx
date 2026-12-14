@@ -6,7 +6,6 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ChevronLeft, ChevronRight, Play, X } from "lucide-react";
 import { AMENITIES, SANCTUARY_GALLERY } from "@/data/hotel";
-import { GeneratedBlock } from "./GenerateEffects";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -44,15 +43,16 @@ export function AmenitiesAndSanctuary() {
         if (sanctuaryCardRef.current) {
           gsap.fromTo(
             sanctuaryCardRef.current,
-            { clipPath: "inset(5% 4% 5% 4% round 34px)" },
+            { scale: 0.96, opacity: 0.85 },
             {
-              clipPath: "inset(0% 0% 0% 0% round 28px)",
+              scale: 1,
+              opacity: 1,
               ease: "none",
               scrollTrigger: {
                 trigger: "#sanctuary",
-                start: "top 88%",
-                end: "top 32%",
-                scrub: 0.85,
+                start: "top 90%",
+                end: "top 38%",
+                scrub: true,
               },
             }
           );
@@ -61,7 +61,7 @@ export function AmenitiesAndSanctuary() {
         if (poolBgRef.current) {
           gsap.fromTo(
             poolBgRef.current,
-            { scale: 1.12, yPercent: -4 },
+            { scale: 1.09, yPercent: -4 },
             {
               scale: 1.01,
               yPercent: 4,
@@ -70,7 +70,7 @@ export function AmenitiesAndSanctuary() {
                 trigger: "#sanctuary",
                 start: "top bottom",
                 end: "bottom top",
-                scrub: 0.85,
+                scrub: true,
               },
             }
           );
@@ -110,14 +110,9 @@ export function AmenitiesAndSanctuary() {
         <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
             <div className="lg:col-span-4 lg:sticky lg:top-28 lg:self-start">
-              <GeneratedBlock
-                trigger="visible"
-                options={{ variant: "small-text", duration: 1200 }}
-              >
-                <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#787F8A]">
-                  In-House Access
-                </p>
-              </GeneratedBlock>
+              <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#787F8A]">
+                In-House Access
+              </p>
 
               <h2 className="mt-2.5 text-3xl sm:text-4xl font-medium tracking-[-0.03em] leading-[1.12] text-[#111315]">
                 Included with{" "}
@@ -163,7 +158,7 @@ export function AmenitiesAndSanctuary() {
       <section id="sanctuary" className="px-3 sm:px-6 pb-20 sm:pb-28">
         <div
           ref={sanctuaryCardRef}
-          className="group relative mx-auto max-w-[1360px] min-h-[460px] sm:min-h-[560px] overflow-hidden rounded-[24px] sm:rounded-[28px] bg-[#0E1012] flex items-end shadow-soft transition-shadow duration-500 hover:shadow-elevated will-change-[clip-path]"
+          className="group relative mx-auto max-w-[1360px] min-h-[460px] sm:min-h-[560px] overflow-hidden rounded-[24px] sm:rounded-[28px] bg-[#0E1012] flex items-end shadow-soft transition-shadow duration-500 hover:shadow-elevated will-change-transform"
         >
           <div ref={poolBgRef} className="absolute inset-0 will-change-transform">
             <Image
