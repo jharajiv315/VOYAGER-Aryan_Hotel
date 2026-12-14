@@ -1,12 +1,8 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import React, { useState } from "react";
 import { Copy } from "lucide-react";
 import { FAQS } from "@/data/hotel";
-
-gsap.registerPlugin(ScrollTrigger);
 
 interface FaqSectionProps {
   onCopyEmail: () => void;
@@ -15,44 +11,13 @@ interface FaqSectionProps {
 
 export function FaqSection({ onCopyEmail, onOpenReserve }: FaqSectionProps) {
   const [openId, setOpenId] = useState<string | null>(FAQS[0].id);
-  const sectionRef = useRef<HTMLElement | null>(null);
-
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
-        gsap.fromTo(
-          ".faq-row",
-          { opacity: 0.01, y: 14 },
-          {
-            opacity: 1,
-            y: 0,
-            duration: 0.42,
-            stagger: 0.04,
-            ease: "power3.out",
-            clearProps: "opacity,transform",
-            scrollTrigger: {
-              trigger: ".faq-list",
-              start: "top 94%",
-              once: true,
-            },
-          }
-        );
-      });
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, []);
 
   const toggle = (id: string) => {
     setOpenId((prev) => (prev === id ? null : id));
-    setTimeout(() => {
-      ScrollTrigger.refresh();
-    }, 380);
   };
 
   return (
-    <section ref={sectionRef} id="faq" className="bg-[#F5EFE6] py-16 sm:py-24">
+    <section id="faq" className="bg-[#F5EFE6] py-16 sm:py-24">
       <div className="mx-auto max-w-[1360px] px-4 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 gap-10 sm:gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Left Sticky Header + Editorial Desk */}
