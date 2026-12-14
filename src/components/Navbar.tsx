@@ -2,6 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
+import { AryanMark } from "./AryanMark";
 
 interface NavbarProps {
   visible: boolean;
@@ -44,14 +45,17 @@ export function Navbar({ visible, onOpenReserve }: NavbarProps) {
             : "max-w-[1360px] rounded-full border border-transparent px-3 py-2 text-white"
         }`}
       >
-        {/* Minimalist Dual-Type Wordmark */}
+        {/* Minimalist Architectural Mark + Dual-Type Wordmark */}
         <a
           href="#top"
-          className="group inline-flex items-baseline gap-1.5 text-base sm:text-[18px] tracking-[-0.03em] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111315] rounded-full px-1.5 py-0.5"
+          className="group inline-flex items-center gap-2.5 text-base sm:text-[18px] tracking-[-0.03em] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111315] rounded-full px-1 py-0.5"
         >
-          <span className="font-semibold">Aryan</span>
-          <span className="font-editorial italic text-[20px] sm:text-[22px] font-normal opacity-85 transition-opacity duration-200 group-hover:opacity-100">
-            Hotel
+          <AryanMark className="h-7 w-7 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105" />
+          <span className="inline-flex items-baseline gap-1.5">
+            <span className="font-semibold">Aryan</span>
+            <span className="font-editorial italic text-[20px] sm:text-[22px] font-normal opacity-85 transition-opacity duration-200 group-hover:opacity-100">
+              Hotel
+            </span>
           </span>
         </a>
 

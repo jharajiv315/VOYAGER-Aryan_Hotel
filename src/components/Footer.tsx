@@ -4,6 +4,7 @@ import React, { useEffect, useRef } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { AryanMark } from "./AryanMark";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -72,12 +73,15 @@ export function Footer({ onOpenReserve, onCopyEmail }: FooterProps) {
           {/* Minimalist 4-Column Directory */}
           <div className="grid grid-cols-2 gap-10 py-14 lg:grid-cols-4 text-xs">
             <div className="col-span-2 lg:col-span-1">
-              <p className="text-base font-semibold tracking-[-0.02em] text-white">
-                Aryan{" "}
-                <span className="font-editorial italic font-normal text-lg opacity-85">
-                  Hotel
-                </span>
-              </p>
+              <div className="inline-flex items-center gap-2.5 text-white">
+                <AryanMark className="h-7 w-7" />
+                <p className="text-base font-semibold tracking-[-0.02em] text-white">
+                  Aryan{" "}
+                  <span className="font-editorial italic font-normal text-lg opacity-85">
+                    Hotel
+                  </span>
+                </p>
+              </div>
               <p className="mt-3 leading-relaxed text-white/55 max-w-[28ch]">
                 42 Mercer Avenue, Riverfront District. Sixty-four rooms, thermal
                 baths, and The Conservatory.
