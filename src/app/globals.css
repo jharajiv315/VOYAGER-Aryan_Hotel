@@ -244,88 +244,64 @@ h1, h2, h3 {
   }
 }
 
-/* ── PropAngel-Inspired Liquid Dome-Sweep Button Hover ──────────── */
+/* ── Subtle Tactile Button Hover ─────────────────────────────────── */
 .btn-sweep {
   position: relative;
-  overflow: hidden;
-  isolation: isolate;
   transition:
-    color 340ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 340ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 200ms cubic-bezier(0.25, 1, 0.5, 1),
-    box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-.btn-sweep::before {
-  content: "";
-  position: absolute;
-  width: 145%;
-  aspect-ratio: 1 / 1;
-  left: -22.5%;
-  top: 100%;
-  border-radius: 50%;
-  transform: translateY(0);
-  transition: transform 480ms cubic-bezier(0.22, 1, 0.36, 1);
-  z-index: 0;
-  pointer-events: none;
-  will-change: transform;
-}
-.btn-sweep > * {
-  position: relative;
-  z-index: 1;
+    background-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 180ms cubic-bezier(0.25, 1, 0.5, 1),
+    box-shadow 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .btn-sweep:hover {
   transform: translateY(-1px);
 }
-.btn-sweep:hover::before {
-  transform: translateY(-86%);
-}
 .btn-sweep:active {
-  transform: translateY(0) scale(0.98);
+  transform: translateY(0) scale(0.985);
 }
 
 .btn-sweep--dark {
-  background-color: #111315;
-  color: #ffffff;
-  border: 1px solid #111315;
-}
-.btn-sweep--dark::before {
-  background-color: #ffffff;
+  background-color: #182922;
+  color: #f5efe6;
+  border: 1px solid #182922;
 }
 .btn-sweep--dark:hover {
-  color: #111315;
-  border-color: #111315;
+  background-color: #233a30;
+  border-color: #233a30;
+  color: #f5efe6;
+  box-shadow: 0 6px 18px rgba(24, 41, 34, 0.16);
 }
 
 .btn-sweep--light {
-  background-color: #ffffff;
-  color: #111315;
-  border: 1px solid #d0d4da;
-}
-.btn-sweep--light::before {
-  background-color: #111315;
+  background-color: #f5efe6;
+  color: #1b1917;
+  border: 1px solid rgba(27, 25, 23, 0.22);
 }
 .btn-sweep--light:hover {
-  color: #ffffff;
-  border-color: #111315;
+  background-color: #eae2d3;
+  border-color: rgba(27, 25, 23, 0.42);
+  color: #1b1917;
 }
 
 .btn-sweep--hero-light {
-  background-color: #ffffff;
-  color: #111315;
-  border: 1px solid rgba(255, 255, 255, 0.95);
-}
-.btn-sweep--hero-light::before {
-  background-color: #111315;
+  background-color: #c69c6d;
+  color: #182922;
+  border: 1px solid #c69c6d;
 }
 .btn-sweep--hero-light:hover {
-  color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.35);
+  background-color: #d9b387;
+  border-color: #d9b387;
+  color: #182922;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .btn-sweep,
-  .btn-sweep::before {
+  .btn-sweep {
     transition: none !important;
+  }
+  .btn-sweep:hover,
+  .btn-sweep:active {
+    transform: none !important;
   }
 }
 
