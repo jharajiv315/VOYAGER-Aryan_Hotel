@@ -23,7 +23,7 @@ export function Navbar({ visible, onOpenReserve }: NavbarProps) {
 
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 36);
+      setScrolled(window.scrollY > 24);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -32,24 +32,26 @@ export function Navbar({ visible, onOpenReserve }: NavbarProps) {
 
   return (
     <header
-      className={`fixed top-0 inset-x-0 z-40 transition-colors duration-300 ${
+      className={`fixed top-0 inset-x-0 z-40 transition-all duration-300 ${
         visible ? "opacity-100" : "opacity-0 pointer-events-none"
       } ${
         scrolled
-          ? "bg-[#182922]/95 backdrop-blur-md border-b border-white/12"
-          : "bg-[#182922] border-b border-white/10"
+          ? "bg-[#FAF8F5]/88 backdrop-blur-xl border-b border-[#2C211B]/10"
+          : "bg-[#FAF8F5] border-b border-[#2C211B]/8"
       }`}
     >
-      <div className="mx-auto flex h-16 sm:h-20 max-w-[1360px] items-center justify-between px-4 sm:px-8 lg:px-12 text-[#F5EFE6]">
+      <div className="mx-auto flex h-16 sm:h-[72px] max-w-[1360px] items-center justify-between px-4 sm:px-8 lg:px-12 text-[#1C1816]">
         {/* Brand Wordmark */}
         <a
           href="#top"
-          className="inline-flex items-center gap-2.5 text-[16px] sm:text-[18px] tracking-[-0.02em] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C69C6D] shrink-0"
+          className="inline-flex items-center gap-2.5 text-[16px] sm:text-[18px] tracking-[-0.02em] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5E3C] shrink-0"
         >
-          <AryanMark className="h-6 w-6 sm:h-7 sm:w-7 text-[#C69C6D]" />
+          <AryanMark className="h-6 w-6 sm:h-7 sm:w-7 text-[#8B5E3C]" />
           <span className="inline-flex items-baseline gap-1.5">
-            <span className="font-semibold tracking-[-0.02em]">Aryan</span>
-            <span className="font-editorial italic text-[20px] sm:text-[22px] font-normal text-[#E5C9A8]">
+            <span className="font-semibold tracking-[-0.02em] text-[#1C1816]">
+              Aryan
+            </span>
+            <span className="font-editorial italic text-[20px] sm:text-[22px] font-normal text-[#8B5E3C]">
               Hotel
             </span>
           </span>
@@ -64,7 +66,7 @@ export function Navbar({ visible, onOpenReserve }: NavbarProps) {
             <a
               key={item.href}
               href={item.href}
-              className="text-xs font-medium uppercase tracking-[0.14em] text-[#D8D2C7] transition-colors duration-200 hover:text-[#C69C6D]"
+              className="text-xs font-medium uppercase tracking-[0.14em] text-[#635850] transition-colors duration-200 hover:text-[#2C211B]"
             >
               {item.label}
             </a>
@@ -76,9 +78,9 @@ export function Navbar({ visible, onOpenReserve }: NavbarProps) {
           <button
             type="button"
             onClick={onOpenReserve}
-            className="cursor-pointer rounded-full border border-[#C69C6D] bg-[#C69C6D] px-5 py-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#182922] transition-colors duration-200 hover:bg-[#D9B387]"
+            className="btn-sweep btn-sweep--dark cursor-pointer rounded-full px-5 py-2 text-[11px] font-semibold uppercase tracking-[0.14em]"
           >
-            Reserve
+            <span>Reserve</span>
           </button>
 
           <button
@@ -86,7 +88,7 @@ export function Navbar({ visible, onOpenReserve }: NavbarProps) {
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((o) => !o)}
-            className="md:hidden cursor-pointer inline-flex h-9 w-9 items-center justify-center border border-white/20 text-[#F5EFE6] transition-colors hover:border-[#C69C6D]"
+            className="md:hidden cursor-pointer inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#2C211B]/15 text-[#1C1816] transition-colors hover:border-[#8B5E3C]"
           >
             {mobileOpen ? (
               <X className="h-4 w-4" />
@@ -97,19 +99,19 @@ export function Navbar({ visible, onOpenReserve }: NavbarProps) {
         </div>
       </div>
 
-      {/* Full-Width Architectural Mobile Drawer */}
+      {/* Frosted Mobile Drawer */}
       {mobileOpen && (
         <nav
           aria-label="Mobile navigation"
-          className="md:hidden border-t border-white/10 bg-[#182922] px-4 py-4 text-[#F5EFE6]"
+          className="md:hidden border-t border-[#2C211B]/10 bg-[#FAF8F5]/95 backdrop-blur-xl px-4 py-4 text-[#1C1816]"
         >
-          <ul className="flex flex-col divide-y divide-white/10">
+          <ul className="flex flex-col divide-y divide-[#2C211B]/10">
             {NAV_LINKS.map((item) => (
               <li key={item.href}>
                 <a
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
-                  className="block py-3.5 text-xs font-medium uppercase tracking-[0.14em] text-[#D8D2C7] hover:text-[#C69C6D]"
+                  className="block py-3.5 text-xs font-medium uppercase tracking-[0.14em] text-[#635850] hover:text-[#2C211B]"
                 >
                   {item.label}
                 </a>

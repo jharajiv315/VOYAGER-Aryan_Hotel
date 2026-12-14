@@ -33,24 +33,24 @@ export function HeroSection({
   };
 
   return (
-    <section id="top" className="bg-[#182922] text-[#F5EFE6]">
-      {/* Split Architectural Hero */}
+    <section id="top" className="bg-[#FAF8F5] text-[#1C1816]">
+      {/* Airy Apple-Clean Split Hero with Smoked Walnut & Cognac Accents */}
       <div className="mx-auto max-w-[1360px] px-4 sm:px-8 lg:px-12 pt-24 sm:pt-32 pb-12 sm:pb-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           {/* Left Editorial Column */}
           <div className="lg:col-span-5 flex flex-col justify-between">
             <div>
-              <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#C69C6D]">
+              <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#8B5E3C]">
                 42 Mercer Avenue &middot; Riverfront District
               </p>
-              <h1 className="mt-4 font-editorial text-[clamp(2.6rem,5vw,4.5rem)] font-normal leading-[1.03] tracking-[-0.02em] text-[#F5EFE6]">
+              <h1 className="mt-4 font-editorial text-[clamp(2.6rem,5vw,4.5rem)] font-normal leading-[1.03] tracking-[-0.02em] text-[#1C1816]">
                 A quiet house of{" "}
-                <span className="italic text-[#E5C9A8]">
+                <span className="italic text-[#8B5E3C]">
                   limestone &amp; oak
                 </span>
                 .
               </h1>
-              <p className="mt-5 text-sm sm:text-base leading-relaxed text-[#D8D2C7] max-w-[40ch]">
+              <p className="mt-5 text-sm sm:text-base leading-relaxed text-[#635850] max-w-[40ch]">
                 Sixty-four private rooms and suites steps from the riverfront
                 galleries. Direct reservations include conservatory breakfast and
                 thermal bath access.
@@ -61,26 +61,26 @@ export function HeroSection({
               <button
                 type="button"
                 onClick={onQuickReserve}
-                className="cursor-pointer rounded-full bg-[#C69C6D] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#182922] transition-colors duration-200 hover:bg-[#D9B387]"
+                className="btn-sweep btn-sweep--dark cursor-pointer rounded-full px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.12em]"
               >
-                Reserve a Stay
+                <span>Reserve a Stay</span>
               </button>
               <a
                 href="#rooms"
-                className="inline-flex items-center gap-2 border-b border-[#F5EFE6]/35 pb-1 text-xs font-medium uppercase tracking-[0.12em] text-[#F5EFE6] transition-colors duration-200 hover:border-[#C69C6D] hover:text-[#C69C6D]"
+                className="inline-flex items-center gap-2 border-b border-[#2C211B]/25 pb-1 text-xs font-medium uppercase tracking-[0.12em] text-[#2C211B] transition-colors duration-200 hover:border-[#8B5E3C] hover:text-[#8B5E3C]"
               >
                 Explore Rooms
               </a>
             </div>
 
-            <div className="mt-10 pt-6 border-t border-white/12 flex items-center justify-between text-xs text-[#B8B2A6]">
+            <div className="mt-10 pt-6 border-t border-[#2C211B]/12 flex items-center justify-between text-xs text-[#635850]">
               <span>{activeSlide.caption}</span>
               <div className="flex items-center gap-2">
                 <button
                   type="button"
                   aria-label="Previous hero photograph"
                   onClick={() => cycleSlide(-1)}
-                  className="cursor-pointer flex h-9 w-9 items-center justify-center rounded-full border border-white/20 text-[#F5EFE6] transition-colors hover:border-[#C69C6D] hover:text-[#C69C6D]"
+                  className="cursor-pointer flex h-9 w-9 items-center justify-center rounded-full border border-[#2C211B]/20 text-[#2C211B] transition-colors hover:border-[#8B5E3C] hover:text-[#8B5E3C]"
                 >
                   <ChevronLeft className="h-4 w-4" />
                 </button>
@@ -88,7 +88,7 @@ export function HeroSection({
                   type="button"
                   aria-label="Next hero photograph"
                   onClick={() => cycleSlide(1)}
-                  className="cursor-pointer flex h-9 w-9 items-center justify-center rounded-full border border-white/20 text-[#F5EFE6] transition-colors hover:border-[#C69C6D] hover:text-[#C69C6D]"
+                  className="cursor-pointer flex h-9 w-9 items-center justify-center rounded-full border border-[#2C211B]/20 text-[#2C211B] transition-colors hover:border-[#8B5E3C] hover:text-[#8B5E3C]"
                 >
                   <ChevronRight className="h-4 w-4" />
                 </button>
@@ -98,7 +98,7 @@ export function HeroSection({
 
           {/* Right Unboxed Architectural Photography */}
           <div className="lg:col-span-7">
-            <div className="relative h-[380px] sm:h-[520px] lg:h-[600px] w-full overflow-hidden bg-[#111C17]">
+            <div className="relative h-[380px] sm:h-[520px] lg:h-[600px] w-full overflow-hidden rounded-2xl bg-[#F2ECE4]">
               {HERO_SLIDES.map((slide, idx) => (
                 <div
                   key={slide.id}
@@ -121,8 +121,8 @@ export function HeroSection({
         </div>
       </div>
 
-      {/* Warm Sand Booking Strip */}
-      <div className="bg-[#E5DCCB] text-[#1B1917] border-y border-[#1B1917]/10">
+      {/* Soft Sand Booking Strip */}
+      <div className="bg-[#F2ECE4] text-[#1C1816] border-y border-[#2C211B]/10">
         <div className="mx-auto max-w-[1360px] px-4 sm:px-8 lg:px-12 py-8 sm:py-10">
           <BookingDock
             searchQuery={searchQuery}

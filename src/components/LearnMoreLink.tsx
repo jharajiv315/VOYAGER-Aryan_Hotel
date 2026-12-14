@@ -22,7 +22,7 @@ export function LearnMoreButton({
       ? "btn-sweep btn-sweep--dark px-6 py-3 text-xs font-medium rounded-full"
       : variant === "light"
       ? "btn-sweep btn-sweep--hero-light px-6 py-3 text-xs font-medium rounded-full shadow-sm"
-      : "text-[#1B1917] hover:text-[#5C564E] py-1 text-xs font-medium";
+      : "text-[#1C1816] hover:text-[#635850] py-1 text-xs font-medium";
 
   const icon = (
     <span className="t-learn-chevron ml-2 items-center" aria-hidden="true">

@@ -40,7 +40,7 @@ export default function RootLayout({
       data-theme="light"
       className={`${dmSans.variable} ${cormorant.variable} h-full antialiased`}
     >
-      <body className="min-h-full bg-[#F4EFE6] text-[#1B1917] font-sans text-[16px] leading-[1.6] selection:bg-[#182922]/15 selection:text-[#182922]">
+      <body className="min-h-full bg-[#FAF8F5] text-[#1C1816] font-sans text-[16px] leading-[1.6] selection:bg-[#8B5E3C]/15 selection:text-[#2C211B]">
         {children}
       </body>
     </html>

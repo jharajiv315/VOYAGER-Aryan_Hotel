@@ -54,17 +54,17 @@ export function RoomsCollection({
   };
 
   return (
-    <section id="rooms" className="bg-[#182922] py-16 sm:py-28 text-[#F5EFE6]">
+    <section id="rooms" className="bg-[#2C211B] py-16 sm:py-28 text-[#FAF8F5]">
       <div className="mx-auto max-w-[1360px] px-4 sm:px-8 lg:px-12">
         {/* Header + Clean Architectural Category Tabs */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-white/12">
           <div>
-            <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#C69C6D]">
+            <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#C89D7C]">
               64 Rooms &middot; Direct Best-Rate Guarantee
             </p>
-            <h2 className="mt-2.5 font-editorial text-3xl sm:text-5xl font-normal tracking-[-0.02em] text-[#F5EFE6]">
+            <h2 className="mt-2.5 font-editorial text-3xl sm:text-5xl font-normal tracking-[-0.02em] text-[#FAF8F5]">
               Discover your{" "}
-              <span className="italic text-[#E5C9A8]">ideal room</span>.
+              <span className="italic text-[#E5CEB9]">ideal room</span>.
             </h2>
           </div>
 
@@ -84,8 +84,8 @@ export function RoomsCollection({
                   onClick={() => handleSelectTab(t.id)}
                   className={`cursor-pointer whitespace-nowrap pb-1.5 text-xs font-medium uppercase tracking-[0.14em] transition-colors border-b ${
                     selected
-                      ? "border-[#C69C6D] text-[#C69C6D]"
-                      : "border-transparent text-[#B8B2A6] hover:text-[#F5EFE6]"
+                      ? "border-[#C89D7C] text-[#C89D7C]"
+                      : "border-transparent text-[#B8B2A6] hover:text-[#FAF8F5]"
                   }`}
                 >
                   {t.label}
@@ -101,7 +101,7 @@ export function RoomsCollection({
           <div className="order-2 lg:order-1 lg:col-span-5 flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-[#C69C6D]">
+                <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-[#C89D7C]">
                   {activeRoom.floors} &middot; {activeRoom.view}
                 </span>
                 {filteredRooms.length > 1 && (
@@ -110,7 +110,7 @@ export function RoomsCollection({
                       type="button"
                       aria-label="Previous room"
                       onClick={() => cycleRoom(-1)}
-                      className="cursor-pointer flex h-9 w-9 items-center justify-center rounded-full border border-white/20 text-[#F5EFE6] transition-colors hover:border-[#C69C6D] hover:text-[#C69C6D]"
+                      className="cursor-pointer flex h-9 w-9 items-center justify-center rounded-full border border-white/20 text-[#FAF8F5] transition-colors hover:border-[#C89D7C] hover:text-[#C89D7C]"
                     >
                       <ChevronLeft className="h-4 w-4" />
                     </button>
@@ -118,7 +118,7 @@ export function RoomsCollection({
                       type="button"
                       aria-label="Next room"
                       onClick={() => cycleRoom(1)}
-                      className="cursor-pointer flex h-9 w-9 items-center justify-center rounded-full border border-white/20 text-[#F5EFE6] transition-colors hover:border-[#C69C6D] hover:text-[#C69C6D]"
+                      className="cursor-pointer flex h-9 w-9 items-center justify-center rounded-full border border-white/20 text-[#FAF8F5] transition-colors hover:border-[#C89D7C] hover:text-[#C89D7C]"
                     >
                       <ChevronRight className="h-4 w-4" />
                     </button>
@@ -127,7 +127,7 @@ export function RoomsCollection({
               </div>
 
               <div className="mt-6 flex items-baseline gap-2">
-                <span className="font-editorial text-4xl sm:text-5xl font-normal tracking-[-0.02em] text-[#F5EFE6] tabular-nums">
+                <span className="font-editorial text-4xl sm:text-5xl font-normal tracking-[-0.02em] text-[#FAF8F5] tabular-nums">
                   ${activeRoom.pricePerNight}
                 </span>
                 <span className="text-xs font-medium uppercase tracking-[0.12em] text-[#B8B2A6]">
@@ -135,7 +135,7 @@ export function RoomsCollection({
                 </span>
               </div>
 
-              <h3 className="mt-2 font-editorial text-2xl sm:text-3xl font-normal text-[#E5C9A8]">
+              <h3 className="mt-2 font-editorial text-2xl sm:text-3xl font-normal text-[#E5CEB9]">
                 {activeRoom.name}
               </h3>
 
@@ -147,39 +147,39 @@ export function RoomsCollection({
               <div className="mt-7 grid grid-cols-2 gap-y-3.5 gap-x-4 border-y border-white/12 py-5 text-xs text-[#D8D2C7]">
                 <div className="flex items-center gap-2.5">
                   <Maximize2
-                    className="h-3.5 w-3.5 text-[#C69C6D]"
+                    className="h-3.5 w-3.5 text-[#C89D7C]"
                     aria-hidden="true"
                   />
                   <span className="tabular-nums">{activeRoom.sizeSqm} m&sup2;</span>
                 </div>
                 <div className="flex items-center gap-2.5">
-                  <Eye className="h-3.5 w-3.5 text-[#C69C6D]" aria-hidden="true" />
+                  <Eye className="h-3.5 w-3.5 text-[#C89D7C]" aria-hidden="true" />
                   <span>{activeRoom.view}</span>
                 </div>
                 <div className="flex items-center gap-2.5">
                   <BedDouble
-                    className="h-3.5 w-3.5 text-[#C69C6D]"
+                    className="h-3.5 w-3.5 text-[#C89D7C]"
                     aria-hidden="true"
                   />
                   <span>{activeRoom.bed}</span>
                 </div>
                 <div className="flex items-center gap-2.5">
                   <ShieldCheck
-                    className="h-3.5 w-3.5 text-[#C69C6D]"
+                    className="h-3.5 w-3.5 text-[#C89D7C]"
                     aria-hidden="true"
                   />
                   <span>{activeRoom.smoking}</span>
                 </div>
                 <div className="flex items-center gap-2.5">
                   <Users
-                    className="h-3.5 w-3.5 text-[#C69C6D]"
+                    className="h-3.5 w-3.5 text-[#C89D7C]"
                     aria-hidden="true"
                   />
                   <span className="tabular-nums">{activeRoom.occupancy}</span>
                 </div>
                 <div className="flex items-center gap-2.5">
                   <Coffee
-                    className="h-3.5 w-3.5 text-[#C69C6D]"
+                    className="h-3.5 w-3.5 text-[#C89D7C]"
                     aria-hidden="true"
                   />
                   <span>{activeRoom.breakfast}</span>
@@ -191,14 +191,14 @@ export function RoomsCollection({
               <button
                 type="button"
                 onClick={() => onBookRoom(activeRoom)}
-                className="cursor-pointer rounded-full bg-[#C69C6D] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#182922] transition-colors duration-200 hover:bg-[#D9B387]"
+                className="cursor-pointer rounded-full bg-[#C89D7C] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#2C211B] transition-colors duration-200 hover:bg-[#D8B394]"
               >
                 Book Now
               </button>
               <button
                 type="button"
                 onClick={() => onViewRoom(activeRoom)}
-                className="cursor-pointer inline-flex items-center gap-1.5 border-b border-[#F5EFE6]/35 pb-1 text-xs font-medium uppercase tracking-[0.12em] text-[#F5EFE6] transition-colors duration-200 hover:border-[#C69C6D] hover:text-[#C69C6D]"
+                className="cursor-pointer inline-flex items-center gap-1.5 border-b border-[#FAF8F5]/35 pb-1 text-xs font-medium uppercase tracking-[0.12em] text-[#FAF8F5] transition-colors duration-200 hover:border-[#C89D7C] hover:text-[#C89D7C]"
               >
                 <span>Room Details</span>
                 <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -208,7 +208,7 @@ export function RoomsCollection({
 
           {/* Right Unboxed Architectural Photograph */}
           <div className="order-1 lg:order-2 lg:col-span-7">
-            <div className="relative h-[280px] sm:h-[420px] lg:h-[490px] w-full overflow-hidden bg-[#111C17]">
+            <div className="relative h-[280px] sm:h-[420px] lg:h-[490px] w-full overflow-hidden bg-[#221914]">
               {filteredRooms.map((room) => (
                 <div
                   key={room.id}
@@ -242,15 +242,15 @@ export function RoomsCollection({
                 onClick={() => setActiveIndex(idx)}
                 className={`group cursor-pointer flex items-center justify-between gap-3 py-4 px-2 sm:px-4 text-left transition-colors duration-200 border-b-2 ${
                   isActive
-                    ? "border-[#C69C6D] text-[#F5EFE6]"
-                    : "border-transparent text-[#B8B2A6] hover:text-[#F5EFE6]"
+                    ? "border-[#C89D7C] text-[#FAF8F5]"
+                    : "border-transparent text-[#B8B2A6] hover:text-[#FAF8F5]"
                 }`}
               >
                 <div className="min-w-0">
                   <p className="text-[11px] font-medium text-[#B8B2A6] tabular-nums">
                     0{idx + 1} &middot; {room.sizeSqm} m&sup2;
                   </p>
-                  <p className="mt-0.5 truncate text-sm font-medium text-[#F5EFE6]">
+                  <p className="mt-0.5 truncate text-sm font-medium text-[#FAF8F5]">
                     {room.name}
                   </p>
                 </div>
@@ -258,7 +258,7 @@ export function RoomsCollection({
                 <div className="flex items-center gap-1 shrink-0">
                   <span
                     className={`text-xs font-medium tabular-nums ${
-                      isActive ? "text-[#C69C6D]" : "text-[#B8B2A6]"
+                      isActive ? "text-[#C89D7C]" : "text-[#B8B2A6]"
                     }`}
                   >
                     ${room.pricePerNight}
@@ -266,7 +266,7 @@ export function RoomsCollection({
                   <ArrowUpRight
                     className={`h-3.5 w-3.5 transition-opacity duration-200 ${
                       isActive
-                        ? "text-[#C69C6D] opacity-100"
+                        ? "text-[#C89D7C] opacity-100"
                         : "text-[#B8B2A6] opacity-0 group-hover:opacity-100"
                     }`}
                     aria-hidden="true"

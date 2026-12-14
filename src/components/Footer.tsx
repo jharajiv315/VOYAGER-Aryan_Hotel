@@ -11,21 +11,21 @@ interface FooterProps {
 
 export function Footer({ onOpenReserve, onCopyEmail }: FooterProps) {
   return (
-    <footer className="bg-[#111C17] text-[#F5EFE6] pt-16 sm:pt-24 pb-8 px-4 sm:px-8 lg:px-12 border-t border-white/10">
+    <footer className="bg-[#221914] text-[#FAF8F5] pt-16 sm:pt-24 pb-8 px-4 sm:px-8 lg:px-12 border-t border-white/10">
       <div className="mx-auto max-w-[1360px]">
         {/* Top Reservation CTA */}
         <div className="flex flex-col items-center text-center pb-14 border-b border-white/10">
-          <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#C69C6D]">
+          <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#C89D7C]">
             42 Mercer Avenue &middot; Riverfront District
           </p>
-          <h2 className="mt-3 font-editorial text-3xl sm:text-5xl font-normal tracking-[-0.02em] leading-[1.08] text-[#F5EFE6] max-w-2xl">
+          <h2 className="mt-3 font-editorial text-3xl sm:text-5xl font-normal tracking-[-0.02em] leading-[1.08] text-[#FAF8F5] max-w-2xl">
             Discover a stay you&apos;ll never{" "}
-            <span className="italic text-[#E5C9A8]">want to leave</span>.
+            <span className="italic text-[#E5CEB9]">want to leave</span>.
           </h2>
           <button
             type="button"
             onClick={onOpenReserve}
-            className="cursor-pointer mt-8 rounded-full bg-[#C69C6D] px-8 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#111C17] transition-colors duration-200 hover:bg-[#D9B387]"
+            className="cursor-pointer mt-8 rounded-full bg-[#C89D7C] px-8 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#221914] transition-colors duration-200 hover:bg-[#D8B394]"
           >
             Reserve Your Stay
           </button>
@@ -34,11 +34,11 @@ export function Footer({ onOpenReserve, onCopyEmail }: FooterProps) {
         {/* 4-Column Architectural Directory */}
         <div className="grid grid-cols-2 gap-8 sm:gap-10 py-12 sm:py-14 lg:grid-cols-4 text-xs">
           <div className="col-span-2 lg:col-span-1">
-            <div className="inline-flex items-center gap-2.5 text-[#F5EFE6]">
-              <AryanMark className="h-7 w-7 text-[#C69C6D]" />
+            <div className="inline-flex items-center gap-2.5 text-[#FAF8F5]">
+              <AryanMark className="h-7 w-7 text-[#C89D7C]" />
               <p className="text-base font-semibold tracking-[-0.02em]">
                 Aryan{" "}
-                <span className="font-editorial italic font-normal text-lg text-[#E5C9A8]">
+                <span className="font-editorial italic font-normal text-lg text-[#E5CEB9]">
                   Hotel
                 </span>
               </p>
@@ -50,14 +50,14 @@ export function Footer({ onOpenReserve, onCopyEmail }: FooterProps) {
           </div>
 
           <div>
-            <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#C69C6D]">
+            <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#C89D7C]">
               Property
             </p>
             <ul className="mt-4 space-y-2.5 text-[#D8D2C7]">
               <li>
                 <a
                   href="#spaces"
-                  className="hover:text-[#C69C6D] transition-colors"
+                  className="hover:text-[#C89D7C] transition-colors"
                 >
                   Spaces
                 </a>
@@ -65,7 +65,7 @@ export function Footer({ onOpenReserve, onCopyEmail }: FooterProps) {
               <li>
                 <a
                   href="#rooms"
-                  className="hover:text-[#C69C6D] transition-colors"
+                  className="hover:text-[#C89D7C] transition-colors"
                 >
                   Rooms &amp; Suites
                 </a>
@@ -73,7 +73,7 @@ export function Footer({ onOpenReserve, onCopyEmail }: FooterProps) {
               <li>
                 <a
                   href="#amenities"
-                  className="hover:text-[#C69C6D] transition-colors"
+                  className="hover:text-[#C89D7C] transition-colors"
                 >
                   Amenities
                 </a>
@@ -81,7 +81,7 @@ export function Footer({ onOpenReserve, onCopyEmail }: FooterProps) {
               <li>
                 <a
                   href="#sanctuary"
-                  className="hover:text-[#C69C6D] transition-colors"
+                  className="hover:text-[#C89D7C] transition-colors"
                 >
                   Thermal Sanctuary
                 </a>
@@ -89,7 +89,7 @@ export function Footer({ onOpenReserve, onCopyEmail }: FooterProps) {
               <li>
                 <a
                   href="#faq"
-                  className="hover:text-[#C69C6D] transition-colors"
+                  className="hover:text-[#C89D7C] transition-colors"
                 >
                   FAQ
                 </a>
@@ -98,7 +98,7 @@ export function Footer({ onOpenReserve, onCopyEmail }: FooterProps) {
           </div>
 
           <div>
-            <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#C69C6D]">
+            <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#C89D7C]">
               Hours
             </p>
             <ul className="mt-4 space-y-2.5 text-[#D8D2C7]">
@@ -110,7 +110,7 @@ export function Footer({ onOpenReserve, onCopyEmail }: FooterProps) {
           </div>
 
           <div className="col-span-2 sm:col-span-1">
-            <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#C69C6D]">
+            <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#C89D7C]">
               Direct Desk
             </p>
             <ul className="mt-4 space-y-2.5 text-[#D8D2C7]">
@@ -118,7 +118,7 @@ export function Footer({ onOpenReserve, onCopyEmail }: FooterProps) {
                 <button
                   type="button"
                   onClick={onCopyEmail}
-                  className="cursor-pointer hover:text-[#C69C6D] transition-colors text-left"
+                  className="cursor-pointer hover:text-[#C89D7C] transition-colors text-left"
                 >
                   concierge@aryanhotel.com
                 </button>
