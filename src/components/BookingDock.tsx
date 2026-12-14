@@ -169,7 +169,7 @@ export function BookingDock({
 
   return (
     <div ref={containerRef} className="relative mt-10 sm:mt-12">
-      <div className="mx-auto max-w-[980px] border-y border-[#1C1A17]/14 py-2 sm:py-3">
+      <div className="mx-auto max-w-[980px] border-y border-[#1B1917]/14 py-2 sm:py-3">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-row lg:items-center gap-2 lg:gap-0">
           {/* Check-In Trigger */}
           <button
@@ -179,26 +179,26 @@ export function BookingDock({
             }
             className={`cursor-pointer lg:flex-1 flex flex-col justify-center px-3 sm:px-5 py-2.5 text-left transition-colors duration-200 ${
               activeField === "checkIn"
-                ? "bg-[#EDE8E0]/80"
-                : "hover:bg-[#EDE8E0]/45"
+                ? "bg-[#EAE2D3]/80"
+                : "hover:bg-[#EAE2D3]/45"
             }`}
           >
-            <span className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.12em] text-[#635E57] whitespace-nowrap">
+            <span className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.12em] text-[#5C564E] whitespace-nowrap">
               <Calendar className="h-3 w-3 shrink-0" aria-hidden="true" />
               <span>Check-In</span>
             </span>
-            <span className="mt-1 text-sm font-medium tracking-[-0.01em] text-[#1C1A17] whitespace-nowrap tabular-nums">
+            <span className="mt-1 text-sm font-medium tracking-[-0.01em] text-[#1B1917] whitespace-nowrap tabular-nums">
               {formatReadableDate(searchQuery.checkIn)}
             </span>
           </button>
 
           {/* Subtle Hairline + Night Count Pill */}
           <div className="hidden lg:flex items-center justify-center px-2">
-            <span className="border border-[#1C1A17]/12 px-2.5 py-0.5 text-[11px] font-medium text-[#635E57] whitespace-nowrap tabular-nums">
+            <span className="border border-[#1B1917]/12 px-2.5 py-0.5 text-[11px] font-medium text-[#5C564E] whitespace-nowrap tabular-nums">
               {nightCount} {nightCount === 1 ? "night" : "nights"}
             </span>
           </div>
-          <div className="h-px w-full bg-[#E6E8EB] sm:hidden" />
+          <div className="h-px w-full bg-[#D8CFC0] sm:hidden" />
 
           {/* Check-Out Trigger */}
           <button
@@ -210,35 +210,35 @@ export function BookingDock({
             }
             className={`cursor-pointer lg:flex-1 flex flex-col justify-center rounded-2xl lg:rounded-full px-4 sm:px-5 py-3 text-left transition-colors duration-200 ${
               activeField === "checkOut"
-                ? "bg-[#F5F5F7]"
-                : "bg-[#F5F5F7]/55 lg:bg-transparent hover:bg-[#F5F5F7]/80"
+                ? "bg-[#EAE2D3]"
+                : "bg-[#EAE2D3]/55 lg:bg-transparent hover:bg-[#EAE2D3]/80"
             }`}
           >
-            <span className="flex items-center justify-between gap-2 text-[11px] font-medium uppercase tracking-[0.12em] text-[#787F8A] whitespace-nowrap">
+            <span className="flex items-center justify-between gap-2 text-[11px] font-medium uppercase tracking-[0.12em] text-[#827A70] whitespace-nowrap">
               <span className="inline-flex items-center gap-1.5">
                 <Calendar className="h-3 w-3 shrink-0" aria-hidden="true" />
                 <span>Check-Out</span>
               </span>
-              <span className="lg:hidden text-[#111315]">
+              <span className="lg:hidden text-[#1B1917]">
                 {nightCount} {nightCount === 1 ? "night" : "nights"}
               </span>
             </span>
-            <span className="mt-1 text-sm font-medium tracking-[-0.01em] text-[#111315] whitespace-nowrap tabular-nums">
+            <span className="mt-1 text-sm font-medium tracking-[-0.01em] text-[#1B1917] whitespace-nowrap tabular-nums">
               {formatReadableDate(searchQuery.checkOut)}
             </span>
           </button>
 
-          <div className="hidden lg:block h-8 w-px bg-[#E6E8EB] mx-1" />
-          <div className="h-px w-full bg-[#E6E8EB] sm:hidden" />
+          <div className="hidden lg:block h-8 w-px bg-[#D8CFC0] mx-1" />
+          <div className="h-px w-full bg-[#D8CFC0] sm:hidden" />
 
           {/* Guests Stepper */}
-          <div className="lg:flex-1 flex items-center justify-between gap-4 rounded-2xl lg:rounded-full bg-[#F5F5F7]/55 lg:bg-transparent px-4 sm:px-5 py-3 hover:bg-[#F5F5F7]/80 transition-colors">
+          <div className="lg:flex-1 flex items-center justify-between gap-4 rounded-2xl lg:rounded-full bg-[#EAE2D3]/55 lg:bg-transparent px-4 sm:px-5 py-3 hover:bg-[#EAE2D3]/80 transition-colors">
             <div>
-              <span className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.12em] text-[#787F8A] whitespace-nowrap">
+              <span className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.12em] text-[#827A70] whitespace-nowrap">
                 <Users className="h-3 w-3 shrink-0" aria-hidden="true" />
                 <span>Guests</span>
               </span>
-              <p className="mt-1 text-sm font-medium tracking-[-0.01em] text-[#111315] whitespace-nowrap tabular-nums">
+              <p className="mt-1 text-sm font-medium tracking-[-0.01em] text-[#1B1917] whitespace-nowrap tabular-nums">
                 {searchQuery.guests}{" "}
                 {searchQuery.guests === 1 ? "Adult" : "Adults"}
               </p>
@@ -299,20 +299,20 @@ export function BookingDock({
           role="dialog"
           aria-label="Select stay dates"
           data-lenis-prevent
-          className={`t-dropdown absolute left-1/2 -translate-x-1/2 top-[calc(100%+12px)] z-40 w-[min(calc(100vw-2rem),372px)] max-h-[75svh] overflow-y-auto rounded-2xl border border-[#1C1A17]/12 bg-[#F6F3EE] p-4 sm:p-5 shadow-elevated ${
+          className={`t-dropdown absolute left-1/2 -translate-x-1/2 top-[calc(100%+12px)] z-40 w-[min(calc(100vw-2rem),372px)] max-h-[75svh] overflow-y-auto rounded-2xl border border-[#1B1917]/12 bg-[#F6F3EE] p-4 sm:p-5 shadow-elevated ${
             dropdownOpen ? "is-open" : ""
           } ${closing ? "is-closing" : ""}`}
         >
           {/* Mode Tabs Indicator */}
-          <div className="flex items-center justify-between pb-4 border-b border-[#E6E8EB]">
-            <div className="flex items-center gap-1.5 rounded-full bg-[#F5F5F7] p-1 text-[11px] font-medium">
+          <div className="flex items-center justify-between pb-4 border-b border-[#D8CFC0]">
+            <div className="flex items-center gap-1.5 rounded-full bg-[#EAE2D3] p-1 text-[11px] font-medium">
               <button
                 type="button"
                 onClick={() => setActiveField("checkIn")}
                 className={`cursor-pointer rounded-full px-3 py-1 transition-colors ${
                   activeField === "checkIn"
-                    ? "bg-white text-[#111315] shadow-sm"
-                    : "text-[#5E646E]"
+                    ? "bg-[#F4EFE6] text-[#1B1917] shadow-sm"
+                    : "text-[#5C564E]"
                 }`}
               >
                 Check-In
@@ -322,8 +322,8 @@ export function BookingDock({
                 onClick={() => setActiveField("checkOut")}
                 className={`cursor-pointer rounded-full px-3 py-1 transition-colors ${
                   activeField === "checkOut"
-                    ? "bg-white text-[#111315] shadow-sm"
-                    : "text-[#5E646E]"
+                    ? "bg-[#F4EFE6] text-[#1B1917] shadow-sm"
+                    : "text-[#5C564E]"
                 }`}
               >
                 Check-Out
@@ -335,7 +335,7 @@ export function BookingDock({
                 type="button"
                 aria-label="Previous month"
                 onClick={() => shiftMonth(-1)}
-                className="cursor-pointer flex h-7 w-7 items-center justify-center rounded-full border border-[#E6E8EB] text-[#111315] hover:bg-[#F5F5F7] transition-colors"
+                className="cursor-pointer flex h-7 w-7 items-center justify-center rounded-full border border-[#D8CFC0] text-[#1B1917] hover:bg-[#EAE2D3] transition-colors"
               >
                 <ChevronLeft className="h-3.5 w-3.5" />
               </button>
@@ -343,18 +343,18 @@ export function BookingDock({
                 type="button"
                 aria-label="Next month"
                 onClick={() => shiftMonth(1)}
-                className="cursor-pointer flex h-7 w-7 items-center justify-center rounded-full border border-[#E6E8EB] text-[#111315] hover:bg-[#F5F5F7] transition-colors"
+                className="cursor-pointer flex h-7 w-7 items-center justify-center rounded-full border border-[#D8CFC0] text-[#1B1917] hover:bg-[#EAE2D3] transition-colors"
               >
                 <ChevronRight className="h-3.5 w-3.5" />
               </button>
             </div>
           </div>
 
-          <p className="mt-4 text-center text-sm font-medium tracking-[-0.015em] text-[#111315]">
+          <p className="mt-4 text-center text-sm font-medium tracking-[-0.015em] text-[#1B1917]">
             {monthLabel}
           </p>
 
-          <div className="mt-3 grid grid-cols-7 text-center text-[11px] font-medium uppercase tracking-[0.06em] text-[#787F8A]">
+          <div className="mt-3 grid grid-cols-7 text-center text-[11px] font-medium uppercase tracking-[0.06em] text-[#827A70]">
             {WEEKDAYS.map((w) => (
               <span key={w} className="py-1.5">
                 {w}
@@ -382,10 +382,10 @@ export function BookingDock({
                     disabled
                       ? "text-[#D0D4DA] cursor-not-allowed"
                       : isStart || isEnd
-                      ? "cursor-pointer bg-[#111315] text-white font-medium"
+                      ? "cursor-pointer bg-[#1B1917] text-white font-medium"
                       : inRange
-                      ? "cursor-pointer bg-[#F5F5F7] text-[#111315]"
-                      : "cursor-pointer text-[#111315] hover:bg-[#F5F5F7]"
+                      ? "cursor-pointer bg-[#EAE2D3] text-[#1B1917]"
+                      : "cursor-pointer text-[#1B1917] hover:bg-[#EAE2D3]"
                   }`}
                 >
                   {day}
@@ -394,8 +394,8 @@ export function BookingDock({
             })}
           </div>
 
-          <div className="mt-4 flex items-center justify-between border-t border-[#E6E8EB] pt-3.5 text-xs">
-            <span className="text-xs font-medium text-[#5E646E] tabular-nums">
+          <div className="mt-4 flex items-center justify-between border-t border-[#D8CFC0] pt-3.5 text-xs">
+            <span className="text-xs font-medium text-[#5C564E] tabular-nums">
               {nightCount} {nightCount === 1 ? "night" : "nights"} selected
             </span>
             <button

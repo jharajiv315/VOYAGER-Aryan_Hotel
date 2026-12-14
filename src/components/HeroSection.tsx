@@ -41,7 +41,7 @@ export function HeroSection({
   };
 
   return (
-    <section ref={sectionRef} id="top" className="bg-[#F8F6F2]">
+    <section ref={sectionRef} id="top" className="bg-[#F4EFE6]">
       <div className="flex w-full items-center justify-center">
         <div className="w-full">
           <div className="relative h-[78svh] min-h-[480px] max-h-[820px] sm:h-[86svh] w-full overflow-hidden bg-[#1E2B24]">
@@ -146,7 +146,7 @@ export function HeroSection({
                 particles: true,
               }}
             >
-              <h2 className="traced-heading font-display text-[clamp(1.75rem,6vw,2.75rem)] font-medium tracking-[-0.035em] leading-[1.1] text-[#111315] max-w-[19ch]">
+              <h2 className="traced-heading font-display text-[clamp(1.75rem,6vw,2.75rem)] font-medium tracking-[-0.035em] leading-[1.1] text-[#1B1917] max-w-[19ch]">
                 Sixty-four quiet rooms for{" "}
                 <span className="font-editorial italic font-normal text-[1.08em] tracking-[-0.015em]">
                   unhurried
@@ -157,12 +157,12 @@ export function HeroSection({
           </div>
 
           <div className="lg:col-span-6 flex flex-col gap-3.5 sm:gap-4 lg:pb-1">
-            <p className="text-sm sm:text-base leading-relaxed text-[#5E646E] max-w-[52ch]">
+            <p className="text-sm sm:text-base leading-relaxed text-[#5C564E] max-w-[52ch]">
               Brushed smoked oak, honed travertine, and triple-glazed glass
               steps from the riverfront galleries. Direct reservations include
               conservatory breakfast and thermal bath access.
             </p>
-            <div className="flex flex-wrap items-center gap-x-4 sm:gap-x-5 gap-y-1.5 text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.12em] text-[#787F8A]">
+            <div className="flex flex-wrap items-center gap-x-4 sm:gap-x-5 gap-y-1.5 text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.12em] text-[#827A70]">
               <span>Direct Rate Guarantee</span>
               <span aria-hidden="true">&middot;</span>
               <span>48h Flexible Changes</span>

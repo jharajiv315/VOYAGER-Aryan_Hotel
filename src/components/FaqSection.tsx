@@ -53,7 +53,7 @@ export function FaqSection({ onCopyEmail, onOpenReserve }: FaqSectionProps) {
   };
 
   return (
-    <section ref={sectionRef} id="faq" className="bg-white py-14 sm:py-28">
+    <section ref={sectionRef} id="faq" className="bg-[#F4EFE6] py-14 sm:py-28">
       <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 gap-10 sm:gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Left Sticky Header + Concierge Card */}
@@ -70,7 +70,7 @@ export function FaqSection({ onCopyEmail, onOpenReserve }: FaqSectionProps) {
                 particles: true,
               }}
             >
-              <h2 className="traced-heading text-3xl sm:text-5xl font-medium tracking-[-0.03em] leading-[1.08] text-[#111315]">
+              <h2 className="traced-heading text-3xl sm:text-5xl font-medium tracking-[-0.03em] leading-[1.08] text-[#1B1917]">
                 Got Questions?
                 <br />
                 We&apos;re Here{" "}
@@ -81,16 +81,16 @@ export function FaqSection({ onCopyEmail, onOpenReserve }: FaqSectionProps) {
               </h2>
             </GeneratedBlock>
 
-            <p className="mt-4 text-sm sm:text-base leading-relaxed text-[#5E646E] max-w-[38ch]">
+            <p className="mt-4 text-sm sm:text-base leading-relaxed text-[#5C564E] max-w-[38ch]">
               Everything you need to know before arrival, from check-in hours to
               private Mercedes transfers.
             </p>
 
-            <div className="mt-7 sm:mt-8 rounded-2xl bg-[#F5F5F7] p-5 sm:p-6 transition-shadow duration-300 hover:shadow-soft">
-              <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-[#787F8A]">
+            <div className="mt-8 border-t border-[#1B1917]/14 pt-6">
+              <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-[#827A70]">
                 24-Hour Floor Desk
               </p>
-              <p className="mt-1.5 text-base sm:text-lg font-medium tracking-[-0.015em] text-[#111315] break-all sm:break-normal">
+              <p className="mt-1.5 text-base sm:text-lg font-medium tracking-[-0.015em] text-[#1B1917] break-all sm:break-normal">
                 concierge@aryanhotel.com
               </p>
               <div className="mt-5 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5">
@@ -120,7 +120,7 @@ export function FaqSection({ onCopyEmail, onOpenReserve }: FaqSectionProps) {
               return (
                 <div
                   key={item.id}
-                  className="t-acc faq-row border-b border-[#1C1A17]/12"
+                  className="t-acc faq-row border-b border-[#1B1917]/12"
                   data-open={isOpen ? "true" : "false"}
                 >
                   <button
@@ -133,21 +133,21 @@ export function FaqSection({ onCopyEmail, onOpenReserve }: FaqSectionProps) {
                       <span
                         className={`text-xs font-medium tabular-nums transition-colors duration-200 ${
                           isOpen
-                            ? "text-[#111315]"
-                            : "text-[#8A9099] group-hover:text-[#111315]"
+                            ? "text-[#1B1917]"
+                            : "text-[#827A70] group-hover:text-[#1B1917]"
                         }`}
                       >
                         0{idx + 1}
                       </span>
-                      <span className="text-base sm:text-[18px] font-medium tracking-[-0.015em] text-[#111315] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1">
+                      <span className="text-base sm:text-[18px] font-medium tracking-[-0.015em] text-[#1B1917] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1">
                         {item.question}
                       </span>
                     </div>
                     <span
                       className={`t-acc-chevron shrink-0 flex h-9 w-9 items-center justify-center rounded-full border transition-transform duration-200 group-hover:scale-105 group-active:scale-95 ${
                         isOpen
-                          ? "border-[#111315] bg-[#111315] text-white"
-                          : "border-[#D0D4DA] bg-white text-[#111315] group-hover:border-[#111315] group-hover:bg-[#111315] group-hover:text-white"
+                          ? "border-[#1B1917] bg-[#1B1917] text-white"
+                          : "border-[#D0D4DA] bg-[#F4EFE6] text-[#1B1917] group-hover:border-[#1B1917] group-hover:bg-[#1B1917] group-hover:text-white"
                       }`}
                       aria-hidden="true"
                     >
@@ -167,7 +167,7 @@ export function FaqSection({ onCopyEmail, onOpenReserve }: FaqSectionProps) {
                   </button>
                   <div className="t-acc-panel">
                     <div className="t-acc-panel-inner">
-                      <p className="px-5 sm:px-6 sm:pl-14 pb-5 sm:pb-6 sm:pr-10 text-sm leading-relaxed text-[#5E646E]">
+                      <p className="px-5 sm:px-6 sm:pl-14 pb-5 sm:pb-6 sm:pr-10 text-sm leading-relaxed text-[#5C564E]">
                         {item.answer}
                       </p>
                     </div>

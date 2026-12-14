@@ -7,18 +7,18 @@
 }
 
 :root {
-  /* ── Aryan Hotel Forest, Alabaster & Burnished Bronze Palette ─── */
-  --bg-page: #f8f6f2;
-  --bg-soft: #ece6dc;
-  --bg-obsidian: #1e2b24;
-  --bg-obsidian-soft: #28382f;
+  /* ── Aryan Hotel Deep Forest, Warm Linen & Sandstone Palette ──── */
+  --bg-page: #f4efe6;
+  --bg-soft: #eae2d3;
+  --bg-obsidian: #182922;
+  --bg-obsidian-soft: #21362d;
 
-  --ink-primary: #1a1917;
-  --ink-secondary: #5c574f;
-  --ink-muted: #8a8378;
-  --accent-bronze: #9a5b3c;
-  --border-hairline: rgba(26, 25, 23, 0.12);
-  --border-strong: rgba(26, 25, 23, 0.24);
+  --ink-primary: #1b1917;
+  --ink-secondary: #5c564e;
+  --ink-muted: #827a70;
+  --accent-bronze: #9c5c3e;
+  --border-hairline: rgba(27, 25, 23, 0.12);
+  --border-strong: rgba(27, 25, 23, 0.24);
 
   /* ── Transitions.dev Motion Token Scale ──────────────────────────── */
   --duration-stagger: 40ms;

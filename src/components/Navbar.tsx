@@ -41,14 +41,14 @@ export function Navbar({ visible, onOpenReserve }: NavbarProps) {
       <div
         className={`mx-auto flex items-center justify-between transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           scrolled
-            ? "liquid-glass-nav max-w-[920px] rounded-full px-3.5 sm:px-5 py-2 text-[#111315]"
+            ? "liquid-glass-nav max-w-[920px] rounded-full px-3.5 sm:px-5 py-2 text-[#1B1917]"
             : "max-w-[1360px] rounded-full border border-transparent px-2.5 sm:px-3 py-2 text-white"
         }`}
       >
         {/* Minimalist Architectural Mark + Dual-Type Wordmark */}
         <a
           href="#top"
-          className="group inline-flex items-center gap-2 sm:gap-2.5 text-[15px] sm:text-[18px] tracking-[-0.03em] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111315] rounded-full px-1 py-0.5 shrink-0"
+          className="group inline-flex items-center gap-2 sm:gap-2.5 text-[15px] sm:text-[18px] tracking-[-0.03em] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1B1917] rounded-full px-1 py-0.5 shrink-0"
         >
           <AryanMark className="h-6 w-6 sm:h-7 sm:w-7 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105" />
           <span className="inline-flex items-baseline gap-1 sm:gap-1.5">
@@ -70,7 +70,7 @@ export function Navbar({ visible, onOpenReserve }: NavbarProps) {
               href={item.href}
               className={`rounded-full px-3.5 py-1.5 text-xs font-medium tracking-[-0.01em] transition-all duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                 scrolled
-                  ? "text-[#2A2E35] hover:bg-[#111315]/[0.06] hover:text-[#111315]"
+                  ? "text-[#2A2E35] hover:bg-[#1B1917]/[0.06] hover:text-[#1B1917]"
                   : "text-white/85 hover:bg-white/15 hover:text-white"
               }`}
             >
@@ -100,7 +100,7 @@ export function Navbar({ visible, onOpenReserve }: NavbarProps) {
             onClick={() => setMobileOpen((o) => !o)}
             className={`md:hidden cursor-pointer inline-flex h-9 w-9 items-center justify-center rounded-full border transition-all duration-200 ${
               scrolled
-                ? "border-[#111315]/12 bg-white/50 text-[#111315] hover:bg-white/85"
+                ? "border-[#1B1917]/12 bg-white/50 text-[#1B1917] hover:bg-white/85"
                 : "border-white/25 bg-white/10 text-white backdrop-blur-md hover:bg-white/20"
             }`}
           >
@@ -121,15 +121,15 @@ export function Navbar({ visible, onOpenReserve }: NavbarProps) {
       >
         <nav
           aria-label="Mobile navigation"
-          className="liquid-glass-panel rounded-3xl p-2.5 text-[#111315]"
+          className="liquid-glass-panel rounded-3xl p-2.5 text-[#1B1917]"
         >
-          <ul className="flex flex-col divide-y divide-[#111315]/[0.06]">
+          <ul className="flex flex-col divide-y divide-[#1B1917]/[0.06]">
             {NAV_LINKS.map((item) => (
               <li key={item.href}>
                 <a
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
-                  className="block rounded-xl px-4 py-3 text-xs font-medium text-[#111315] hover:bg-[#111315]/[0.05] transition-colors"
+                  className="block rounded-xl px-4 py-3 text-xs font-medium text-[#1B1917] hover:bg-[#1B1917]/[0.05] transition-colors"
                 >
                   {item.label}
                 </a>

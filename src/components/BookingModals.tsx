@@ -66,7 +66,7 @@ export function RoomDetailModal({
 
   return (
     <div
-      className={`t-modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-[#0E1012]/70 p-4 sm:p-6 backdrop-blur-sm ${
+      className={`t-modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-[#182922]/70 p-4 sm:p-6 backdrop-blur-sm ${
         isOpen ? "is-open" : ""
       } ${closing ? "is-closing" : ""}`}
       onClick={onClose}
@@ -77,7 +77,7 @@ export function RoomDetailModal({
         aria-label={active.name}
         data-lenis-prevent
         onClick={(e) => e.stopPropagation()}
-        className={`t-modal relative w-full max-w-3xl max-h-[90svh] overflow-y-auto rounded-[24px] border border-[#E6E8EB] bg-white shadow-elevated ${
+        className={`t-modal relative w-full max-w-3xl max-h-[90svh] overflow-y-auto rounded-[24px] border border-[#D8CFC0] bg-[#F4EFE6] shadow-elevated ${
           isOpen ? "is-open" : ""
         } ${closing ? "is-closing" : ""}`}
       >
@@ -85,12 +85,12 @@ export function RoomDetailModal({
           type="button"
           aria-label="Close room details"
           onClick={onClose}
-          className="cursor-pointer absolute right-4 top-4 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-[#111315] shadow-sm hover:bg-white transition-colors"
+          className="cursor-pointer absolute right-4 top-4 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-[#1B1917] shadow-sm hover:bg-[#F4EFE6] transition-colors"
         >
           <X className="h-4 w-4" />
         </button>
 
-        <div className="relative h-52 sm:h-80 w-full bg-[#0E1012]">
+        <div className="relative h-52 sm:h-80 w-full bg-[#182922]">
           <Image
             src={active.image}
             alt={active.name}
@@ -101,24 +101,24 @@ export function RoomDetailModal({
         </div>
 
         <div className="p-6 sm:p-8">
-          <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-[#E6E8EB] pb-5">
+          <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-[#D8CFC0] pb-5">
             <div>
-              <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-[#787F8A]">
+              <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-[#827A70]">
                 {active.floors} &middot; {active.view}
               </p>
-              <h3 className="mt-1 text-2xl sm:text-3xl font-medium tracking-[-0.025em] text-[#111315]">
+              <h3 className="mt-1 text-2xl sm:text-3xl font-medium tracking-[-0.025em] text-[#1B1917]">
                 {active.name}
               </h3>
             </div>
             <div className="text-right">
-              <span className="text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-[#111315] tabular-nums">
+              <span className="text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-[#1B1917] tabular-nums">
                 ${active.pricePerNight}
               </span>
-              <span className="ml-1.5 text-xs text-[#5E646E]">/ night</span>
+              <span className="ml-1.5 text-xs text-[#5C564E]">/ night</span>
             </div>
           </div>
 
-          <p className="mt-5 text-sm leading-relaxed text-[#5E646E]">
+          <p className="mt-5 text-sm leading-relaxed text-[#5C564E]">
             {active.description}
           </p>
 
@@ -126,16 +126,16 @@ export function RoomDetailModal({
             {active.highlights.map((h) => (
               <div
                 key={h}
-                className="flex items-start gap-2.5 rounded-xl bg-[#F5F5F7] px-3.5 py-3 text-xs text-[#111315]"
+                className="flex items-start gap-2.5 rounded-xl bg-[#EAE2D3] px-3.5 py-3 text-xs text-[#1B1917]"
               >
-                <Check className="h-3.5 w-3.5 shrink-0 text-[#111315] mt-0.5" />
+                <Check className="h-3.5 w-3.5 shrink-0 text-[#1B1917] mt-0.5" />
                 <span>{h}</span>
               </div>
             ))}
           </div>
 
-          <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-[#E6E8EB] pt-5">
-            <div className="flex items-center gap-5 text-xs text-[#5E646E]">
+          <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-[#D8CFC0] pt-5">
+            <div className="flex items-center gap-5 text-xs text-[#5C564E]">
               <span className="inline-flex items-center gap-1.5">
                 <Maximize2 className="h-3.5 w-3.5" />
                 {active.sizeSqm} m&sup2;
@@ -293,7 +293,7 @@ export function ReservationModal({
 
   return (
     <div
-      className={`t-modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-[#0E1012]/70 p-4 sm:p-6 backdrop-blur-sm ${
+      className={`t-modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-[#182922]/70 p-4 sm:p-6 backdrop-blur-sm ${
         isOpen ? "is-open" : ""
       } ${closing ? "is-closing" : ""}`}
       onClick={onClose}
@@ -304,16 +304,16 @@ export function ReservationModal({
         aria-label="Direct Reservation at Aryan Hotel"
         data-lenis-prevent
         onClick={(e) => e.stopPropagation()}
-        className={`t-modal relative w-full max-w-2xl max-h-[90svh] overflow-y-auto rounded-[24px] border border-[#E6E8EB] bg-white shadow-elevated ${
+        className={`t-modal relative w-full max-w-2xl max-h-[90svh] overflow-y-auto rounded-[24px] border border-[#D8CFC0] bg-[#F4EFE6] shadow-elevated ${
           isOpen ? "is-open" : ""
         } ${closing ? "is-closing" : ""}`}
       >
-        <div className="sticky top-0 z-20 flex items-center justify-between border-b border-[#E6E8EB] bg-white/95 px-6 py-4 backdrop-blur-sm">
+        <div className="sticky top-0 z-20 flex items-center justify-between border-b border-[#D8CFC0] bg-white/95 px-6 py-4 backdrop-blur-sm">
           <div>
-            <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-[#787F8A]">
+            <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-[#827A70]">
               Direct Booking &middot; Best Rate
             </p>
-            <h3 className="text-xl font-medium tracking-[-0.02em] text-[#111315]">
+            <h3 className="text-xl font-medium tracking-[-0.02em] text-[#1B1917]">
               {confirmedCode ? "Reservation Confirmed" : "Complete Your Stay"}
             </h3>
           </div>
@@ -321,7 +321,7 @@ export function ReservationModal({
             type="button"
             aria-label="Close reservation dialog"
             onClick={onClose}
-            className="cursor-pointer flex h-9 w-9 items-center justify-center rounded-full border border-[#E6E8EB] bg-[#F5F5F7] text-[#111315] hover:bg-[#E6E8EB] transition-colors"
+            className="cursor-pointer flex h-9 w-9 items-center justify-center rounded-full border border-[#D8CFC0] bg-[#EAE2D3] text-[#1B1917] hover:bg-[#D8CFC0] transition-colors"
           >
             <X className="h-4 w-4" />
           </button>
@@ -329,7 +329,7 @@ export function ReservationModal({
 
         {confirmedCode ? (
           <div className="p-8 sm:p-10 text-center">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#111315] text-white">
+            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#1B1917] text-white">
               <span
                 className="t-success-check"
                 data-state="in"
@@ -350,15 +350,15 @@ export function ReservationModal({
               </span>
             </div>
 
-            <p className="mt-5 text-xs font-medium uppercase tracking-[0.16em] text-[#787F8A]">
+            <p className="mt-5 text-xs font-medium uppercase tracking-[0.16em] text-[#827A70]">
               Reference {confirmedCode}
             </p>
-            <h4 className="mt-2 text-2xl sm:text-3xl font-medium tracking-[-0.025em] text-[#111315]">
+            <h4 className="mt-2 text-2xl sm:text-3xl font-medium tracking-[-0.025em] text-[#1B1917]">
               We look forward to welcoming you, {guestName}.
             </h4>
-            <p className="mt-2 text-sm text-[#5E646E] max-w-md mx-auto">
+            <p className="mt-2 text-sm text-[#5C564E] max-w-md mx-auto">
               A confirmation summary for{" "}
-              <span className="font-medium text-[#111315]">
+              <span className="font-medium text-[#1B1917]">
                 {activeRoom.name}
               </span>{" "}
               ({nights} {nights === 1 ? "night" : "nights"}) has been prepared
@@ -373,31 +373,31 @@ export function ReservationModal({
                 fadeAt: 800,
                 fadeIn: 420,
               }}
-              className="mt-7 rounded-2xl bg-[#F5F5F7] p-5 text-left text-xs space-y-2.5"
+              className="mt-7 rounded-2xl bg-[#EAE2D3] p-5 text-left text-xs space-y-2.5"
             >
               <div className="flex justify-between">
-                <span className="text-[#5E646E]">Check-In</span>
-                <span className="font-medium text-[#111315] tabular-nums">
+                <span className="text-[#5C564E]">Check-In</span>
+                <span className="font-medium text-[#1B1917] tabular-nums">
                   {searchQuery.checkIn} · from 3:00 PM
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#5E646E]">Check-Out</span>
-                <span className="font-medium text-[#111315] tabular-nums">
+                <span className="text-[#5C564E]">Check-Out</span>
+                <span className="font-medium text-[#1B1917] tabular-nums">
                   {searchQuery.checkOut} ·{" "}
                   {addLateCheckout ? "2:00 PM (Late)" : "12:00 PM"}
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#5E646E]">Guests</span>
-                <span className="font-medium text-[#111315] tabular-nums">
+                <span className="text-[#5C564E]">Guests</span>
+                <span className="font-medium text-[#1B1917] tabular-nums">
                   {searchQuery.guests}{" "}
                   {searchQuery.guests === 1 ? "Adult" : "Adults"}
                 </span>
               </div>
-              <div className="flex justify-between border-t border-[#E6E8EB] pt-2.5 font-medium text-sm">
-                <span className="text-[#111315]">Estimated Total</span>
-                <span className="font-semibold text-[#111315] tabular-nums">
+              <div className="flex justify-between border-t border-[#D8CFC0] pt-2.5 font-medium text-sm">
+                <span className="text-[#1B1917]">Estimated Total</span>
+                <span className="font-semibold text-[#1B1917] tabular-nums">
                   ${total.toLocaleString("en-US")}
                 </span>
               </div>
@@ -414,7 +414,7 @@ export function ReservationModal({
         ) : (
           <form onSubmit={handleConfirm} noValidate className="p-6 space-y-6">
             <div>
-              <label className="block text-[11px] font-medium uppercase tracking-[0.14em] text-[#787F8A] mb-2">
+              <label className="block text-[11px] font-medium uppercase tracking-[0.14em] text-[#827A70] mb-2">
                 1. Accommodation
               </label>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -427,19 +427,19 @@ export function ReservationModal({
                       onClick={() => setSelectedRoomId(room.id)}
                       className={`cursor-pointer flex items-center justify-between rounded-xl border px-3.5 py-3 text-left transition-all ${
                         selected
-                          ? "border-[#111315] bg-[#F5F5F7]"
-                          : "border-[#E6E8EB] bg-white hover:bg-[#F5F5F7]/60"
+                          ? "border-[#1B1917] bg-[#EAE2D3]"
+                          : "border-[#D8CFC0] bg-[#F4EFE6] hover:bg-[#EAE2D3]/60"
                       }`}
                     >
                       <div>
-                        <p className="text-sm font-medium text-[#111315]">
+                        <p className="text-sm font-medium text-[#1B1917]">
                           {room.name}
                         </p>
-                        <p className="text-[11px] text-[#5E646E]">
+                        <p className="text-[11px] text-[#5C564E]">
                           {room.sizeSqm} m&sup2; &middot; {room.bed}
                         </p>
                       </div>
-                      <span className="text-xs font-medium text-[#111315] tabular-nums">
+                      <span className="text-xs font-medium text-[#1B1917] tabular-nums">
                         ${room.pricePerNight}
                       </span>
                     </button>
@@ -449,8 +449,8 @@ export function ReservationModal({
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-              <label className="rounded-xl bg-[#F5F5F7] px-3.5 py-2.5">
-                <span className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.12em] text-[#5E646E]">
+              <label className="rounded-xl bg-[#EAE2D3] px-3.5 py-2.5">
+                <span className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.12em] text-[#5C564E]">
                   <Calendar className="h-3 w-3" /> Check-In
                 </span>
                 <input
@@ -463,12 +463,12 @@ export function ReservationModal({
                       checkIn: e.target.value,
                     })
                   }
-                  className="mt-1 w-full bg-transparent text-xs font-medium text-[#111315] focus:outline-none"
+                  className="mt-1 w-full bg-transparent text-xs font-medium text-[#1B1917] focus:outline-none"
                 />
               </label>
 
-              <label className="rounded-xl bg-[#F5F5F7] px-3.5 py-2.5">
-                <span className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.12em] text-[#5E646E]">
+              <label className="rounded-xl bg-[#EAE2D3] px-3.5 py-2.5">
+                <span className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.12em] text-[#5C564E]">
                   <Calendar className="h-3 w-3" /> Check-Out
                 </span>
                 <input
@@ -481,12 +481,12 @@ export function ReservationModal({
                       checkOut: e.target.value,
                     })
                   }
-                  className="mt-1 w-full bg-transparent text-xs font-medium text-[#111315] focus:outline-none"
+                  className="mt-1 w-full bg-transparent text-xs font-medium text-[#1B1917] focus:outline-none"
                 />
               </label>
 
-              <label className="rounded-xl bg-[#F5F5F7] px-3.5 py-2.5">
-                <span className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.12em] text-[#5E646E]">
+              <label className="rounded-xl bg-[#EAE2D3] px-3.5 py-2.5">
+                <span className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.12em] text-[#5C564E]">
                   <Users className="h-3 w-3" /> Guests
                 </span>
                 <select
@@ -497,7 +497,7 @@ export function ReservationModal({
                       guests: Number(e.target.value),
                     })
                   }
-                  className="mt-1 w-full bg-transparent text-xs font-medium text-[#111315] focus:outline-none cursor-pointer"
+                  className="mt-1 w-full bg-transparent text-xs font-medium text-[#1B1917] focus:outline-none cursor-pointer"
                 >
                   {[1, 2, 3, 4].map((n) => (
                     <option key={n} value={n}>
@@ -509,34 +509,34 @@ export function ReservationModal({
             </div>
 
             <div>
-              <span className="block text-[11px] font-medium uppercase tracking-[0.14em] text-[#787F8A] mb-2">
+              <span className="block text-[11px] font-medium uppercase tracking-[0.14em] text-[#827A70] mb-2">
                 2. Optional Arrival Additions
               </span>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <label className="cursor-pointer flex items-center justify-between rounded-xl border border-[#E6E8EB] bg-white px-3.5 py-3 text-xs">
+                <label className="cursor-pointer flex items-center justify-between rounded-xl border border-[#D8CFC0] bg-[#F4EFE6] px-3.5 py-3 text-xs">
                   <span className="flex items-center gap-2.5">
                     <input
                       type="checkbox"
                       checked={addTransfer}
                       onChange={(e) => setAddTransfer(e.target.checked)}
-                      className="accent-[#111315] h-4 w-4"
+                      className="accent-[#1B1917] h-4 w-4"
                     />
                     <span>Private Chauffeur Pickup</span>
                   </span>
-                  <span className="font-medium text-[#5E646E] tabular-nums">+$85</span>
+                  <span className="font-medium text-[#5C564E] tabular-nums">+$85</span>
                 </label>
 
-                <label className="cursor-pointer flex items-center justify-between rounded-xl border border-[#E6E8EB] bg-white px-3.5 py-3 text-xs">
+                <label className="cursor-pointer flex items-center justify-between rounded-xl border border-[#D8CFC0] bg-[#F4EFE6] px-3.5 py-3 text-xs">
                   <span className="flex items-center gap-2.5">
                     <input
                       type="checkbox"
                       checked={addLateCheckout}
                       onChange={(e) => setAddLateCheckout(e.target.checked)}
-                      className="accent-[#111315] h-4 w-4"
+                      className="accent-[#1B1917] h-4 w-4"
                     />
                     <span>Late 2:00 PM Check-Out</span>
                   </span>
-                  <span className="font-medium text-[#5E646E] tabular-nums">+$60</span>
+                  <span className="font-medium text-[#5C564E] tabular-nums">+$60</span>
                 </label>
               </div>
             </div>
@@ -545,13 +545,13 @@ export function ReservationModal({
               <div ref={nameWrapRef} className="t-input-wrap">
                 <label
                   htmlFor="res-name"
-                  className="block text-[11px] font-medium uppercase tracking-[0.1em] text-[#5E646E] mb-1.5"
+                  className="block text-[11px] font-medium uppercase tracking-[0.1em] text-[#5C564E] mb-1.5"
                 >
                   Full Name *
                 </label>
                 <div
                   ref={nameInputRef}
-                  className="t-input rounded-xl border border-[#D0D4DA] bg-white px-3.5 py-2.5 focus-within:border-[#111315]"
+                  className="t-input rounded-xl border border-[#D0D4DA] bg-[#F4EFE6] px-3.5 py-2.5 focus-within:border-[#1B1917]"
                 >
                   <input
                     id="res-name"
@@ -565,7 +565,7 @@ export function ReservationModal({
                         nameInputRef.current
                       );
                     }}
-                    className="w-full bg-transparent text-sm text-[#111315] placeholder:text-[#8A9099] focus:outline-none"
+                    className="w-full bg-transparent text-sm text-[#1B1917] placeholder:text-[#827A70] focus:outline-none"
                   />
                 </div>
                 <p className="t-error-msg mt-1 text-[11px] text-[#B43C32]">
@@ -576,13 +576,13 @@ export function ReservationModal({
               <div ref={emailWrapRef} className="t-input-wrap">
                 <label
                   htmlFor="res-email"
-                  className="block text-[11px] font-medium uppercase tracking-[0.1em] text-[#5E646E] mb-1.5"
+                  className="block text-[11px] font-medium uppercase tracking-[0.1em] text-[#5C564E] mb-1.5"
                 >
                   Email Address *
                 </label>
                 <div
                   ref={emailInputRef}
-                  className="t-input rounded-xl border border-[#D0D4DA] bg-white px-3.5 py-2.5 focus-within:border-[#111315]"
+                  className="t-input rounded-xl border border-[#D0D4DA] bg-[#F4EFE6] px-3.5 py-2.5 focus-within:border-[#1B1917]"
                 >
                   <input
                     id="res-email"
@@ -596,7 +596,7 @@ export function ReservationModal({
                         emailInputRef.current
                       );
                     }}
-                    className="w-full bg-transparent text-sm text-[#111315] placeholder:text-[#8A9099] focus:outline-none"
+                    className="w-full bg-transparent text-sm text-[#1B1917] placeholder:text-[#827A70] focus:outline-none"
                   />
                 </div>
                 <p className="t-error-msg mt-1 text-[11px] text-[#B43C32]">
@@ -608,7 +608,7 @@ export function ReservationModal({
             <div>
               <label
                 htmlFor="res-notes"
-                className="block text-[11px] font-medium uppercase tracking-[0.1em] text-[#5E646E] mb-1.5"
+                className="block text-[11px] font-medium uppercase tracking-[0.1em] text-[#5C564E] mb-1.5"
               >
                 Arrival Notes (Optional)
               </label>
@@ -618,41 +618,41 @@ export function ReservationModal({
                 placeholder="High floor, feather-free pillows, arrival time..."
                 value={specialRequest}
                 onChange={(e) => setSpecialRequest(e.target.value)}
-                className="w-full rounded-xl border border-[#D0D4DA] bg-white px-3.5 py-2.5 text-sm text-[#111315] placeholder:text-[#8A9099] focus:border-[#111315] focus:outline-none"
+                className="w-full rounded-xl border border-[#D0D4DA] bg-[#F4EFE6] px-3.5 py-2.5 text-sm text-[#1B1917] placeholder:text-[#827A70] focus:border-[#1B1917] focus:outline-none"
               />
             </div>
 
-            <div className="rounded-2xl bg-[#F5F5F7] p-4 space-y-2 text-xs">
-              <div className="flex justify-between text-[#5E646E]">
+            <div className="rounded-2xl bg-[#EAE2D3] p-4 space-y-2 text-xs">
+              <div className="flex justify-between text-[#5C564E]">
                 <span>
                   {activeRoom.name} ({nights}{" "}
                   {nights === 1 ? "night" : "nights"})
                 </span>
-                <span className="font-medium tabular-nums text-[#111315]">
+                <span className="font-medium tabular-nums text-[#1B1917]">
                   ${roomSubtotal.toLocaleString("en-US")}
                 </span>
               </div>
               {extras > 0 && (
-                <div className="flex justify-between text-[#5E646E]">
+                <div className="flex justify-between text-[#5C564E]">
                   <span>Arrival Additions</span>
-                  <span className="font-medium tabular-nums text-[#111315]">
+                  <span className="font-medium tabular-nums text-[#1B1917]">
                     ${extras.toLocaleString("en-US")}
                   </span>
                 </div>
               )}
-              <div className="flex justify-between text-[#5E646E]">
+              <div className="flex justify-between text-[#5C564E]">
                 <span>Local Occupancy Taxes (12%)</span>
-                <span className="font-medium tabular-nums text-[#111315]">
+                <span className="font-medium tabular-nums text-[#1B1917]">
                   ${taxes.toLocaleString("en-US")}
                 </span>
               </div>
-              <div className="flex items-baseline justify-between border-t border-[#E6E8EB] pt-3">
-                <span className="text-sm font-medium text-[#111315]">
+              <div className="flex items-baseline justify-between border-t border-[#D8CFC0] pt-3">
+                <span className="text-sm font-medium text-[#1B1917]">
                   Estimated Stay Total
                 </span>
                 <SubtleNumber
                   value={total}
-                  className="text-2xl font-semibold tracking-[-0.02em] text-[#111315]"
+                  className="text-2xl font-semibold tracking-[-0.02em] text-[#1B1917]"
                 />
               </div>
             </div>

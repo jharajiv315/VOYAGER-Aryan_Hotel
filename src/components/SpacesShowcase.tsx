@@ -230,12 +230,12 @@ export function SpacesShowcase() {
       {/* Asymmetric Rounded Media Grid */}
       <section id="spaces" className="bg-[#F6F3EE] py-12 sm:py-24">
         <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-12">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 border-b border-[#1C1A17]/12 pb-6">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 border-b border-[#1B1917]/12 pb-6">
             <div>
-              <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#635E57]">
+              <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#5C564E]">
                 Architecture &amp; Light
               </p>
-              <h2 className="mt-2 text-3xl sm:text-4xl font-medium tracking-[-0.03em] text-[#1C1A17]">
+              <h2 className="mt-2 text-3xl sm:text-4xl font-medium tracking-[-0.03em] text-[#1B1917]">
                 Quiet spaces across{" "}
                 <span className="font-editorial italic font-normal text-[1.12em] tracking-[-0.015em]">
                   ten floors
@@ -243,7 +243,7 @@ export function SpacesShowcase() {
                 .
               </h2>
             </div>
-            <p className="text-xs sm:text-sm text-[#635E57] max-w-[36ch]">
+            <p className="text-xs sm:text-sm text-[#5C564E] max-w-[36ch]">
               Built around a skylit limestone courtyard so every room stays
               bright by day and silent at night.
             </p>
@@ -252,7 +252,7 @@ export function SpacesShowcase() {
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 items-start">
             <div
               ref={leftCardRef}
-              className="group lg:col-span-7 relative h-[360px] sm:h-[520px] overflow-hidden rounded-lg bg-[#EDE8E0] will-change-transform"
+              className="group lg:col-span-7 relative h-[360px] sm:h-[520px] overflow-hidden rounded-lg bg-[#EAE2D3] will-change-transform"
             >
               <div
                 ref={leftMediaRef}
@@ -268,7 +268,7 @@ export function SpacesShowcase() {
               </div>
               <div
                 aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-[#0E1012]/75 via-transparent to-transparent transition-opacity duration-500 group-hover:opacity-90"
+                className="absolute inset-0 bg-gradient-to-t from-[#182922]/75 via-transparent to-transparent transition-opacity duration-500 group-hover:opacity-90"
               />
               <div className="absolute bottom-6 left-6 right-6 flex items-end justify-between text-white transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1">
                 <div>
@@ -286,7 +286,7 @@ export function SpacesShowcase() {
               ref={rightColRef}
               className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4 will-change-transform"
             >
-              <div className="group relative h-[240px] sm:h-[252px] overflow-hidden rounded-[24px] bg-[#F5F5F7] shadow-soft transition-shadow duration-500 hover:shadow-elevated">
+              <div className="group relative h-[240px] sm:h-[252px] overflow-hidden rounded-[24px] bg-[#EAE2D3] shadow-soft transition-shadow duration-500 hover:shadow-elevated">
                 <div
                   ref={rightTopRef}
                   className="absolute -inset-y-6 inset-x-0 will-change-transform"
@@ -301,7 +301,7 @@ export function SpacesShowcase() {
                 </div>
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-[#0E1012]/75 via-transparent to-transparent"
+                  className="absolute inset-0 bg-gradient-to-t from-[#182922]/75 via-transparent to-transparent"
                 />
                 <div className="absolute bottom-5 left-5 text-white transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1">
                   <p className="text-[10px] font-medium uppercase tracking-[0.14em] text-white/75">
@@ -313,7 +313,7 @@ export function SpacesShowcase() {
                 </div>
               </div>
 
-              <div className="group relative h-[240px] sm:h-[252px] overflow-hidden rounded-[24px] bg-[#F5F5F7] shadow-soft transition-shadow duration-500 hover:shadow-elevated">
+              <div className="group relative h-[240px] sm:h-[252px] overflow-hidden rounded-[24px] bg-[#EAE2D3] shadow-soft transition-shadow duration-500 hover:shadow-elevated">
                 <div
                   ref={rightBotRef}
                   className="absolute -inset-y-6 inset-x-0 will-change-transform"
@@ -328,7 +328,7 @@ export function SpacesShowcase() {
                 </div>
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-[#0E1012]/75 via-transparent to-transparent"
+                  className="absolute inset-0 bg-gradient-to-t from-[#182922]/75 via-transparent to-transparent"
                 />
                 <div className="absolute bottom-5 left-5 text-white transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-1">
                   <p className="text-[10px] font-medium uppercase tracking-[0.14em] text-white/75">
@@ -345,23 +345,23 @@ export function SpacesShowcase() {
       </section>
 
       {/* Apple Sticky Dwell Walkthrough + Scrubbed 2D Fanned Arc */}
-      <section className="arc-runway relative bg-white lg:min-h-[160vh] py-10 sm:py-16 lg:py-24">
+      <section className="arc-runway relative bg-[#F4EFE6] lg:min-h-[160vh] py-10 sm:py-16 lg:py-24">
         <div className="lg:sticky lg:top-16 overflow-x-clip py-4 sm:py-12">
           <div
             ref={arcHeaderRef}
             className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12 text-center will-change-transform"
           >
-            <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#787F8A]">
+            <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#827A70]">
               Inside Aryan Hotel
             </p>
-            <h2 className="mt-3 text-3xl sm:text-5xl font-medium tracking-[-0.03em] text-[#111315] max-w-xl mx-auto leading-[1.08]">
+            <h2 className="mt-3 text-3xl sm:text-5xl font-medium tracking-[-0.03em] text-[#1B1917] max-w-xl mx-auto leading-[1.08]">
               Calm Materials,{" "}
               <span className="font-editorial italic font-normal text-[1.1em] tracking-[-0.015em]">
                 Measured
               </span>{" "}
               Proportions.
             </h2>
-            <p className="mt-4 text-sm sm:text-base text-[#5E646E] max-w-md mx-auto leading-relaxed">
+            <p className="mt-4 text-sm sm:text-base text-[#5C564E] max-w-md mx-auto leading-relaxed">
               Every suite, lounge, and subterranean pool shares the same honest
               stone, timber, and quiet daylight.
             </p>
@@ -381,7 +381,7 @@ export function SpacesShowcase() {
                       "--arc-rot": `${card.baseRotate}deg`,
                     } as React.CSSProperties
                   }
-                  className={`arc-card group relative shrink-0 snap-center overflow-hidden rounded-[22px] bg-[#F5F5F7] shadow-soft transition-shadow duration-500 hover:shadow-elevated will-change-transform md:[transform:translateY(var(--arc-y))_rotate(var(--arc-rot))] ${
+                  className={`arc-card group relative shrink-0 snap-center overflow-hidden rounded-[22px] bg-[#EAE2D3] shadow-soft transition-shadow duration-500 hover:shadow-elevated will-change-transform md:[transform:translateY(var(--arc-y))_rotate(var(--arc-rot))] ${
                     i === 0 || i === 4
                       ? "w-[72vw] max-w-[260px] h-[310px] md:w-[180px] lg:w-[220px] md:h-[250px] lg:h-[300px]"
                       : i === 2
@@ -398,7 +398,7 @@ export function SpacesShowcase() {
                   />
                   <div
                     aria-hidden="true"
-                    className="absolute inset-0 bg-gradient-to-t from-[#0E1012]/75 via-transparent to-transparent"
+                    className="absolute inset-0 bg-gradient-to-t from-[#182922]/75 via-transparent to-transparent"
                   />
                   <div className="absolute bottom-3.5 left-4 right-4 text-left text-white transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-0.5">
                     <p className="text-[10px] font-medium uppercase tracking-[0.12em] text-white/75">
@@ -411,7 +411,7 @@ export function SpacesShowcase() {
                 </div>
               ))}
             </div>
-            <p className="mt-3 text-center text-[11px] font-medium uppercase tracking-[0.14em] text-[#8A9099] md:hidden">
+            <p className="mt-3 text-center text-[11px] font-medium uppercase tracking-[0.14em] text-[#827A70] md:hidden">
               Swipe to explore spaces &rarr;
             </p>
           </div>

@@ -198,31 +198,31 @@ export function AmenitiesAndSanctuary() {
   const activeTour = SANCTUARY_GALLERY[tourIndex];
 
   return (
-    <div ref={rootRef} className="bg-white">
+    <div ref={rootRef} className="bg-[#F4EFE6]">
       {/* Hairline Architectural Amenities Index */}
       <section id="amenities" className="py-14 sm:py-28">
         <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-12">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
             <div className="lg:col-span-4 lg:sticky lg:top-28 lg:self-start">
-              <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#787F8A]">
+              <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#827A70]">
                 In-House Access
               </p>
 
-              <h2 className="mt-2.5 text-3xl sm:text-4xl font-medium tracking-[-0.03em] leading-[1.12] text-[#111315]">
+              <h2 className="mt-2.5 text-3xl sm:text-4xl font-medium tracking-[-0.03em] leading-[1.12] text-[#1B1917]">
                 Included with{" "}
                 <span className="font-editorial italic font-normal text-[1.12em] tracking-[-0.015em]">
                   every stay
                 </span>
                 .
               </h2>
-              <p className="mt-4 text-sm leading-relaxed text-[#5E646E] max-w-[34ch]">
+              <p className="mt-4 text-sm leading-relaxed text-[#5C564E] max-w-[34ch]">
                 Every facility inside Aryan Hotel is restricted to resident
                 guests so spaces stay calm throughout the day.
               </p>
             </div>
 
             <div
-              className="amenities-list lg:col-span-8 divide-y divide-[#E6E8EB] border-y border-[#E6E8EB]"
+              className="amenities-list lg:col-span-8 divide-y divide-[#D8CFC0] border-y border-[#D8CFC0]"
               onMouseEnter={handleListMouseEnter}
               onMouseMove={handleListMouseMove}
               onMouseLeave={handleListMouseLeave}
@@ -231,25 +231,25 @@ export function AmenitiesAndSanctuary() {
                 <div
                   key={item.id}
                   onMouseEnter={() => setHoveredAmenityId(item.id)}
-                  className="amenity-row group grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-6 py-4.5 sm:py-5 px-2.5 sm:px-3 rounded-xl transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#F5F5F7]/85"
+                  className="amenity-row group grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-6 py-4.5 sm:py-5 px-2.5 sm:px-3 rounded-xl transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#EAE2D3]/85"
                 >
                   <div className="sm:col-span-5 flex items-baseline justify-between sm:justify-start gap-3">
                     <div className="flex items-baseline gap-3">
-                      <span className="text-xs font-medium text-[#787F8A] tabular-nums transition-colors duration-200 group-hover:text-[#111315]">
+                      <span className="text-xs font-medium text-[#827A70] tabular-nums transition-colors duration-200 group-hover:text-[#1B1917]">
                         0{idx + 1}
                       </span>
-                      <h3 className="text-base sm:text-lg font-medium tracking-[-0.015em] text-[#111315] transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1">
+                      <h3 className="text-base sm:text-lg font-medium tracking-[-0.015em] text-[#1B1917] transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1">
                         {item.title}
                       </h3>
                     </div>
-                    <span className="sm:hidden text-[11px] font-medium text-[#787F8A] tabular-nums shrink-0">
+                    <span className="sm:hidden text-[11px] font-medium text-[#827A70] tabular-nums shrink-0">
                       {item.hours}
                     </span>
                   </div>
-                  <p className="sm:col-span-5 pl-7 sm:pl-0 text-xs sm:text-sm leading-relaxed text-[#5E646E]">
+                  <p className="sm:col-span-5 pl-7 sm:pl-0 text-xs sm:text-sm leading-relaxed text-[#5C564E]">
                     {item.detail}
                   </p>
-                  <div className="hidden sm:block sm:col-span-2 sm:text-right text-xs font-medium text-[#787F8A] tabular-nums self-center transition-colors duration-200 group-hover:text-[#111315]">
+                  <div className="hidden sm:block sm:col-span-2 sm:text-right text-xs font-medium text-[#827A70] tabular-nums self-center transition-colors duration-200 group-hover:text-[#1B1917]">
                     {item.hours}
                   </div>
                 </div>
@@ -265,7 +265,7 @@ export function AmenitiesAndSanctuary() {
           className="hidden lg:block fixed top-0 left-0 z-40 pointer-events-none will-change-transform"
         >
           <div
-            className={`relative h-[160px] w-[228px] overflow-hidden rounded-2xl bg-[#0E1012] shadow-elevated ring-1 ring-white/30 will-change-[transform,opacity] ${
+            className={`relative h-[160px] w-[228px] overflow-hidden rounded-2xl bg-[#182922] shadow-elevated ring-1 ring-white/30 will-change-[transform,opacity] ${
               hoveredAmenityId
                 ? "opacity-100 scale-100 transition-[opacity,transform] duration-[250ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
                 : "opacity-0 scale-[0.92] transition-[opacity,transform] duration-[150ms] ease-[cubic-bezier(0.22,1,0.36,1)]"
@@ -289,7 +289,7 @@ export function AmenitiesAndSanctuary() {
                     sizes="228px"
                     className="object-cover"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0E1012]/75 via-transparent to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#182922]/75 via-transparent to-transparent" />
                   <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-[11px] font-medium text-white">
                     <span className="truncate">{item.title}</span>
                     <span className="ml-2 text-white/70 tabular-nums">0{idx + 1}</span>
@@ -301,11 +301,11 @@ export function AmenitiesAndSanctuary() {
         </div>
       </section>
 
-      {/* Inset Rounded Sanctuary Showcase */}
-      <section id="sanctuary" className="px-2.5 sm:px-6 pb-14 sm:pb-28">
+      {/* Full-Width Architectural Sanctuary Showcase */}
+      <section id="sanctuary" className="pb-14 sm:pb-24">
         <div
           ref={sanctuaryCardRef}
-          className="group relative mx-auto max-w-[1360px] min-h-[420px] sm:min-h-[540px] lg:min-h-[560px] overflow-hidden rounded-[24px] sm:rounded-[28px] bg-[#0E1012] flex items-end shadow-soft transition-shadow duration-500 hover:shadow-elevated will-change-transform"
+          className="group relative w-full min-h-[440px] sm:min-h-[540px] lg:min-h-[580px] overflow-hidden bg-[#182922] flex items-end"
         >
           <div ref={poolBgRef} className="absolute inset-0 will-change-transform">
             <Image
@@ -318,7 +318,7 @@ export function AmenitiesAndSanctuary() {
           </div>
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-[#0E1012]/90 via-[#0E1012]/35 to-[#0E1012]/25"
+            className="absolute inset-0 bg-gradient-to-t from-[#182922]/90 via-[#182922]/35 to-[#182922]/25"
           />
 
           <div className="relative z-10 flex w-full flex-col sm:flex-row sm:items-end justify-between gap-6 p-6 sm:p-12 lg:p-14 text-white">
@@ -345,7 +345,7 @@ export function AmenitiesAndSanctuary() {
               aria-label="Open architectural photo walkthrough"
               className="btn-sweep btn-sweep--hero-light cursor-pointer group/btn self-start sm:self-auto shrink-0 inline-flex items-center gap-3 rounded-full pl-2.5 pr-5 py-2 text-xs font-medium"
             >
-              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#111315] text-white transition-all duration-300 group-hover/btn:bg-white group-hover/btn:text-[#111315] group-hover/btn:scale-105">
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#1B1917] text-white transition-all duration-300 group-hover/btn:bg-[#F4EFE6] group-hover/btn:text-[#1B1917] group-hover/btn:scale-105">
                 <Play className="h-3.5 w-3.5 fill-current ml-0.5" aria-hidden="true" />
               </span>
               <span>Architectural Tour</span>
@@ -357,7 +357,7 @@ export function AmenitiesAndSanctuary() {
       {/* Architectural Tour Modal (Transitions.dev 06-modal) */}
       {(tourOpen || tourClosing) && (
         <div
-          className={`t-modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-[#0E1012]/75 p-4 sm:p-6 backdrop-blur-sm ${
+          className={`t-modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-[#182922]/75 p-4 sm:p-6 backdrop-blur-sm ${
             tourOpen ? "is-open" : ""
           } ${tourClosing ? "is-closing" : ""}`}
           onClick={closeTour}
@@ -380,7 +380,7 @@ export function AmenitiesAndSanctuary() {
               <X className="h-4 w-4" />
             </button>
 
-            <div className="relative aspect-[16/9] w-full bg-[#0E1012]">
+            <div className="relative aspect-[16/9] w-full bg-[#182922]">
               <Image
                 src={activeTour.image}
                 alt={activeTour.title}
