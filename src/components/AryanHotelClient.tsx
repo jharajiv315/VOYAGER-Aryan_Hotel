@@ -18,8 +18,6 @@ import { Toast } from "./Toast";
 gsap.registerPlugin(ScrollTrigger);
 
 export function AryanHotelClient() {
-  const [introDone, setIntroDone] = useState(false);
-
   const [searchQuery, setSearchQuery] = useState<SearchQuery>({
     checkIn: "2026-12-18",
     checkOut: "2026-12-21",
@@ -81,13 +79,6 @@ export function AryanHotelClient() {
     }
   }, [detailRoom, reserveOpen]);
 
-  const handleIntroComplete = useCallback(() => {
-    setIntroDone(true);
-    requestAnimationFrame(() => {
-      ScrollTrigger.refresh();
-    });
-  }, []);
-
   const showToast = useCallback((msg: string) => {
     setToastMsg(msg);
     if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
@@ -115,13 +106,12 @@ export function AryanHotelClient() {
   return (
     <>
       <Navbar
-        visible={introDone}
+        visible={true}
         onOpenReserve={() => handleOpenReserveWithRoom(reserveRoom)}
       />
 
       <main>
         <HeroSection
-          onIntroComplete={handleIntroComplete}
           searchQuery={searchQuery}
           onChangeSearch={setSearchQuery}
           onQuickReserve={() => handleOpenReserveWithRoom(reserveRoom)}

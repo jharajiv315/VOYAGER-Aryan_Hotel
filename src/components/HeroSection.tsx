@@ -19,20 +19,17 @@ export interface SearchQuery {
 }
 
 interface HeroSectionProps {
-  onIntroComplete: () => void;
   searchQuery: SearchQuery;
   onChangeSearch: (next: SearchQuery) => void;
   onQuickReserve: () => void;
 }
 
 export function HeroSection({
-  onIntroComplete,
   searchQuery,
   onChangeSearch,
   onQuickReserve,
 }: HeroSectionProps) {
   const [slideIdx, setSlideIdx] = useState(0);
-  const [copyVisible, setCopyVisible] = useState(false);
 
   const sectionRef = useRef<HTMLElement | null>(null);
   const scrollFrameRef = useRef<HTMLDivElement | null>(null);
@@ -43,31 +40,8 @@ export function HeroSection({
 
   const activeSlide = HERO_SLIDES[slideIdx];
 
-  // Reveal navbar & staggered hero copy cleanly as CSS intro settles (zero hydration snap)
+  // Continuous 2D Scroll-Scrubbed Depth Settle
   useEffect(() => {
-    const prefersReduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-    if (prefersReduced) {
-      const raf = requestAnimationFrame(() => {
-        setCopyVisible(true);
-        onIntroComplete();
-      });
-      return () => cancelAnimationFrame(raf);
-    }
-
-    const timer = setTimeout(() => {
-      setCopyVisible(true);
-      onIntroComplete();
-    }, 620);
-
-    return () => clearTimeout(timer);
-  }, [onIntroComplete]);
-
-  // Continuous 2D Scroll-Scrubbed Depth Settle (separate wrappers from CSS intro keyframes)
-  useEffect(() => {
-    if (!copyVisible) return;
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
@@ -163,7 +137,7 @@ export function HeroSection({
     }, sectionRef);
 
     return () => ctx.revert();
-  }, [copyVisible]);
+  }, []);
 
   const cycleSlide = (dir: -1 | 1) => {
     setSlideIdx(
@@ -175,10 +149,10 @@ export function HeroSection({
     <section ref={sectionRef} id="top" className="bg-white">
       <div className="flex w-full items-center justify-center p-2 sm:p-4">
         <div ref={scrollFrameRef} className="w-full will-change-transform">
-          <div className="hero-intro-frame relative h-[78svh] min-h-[480px] max-h-[860px] sm:h-[90svh] w-full overflow-hidden rounded-[22px] sm:rounded-[28px] bg-[#0E1012] shadow-elevated will-change-transform">
+          <div className="relative h-[78svh] min-h-[480px] max-h-[860px] sm:h-[90svh] w-full overflow-hidden rounded-[22px] sm:rounded-[28px] bg-[#0E1012] shadow-elevated will-change-transform">
             {/* Architectural Background Photography */}
             <div ref={scrollImgRef} className="absolute inset-0 will-change-transform">
-              <div className="hero-intro-media absolute inset-0 will-change-transform">
+              <div className="absolute inset-0 will-change-transform">
                 {HERO_SLIDES.map((slide, idx) => (
                   <div
                     key={slide.id}
@@ -210,7 +184,7 @@ export function HeroSection({
               aria-hidden="true"
               className="pointer-events-none select-none absolute inset-x-0 top-[16%] sm:top-[13%] flex justify-center will-change-transform"
             >
-              <div className="hero-intro-mark will-change-transform">
+              <div className="will-change-transform">
                 <span className="font-display text-[clamp(4.2rem,22vw,14rem)] font-semibold tracking-[-0.045em] leading-none text-white/[0.15]">
                   Aryan
                 </span>
@@ -222,11 +196,7 @@ export function HeroSection({
               ref={heroCopyRef}
               className="relative z-10 flex h-full flex-col justify-end p-5 sm:p-10 lg:p-14 will-change-transform"
             >
-              <div
-                className={`t-stagger flex flex-col lg:flex-row lg:items-end justify-between gap-5 sm:gap-6 ${
-                  copyVisible ? "is-shown" : "pointer-events-none"
-                }`}
-              >
+              <div className="t-stagger is-shown flex flex-col lg:flex-row lg:items-end justify-between gap-5 sm:gap-6">
                 <div className="max-w-2xl">
                   <p className="t-stagger-line t-stagger-line--1 text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.16em] text-white/80 mb-2 sm:mb-3">
                     42 Mercer Avenue &middot; {activeSlide.caption}
