@@ -47,6 +47,9 @@ export function FaqSection({ onCopyEmail, onOpenReserve }: FaqSectionProps) {
 
   const toggle = (id: string) => {
     setOpenId((prev) => (prev === id ? null : id));
+    setTimeout(() => {
+      ScrollTrigger.refresh();
+    }, 380);
   };
 
   return (
@@ -110,30 +113,41 @@ export function FaqSection({ onCopyEmail, onOpenReserve }: FaqSectionProps) {
             </div>
           </div>
 
-          {/* Right Transitions.dev Accordion */}
-          <div className="faq-list lg:col-span-7 divide-y divide-[#E6E8EB] border-y border-[#E6E8EB]">
-            {FAQS.map((item) => {
+          {/* Right Transitions.dev Accordion with Apple Hover & Expand Craft */}
+          <div className="faq-list lg:col-span-7 space-y-2">
+            {FAQS.map((item, idx) => {
               const isOpen = openId === item.id;
               return (
                 <div
                   key={item.id}
-                  className="t-acc faq-row"
+                  className="t-acc faq-row border border-[#ECEEF1]/90"
                   data-open={isOpen ? "true" : "false"}
                 >
                   <button
                     type="button"
                     aria-expanded={isOpen}
                     onClick={() => toggle(item.id)}
-                    className="t-acc-head cursor-pointer flex w-full items-center justify-between gap-4 py-6 text-left group"
+                    className="t-acc-head cursor-pointer flex w-full items-center justify-between gap-4 px-5 sm:px-6 py-5 sm:py-6 text-left group"
                   >
-                    <span className="text-base sm:text-lg font-medium tracking-[-0.015em] text-[#111315] transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1">
-                      {item.question}
-                    </span>
+                    <div className="flex items-baseline gap-3.5 sm:gap-4 pr-2">
+                      <span
+                        className={`text-xs font-medium tabular-nums transition-colors duration-200 ${
+                          isOpen
+                            ? "text-[#111315]"
+                            : "text-[#8A9099] group-hover:text-[#111315]"
+                        }`}
+                      >
+                        0{idx + 1}
+                      </span>
+                      <span className="text-base sm:text-[18px] font-medium tracking-[-0.015em] text-[#111315] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1">
+                        {item.question}
+                      </span>
+                    </div>
                     <span
-                      className={`t-acc-chevron shrink-0 flex h-8 w-8 items-center justify-center rounded-full border transition-colors ${
+                      className={`t-acc-chevron shrink-0 flex h-9 w-9 items-center justify-center rounded-full border transition-transform duration-200 group-hover:scale-105 group-active:scale-95 ${
                         isOpen
                           ? "border-[#111315] bg-[#111315] text-white"
-                          : "border-[#E6E8EB] bg-white text-[#111315] group-hover:border-[#111315]"
+                          : "border-[#D0D4DA] bg-white text-[#111315] group-hover:border-[#111315] group-hover:bg-[#111315] group-hover:text-white"
                       }`}
                       aria-hidden="true"
                     >
@@ -153,7 +167,7 @@ export function FaqSection({ onCopyEmail, onOpenReserve }: FaqSectionProps) {
                   </button>
                   <div className="t-acc-panel">
                     <div className="t-acc-panel-inner">
-                      <p className="pb-6 pr-8 text-sm leading-relaxed text-[#5E646E]">
+                      <p className="px-5 sm:px-6 pb-6 pl-12 sm:pl-14 pr-10 text-sm leading-relaxed text-[#5E646E]">
                         {item.answer}
                       </p>
                     </div>

@@ -62,9 +62,9 @@
   --stagger-ease: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* ── Accordion expand ───────────────────────────────────────────── */
-  --acc-expand: 250ms;
-  --acc-collapse: 250ms;
-  --acc-chevron: 250ms;
+  --acc-expand: 360ms;
+  --acc-collapse: 240ms;
+  --acc-chevron: 320ms;
   --acc-ease: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* ── Toast open / close ─────────────────────────────────────────── */
@@ -467,6 +467,16 @@ h1, h2, h3 {
 }
 
 /* ── Transitions.dev: Accordion expand ──────────────────────────── */
+.t-acc {
+  border-radius: 18px;
+  transition: background-color 280ms var(--acc-ease);
+}
+.t-acc:hover {
+  background-color: rgba(245, 245, 247, 0.65);
+}
+.t-acc[data-open="true"] {
+  background-color: #f5f5f7;
+}
 .t-acc-panel {
   display: grid;
   grid-template-rows: 0fr;
@@ -479,17 +489,21 @@ h1, h2, h3 {
 .t-acc-panel-inner {
   overflow: hidden;
   opacity: 0;
-  filter: blur(2px);
+  transform: translateY(-6px);
+  filter: blur(3px);
   transition:
-    opacity var(--acc-collapse) var(--acc-ease),
-    filter var(--acc-collapse) var(--acc-ease);
+    opacity 180ms var(--acc-ease),
+    transform 180ms var(--acc-ease),
+    filter 180ms var(--acc-ease);
 }
 .t-acc[data-open="true"] .t-acc-panel-inner {
   opacity: 1;
+  transform: translateY(0);
   filter: blur(0);
   transition:
-    opacity var(--acc-expand) var(--acc-ease),
-    filter var(--acc-expand) var(--acc-ease);
+    opacity var(--acc-expand) var(--acc-ease) 40ms,
+    transform var(--acc-expand) var(--acc-ease) 40ms,
+    filter var(--acc-expand) var(--acc-ease) 40ms;
 }
 .t-acc-chevron {
   display: inline-flex;
@@ -497,9 +511,9 @@ h1, h2, h3 {
   transform-origin: center;
   transition:
     transform var(--acc-chevron) var(--acc-ease),
-    background-color var(--duration-fast) var(--ease-smooth-out),
-    color var(--duration-fast) var(--ease-smooth-out),
-    border-color var(--duration-fast) var(--ease-smooth-out);
+    background-color 240ms var(--acc-ease),
+    color 240ms var(--acc-ease),
+    border-color 240ms var(--acc-ease);
 }
 .t-acc-chevron path {
   vector-effect: non-scaling-stroke;
@@ -508,6 +522,7 @@ h1, h2, h3 {
   transform: scaleY(-1);
 }
 @media (prefers-reduced-motion: reduce) {
+  .t-acc,
   .t-acc-panel,
   .t-acc-panel-inner,
   .t-acc-chevron {
