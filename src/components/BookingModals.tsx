@@ -77,7 +77,7 @@ export function RoomDetailModal({
         aria-label={active.name}
         data-lenis-prevent
         onClick={(e) => e.stopPropagation()}
-        className={`t-modal relative w-full max-w-3xl max-h-[90svh] overflow-y-auto rounded-[24px] border border-[#E4DDD3] bg-[#FAF8F5] shadow-elevated ${
+        className={`t-modal relative flex flex-col w-full max-w-3xl max-h-[90svh] overflow-hidden rounded-2xl border border-[#2C211B]/15 bg-[#FAF8F5] shadow-elevated ${
           isOpen ? "is-open" : ""
         } ${closing ? "is-closing" : ""}`}
       >
@@ -85,81 +85,83 @@ export function RoomDetailModal({
           type="button"
           aria-label="Close room details"
           onClick={onClose}
-          className="cursor-pointer absolute right-4 top-4 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-[#1C1816] shadow-sm hover:bg-[#FAF8F5] transition-colors"
+          className="cursor-pointer absolute right-4 top-4 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-[#2C211B]/75 text-[#FAF8F5] backdrop-blur-sm hover:bg-[#2C211B] transition-colors"
         >
           <X className="h-4 w-4" />
         </button>
 
-        <div className="relative h-52 sm:h-80 w-full bg-[#2C211B]">
-          <Image
-            src={active.image}
-            alt={active.name}
-            fill
-            sizes="(max-width: 768px) 100vw, 768px"
-            className="object-cover"
-          />
-        </div>
-
-        <div className="p-6 sm:p-8">
-          <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-[#E4DDD3] pb-5">
-            <div>
-              <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-[#827A70]">
-                {active.floors} &middot; {active.view}
-              </p>
-              <h3 className="mt-1 text-2xl sm:text-3xl font-medium tracking-[-0.025em] text-[#1C1816]">
-                {active.name}
-              </h3>
-            </div>
-            <div className="text-right">
-              <span className="text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-[#1C1816] tabular-nums">
-                ${active.pricePerNight}
-              </span>
-              <span className="ml-1.5 text-xs text-[#635850]">/ night</span>
-            </div>
+        <div className="flex-1 overflow-y-auto no-scrollbar">
+          <div className="relative h-56 sm:h-80 w-full bg-[#2C211B]">
+            <Image
+              src={active.image}
+              alt={active.name}
+              fill
+              sizes="(max-width: 768px) 100vw, 768px"
+              className="object-cover"
+            />
           </div>
 
-          <p className="mt-5 text-sm leading-relaxed text-[#635850]">
-            {active.description}
-          </p>
-
-          <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-            {active.highlights.map((h) => (
-              <div
-                key={h}
-                className="flex items-start gap-2.5 rounded-xl bg-[#F2ECE4] px-3.5 py-3 text-xs text-[#1C1816]"
-              >
-                <Check className="h-3.5 w-3.5 shrink-0 text-[#1C1816] mt-0.5" />
-                <span>{h}</span>
+          <div className="p-6 sm:p-8">
+            <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-[#2C211B]/12 pb-5">
+              <div>
+                <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#8B5E3C]">
+                  {active.floors} &middot; {active.view}
+                </p>
+                <h3 className="mt-1 font-editorial text-2xl sm:text-3xl font-normal tracking-[-0.015em] text-[#1C1816]">
+                  {active.name}
+                </h3>
               </div>
-            ))}
-          </div>
-
-          <div className="mt-7 flex flex-wrap items-center justify-between gap-4 border-t border-[#E4DDD3] pt-5">
-            <div className="flex items-center gap-5 text-xs text-[#635850]">
-              <span className="inline-flex items-center gap-1.5">
-                <Maximize2 className="h-3.5 w-3.5" />
-                {active.sizeSqm} m&sup2;
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <BedDouble className="h-3.5 w-3.5" />
-                {active.bed}
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <Users className="h-3.5 w-3.5" />
-                {active.occupancy}
-              </span>
+              <div className="text-right">
+                <span className="font-editorial text-2xl sm:text-3xl font-normal tracking-[-0.02em] text-[#1C1816] tabular-nums">
+                  ${active.pricePerNight}
+                </span>
+                <span className="ml-1.5 text-xs text-[#635850]">/ night</span>
+              </div>
             </div>
 
-            <button
-              type="button"
-              onClick={() => {
-                onClose();
-                onReserve(active);
-              }}
-              className="btn-sweep btn-sweep--dark cursor-pointer rounded-full px-6 py-2.5 text-xs font-medium"
-            >
-              <span>Reserve This Suite</span>
-            </button>
+            <p className="mt-5 text-sm leading-relaxed text-[#635850]">
+              {active.description}
+            </p>
+
+            <div className="mt-6 divide-y divide-[#2C211B]/10 border-y border-[#2C211B]/12">
+              {active.highlights.map((h) => (
+                <div
+                  key={h}
+                  className="flex items-start gap-3 py-3 text-xs text-[#1C1816]"
+                >
+                  <Check className="h-3.5 w-3.5 shrink-0 text-[#8B5E3C] mt-0.5" />
+                  <span>{h}</span>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-7 flex flex-wrap items-center justify-between gap-4 pt-2">
+              <div className="flex items-center gap-5 text-xs text-[#635850]">
+                <span className="inline-flex items-center gap-1.5">
+                  <Maximize2 className="h-3.5 w-3.5 text-[#8B5E3C]" />
+                  {active.sizeSqm} m&sup2;
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <BedDouble className="h-3.5 w-3.5 text-[#8B5E3C]" />
+                  {active.bed}
+                </span>
+                <span className="inline-flex items-center gap-1.5">
+                  <Users className="h-3.5 w-3.5 text-[#8B5E3C]" />
+                  {active.occupancy}
+                </span>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => {
+                  onClose();
+                  onReserve(active);
+                }}
+                className="btn-sweep btn-sweep--dark cursor-pointer rounded-full px-6 py-3 text-xs font-semibold uppercase tracking-[0.12em]"
+              >
+                <span>Reserve This Suite</span>
+              </button>
+            </div>
           </div>
         </div>
       </div>

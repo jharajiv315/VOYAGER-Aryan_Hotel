@@ -23,18 +23,16 @@ export function FaqSection({ onCopyEmail, onOpenReserve }: FaqSectionProps) {
           {/* Left Sticky Header + Editorial Desk */}
           <div className="lg:col-span-5 lg:sticky lg:top-28 lg:self-start">
             <h2 className="font-editorial text-3xl sm:text-5xl font-normal tracking-[-0.02em] leading-[1.08] text-[#1C1816]">
-              Got Questions?
-              <br />
-              We&apos;re Here{" "}
+              Before You{" "}
               <span className="italic text-[#8B5E3C]">
-                to Help
+                Arrive
               </span>
               .
             </h2>
 
             <p className="mt-4 text-sm sm:text-base leading-relaxed text-[#635850] max-w-[38ch]">
-              Everything you need to know before arrival, from check-in hours to
-              private Mercedes transfers.
+              Check-in times, cancellation terms, breakfast hours, and private
+              airport transfers.
             </p>
 
             <div className="mt-8 border-t border-[#1C1816]/14 pt-6">

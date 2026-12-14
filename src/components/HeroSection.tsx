@@ -72,6 +72,9 @@ export function HeroSection({
                 Explore Rooms
               </a>
             </div>
+            <p className="mt-4 text-xs text-[#635850]">
+              Free cancellation up to 48 hrs before check-in &middot; Zero booking fees.
+            </p>
 
             <div className="mt-10 pt-6 border-t border-[#2C211B]/12 flex items-center justify-between text-xs text-[#635850]">
               <span>{activeSlide.caption}</span>

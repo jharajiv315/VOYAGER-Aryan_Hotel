@@ -19,8 +19,8 @@ export function Footer({ onOpenReserve, onCopyEmail }: FooterProps) {
             42 Mercer Avenue &middot; Riverfront District
           </p>
           <h2 className="mt-3 font-editorial text-3xl sm:text-5xl font-normal tracking-[-0.02em] leading-[1.08] text-[#FAF8F5] max-w-2xl">
-            Discover a stay you&apos;ll never{" "}
-            <span className="italic text-[#E5CEB9]">want to leave</span>.
+            Plan a quiet stay at{" "}
+            <span className="italic text-[#E5CEB9]">42 Mercer Avenue</span>.
           </h2>
           <button
             type="button"
