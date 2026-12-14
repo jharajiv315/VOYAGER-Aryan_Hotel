@@ -54,7 +54,7 @@ export function RoomsCollection({
   };
 
   return (
-    <section id="rooms" className="bg-[#2C211B] py-16 sm:py-28 text-[#FAF8F5]">
+    <section id="rooms" className="bg-[#182922] py-16 sm:py-28 text-[#FAF8F5]">
       <div className="mx-auto max-w-[1360px] px-4 sm:px-8 lg:px-12">
         {/* Header + Clean Architectural Category Tabs */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-white/12">
@@ -191,7 +191,7 @@ export function RoomsCollection({
               <button
                 type="button"
                 onClick={() => onBookRoom(activeRoom)}
-                className="cursor-pointer rounded-full bg-[#C89D7C] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#2C211B] transition-colors duration-200 hover:bg-[#D8B394]"
+                className="cursor-pointer rounded-full bg-[#C89D7C] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#182922] transition-colors duration-200 hover:bg-[#D8B394]"
               >
                 Book Now
               </button>
@@ -208,7 +208,7 @@ export function RoomsCollection({
 
           {/* Right Unboxed Architectural Photograph */}
           <div className="order-1 lg:order-2 lg:col-span-7">
-            <div className="relative h-[280px] sm:h-[420px] lg:h-[490px] w-full overflow-hidden bg-[#221914]">
+            <div className="relative h-[280px] sm:h-[420px] lg:h-[490px] w-full overflow-hidden bg-[#13211B]">
               {filteredRooms.map((room) => (
                 <div
                   key={room.id}

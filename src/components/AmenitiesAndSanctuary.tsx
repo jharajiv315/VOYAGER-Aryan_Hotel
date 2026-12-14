@@ -87,7 +87,7 @@ export function AmenitiesAndSanctuary() {
 
       {/* Full-Width Architectural Sanctuary Showcase */}
       <section id="sanctuary">
-        <div className="relative w-full min-h-[440px] sm:min-h-[540px] lg:min-h-[580px] overflow-hidden bg-[#2C211B] flex items-end">
+        <div className="relative w-full min-h-[440px] sm:min-h-[540px] lg:min-h-[580px] overflow-hidden bg-[#182922] flex items-end">
           <div className="absolute inset-0">
             <Image
               src="/images/sanctuary-pool.jpg"
@@ -99,7 +99,7 @@ export function AmenitiesAndSanctuary() {
           </div>
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-[#2C211B]/90 via-[#2C211B]/35 to-[#2C211B]/25"
+            className="absolute inset-0 bg-gradient-to-t from-[#182922]/90 via-[#182922]/35 to-[#182922]/25"
           />
 
           <div className="relative z-10 mx-auto flex w-full max-w-[1360px] flex-col sm:flex-row sm:items-end justify-between gap-6 px-4 sm:px-8 lg:px-12 py-10 sm:py-14 text-[#FAF8F5]">
@@ -121,9 +121,9 @@ export function AmenitiesAndSanctuary() {
               type="button"
               onClick={openTour}
               aria-label="Open architectural photo walkthrough"
-              className="cursor-pointer self-start sm:self-auto shrink-0 inline-flex items-center gap-3 rounded-full bg-[#C89D7C] pl-2.5 pr-6 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#2C211B] transition-colors duration-200 hover:bg-[#D8B394]"
+              className="cursor-pointer self-start sm:self-auto shrink-0 inline-flex items-center gap-3 rounded-full bg-[#C89D7C] pl-2.5 pr-6 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#182922] transition-colors duration-200 hover:bg-[#D8B394]"
             >
-              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#2C211B] text-[#FAF8F5]">
+              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#182922] text-[#FAF8F5]">
                 <Play className="h-3.5 w-3.5 fill-current ml-0.5" aria-hidden="true" />
               </span>
               <span>Architectural Tour</span>
@@ -135,7 +135,7 @@ export function AmenitiesAndSanctuary() {
       {/* Architectural Tour Modal */}
       {(tourOpen || tourClosing) && (
         <div
-          className={`t-modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-[#221914]/80 p-4 sm:p-6 backdrop-blur-sm ${
+          className={`t-modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-[#13211B]/80 p-4 sm:p-6 backdrop-blur-sm ${
             tourOpen ? "is-open" : ""
           } ${tourClosing ? "is-closing" : ""}`}
           onClick={closeTour}
@@ -145,7 +145,7 @@ export function AmenitiesAndSanctuary() {
             aria-modal="true"
             aria-label="Architectural tour of Aryan Hotel"
             onClick={(e) => e.stopPropagation()}
-            className={`t-modal relative w-full max-w-4xl overflow-hidden border border-white/15 bg-[#2C211B] text-[#FAF8F5] shadow-elevated ${
+            className={`t-modal relative w-full max-w-4xl overflow-hidden border border-white/15 bg-[#182922] text-[#FAF8F5] shadow-elevated ${
               tourOpen ? "is-open" : ""
             } ${tourClosing ? "is-closing" : ""}`}
           >
@@ -158,7 +158,7 @@ export function AmenitiesAndSanctuary() {
               <X className="h-4 w-4" />
             </button>
 
-            <div className="relative aspect-[16/9] w-full bg-[#221914]">
+            <div className="relative aspect-[16/9] w-full bg-[#13211B]">
               <Image
                 src={activeTour.image}
                 alt={activeTour.title}
@@ -166,7 +166,7 @@ export function AmenitiesAndSanctuary() {
                 sizes="(max-width: 1024px) 100vw, 896px"
                 className="object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#2C211B] via-transparent to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#182922] via-transparent to-transparent" />
             </div>
 
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 p-6 sm:p-8">

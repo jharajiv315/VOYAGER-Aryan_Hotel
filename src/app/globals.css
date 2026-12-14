@@ -7,18 +7,18 @@
 }
 
 :root {
-  /* ── Aryan Hotel Warm White, Smoked Walnut & Cognac Palette ───── */
+  /* ── Aryan Hotel White, Deep Forest Green & Walnut Brown Palette */
   --bg-page: #faf8f5;
   --bg-soft: #f2ece4;
-  --bg-obsidian: #2c211b;
-  --bg-obsidian-soft: #3a2c24;
+  --bg-obsidian: #182922;
+  --bg-obsidian-soft: #13211b;
 
   --ink-primary: #1c1816;
   --ink-secondary: #635850;
   --ink-muted: #8e8075;
   --accent-bronze: #8b5e3c;
-  --border-hairline: rgba(44, 33, 27, 0.11);
-  --border-strong: rgba(44, 33, 27, 0.22);
+  --border-hairline: rgba(24, 41, 34, 0.12);
+  --border-strong: rgba(24, 41, 34, 0.24);
 
   /* ── Transitions.dev Motion Token Scale ──────────────────────────── */
   --duration-stagger: 40ms;
@@ -51,7 +51,7 @@
   --tabs-dur: 250ms;
   --tabs-ease: cubic-bezier(0.22, 1, 0.36, 1);
   --tabs-text-muted: #635850;
-  --tabs-text-active: #2c211b;
+  --tabs-text-active: #182922;
   --tabs-bar-bg: #f2ece4;
   --tabs-pill-bg: #ffffff;
 
@@ -262,26 +262,26 @@ h1, h2, h3 {
 }
 
 .btn-sweep--dark {
-  background-color: #2c211b;
+  background-color: #182922;
   color: #faf8f5;
-  border: 1px solid #2c211b;
+  border: 1px solid #182922;
 }
 .btn-sweep--dark:hover {
-  background-color: #3e2f26;
-  border-color: #3e2f26;
+  background-color: #223a30;
+  border-color: #223a30;
   color: #faf8f5;
-  box-shadow: 0 6px 18px rgba(44, 33, 27, 0.16);
+  box-shadow: 0 6px 18px rgba(24, 41, 34, 0.18);
 }
 
 .btn-sweep--light {
   background-color: #ffffff;
-  color: #2c211b;
-  border: 1px solid rgba(44, 33, 27, 0.2);
+  color: #182922;
+  border: 1px solid rgba(24, 41, 34, 0.2);
 }
 .btn-sweep--light:hover {
   background-color: #f2ece4;
-  border-color: rgba(44, 33, 27, 0.38);
-  color: #2c211b;
+  border-color: #8b5e3c;
+  color: #1c1816;
 }
 
 .btn-sweep--hero-light {

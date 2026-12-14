@@ -66,7 +66,7 @@ export function RoomDetailModal({
 
   return (
     <div
-      className={`t-modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-[#2C211B]/70 p-4 sm:p-6 backdrop-blur-sm ${
+      className={`t-modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-[#182922]/70 p-4 sm:p-6 backdrop-blur-sm ${
         isOpen ? "is-open" : ""
       } ${closing ? "is-closing" : ""}`}
       onClick={onClose}
@@ -77,7 +77,7 @@ export function RoomDetailModal({
         aria-label={active.name}
         data-lenis-prevent
         onClick={(e) => e.stopPropagation()}
-        className={`t-modal relative flex flex-col w-full max-w-3xl max-h-[90svh] overflow-hidden rounded-2xl border border-[#2C211B]/15 bg-[#FAF8F5] shadow-elevated ${
+        className={`t-modal relative flex flex-col w-full max-w-3xl max-h-[90svh] overflow-hidden rounded-2xl border border-[#182922]/15 bg-[#FAF8F5] shadow-elevated ${
           isOpen ? "is-open" : ""
         } ${closing ? "is-closing" : ""}`}
       >
@@ -85,13 +85,13 @@ export function RoomDetailModal({
           type="button"
           aria-label="Close room details"
           onClick={onClose}
-          className="cursor-pointer absolute right-4 top-4 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-[#2C211B]/75 text-[#FAF8F5] backdrop-blur-sm hover:bg-[#2C211B] transition-colors"
+          className="cursor-pointer absolute right-4 top-4 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-[#182922]/75 text-[#FAF8F5] backdrop-blur-sm hover:bg-[#182922] transition-colors"
         >
           <X className="h-4 w-4" />
         </button>
 
         <div className="flex-1 overflow-y-auto no-scrollbar">
-          <div className="relative h-56 sm:h-80 w-full bg-[#2C211B]">
+          <div className="relative h-56 sm:h-80 w-full bg-[#182922]">
             <Image
               src={active.image}
               alt={active.name}
@@ -102,7 +102,7 @@ export function RoomDetailModal({
           </div>
 
           <div className="p-6 sm:p-8">
-            <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-[#2C211B]/12 pb-5">
+            <div className="flex flex-wrap items-baseline justify-between gap-4 border-b border-[#182922]/12 pb-5">
               <div>
                 <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#8B5E3C]">
                   {active.floors} &middot; {active.view}
@@ -123,7 +123,7 @@ export function RoomDetailModal({
               {active.description}
             </p>
 
-            <div className="mt-6 divide-y divide-[#2C211B]/10 border-y border-[#2C211B]/12">
+            <div className="mt-6 divide-y divide-[#182922]/10 border-y border-[#182922]/12">
               {active.highlights.map((h) => (
                 <div
                   key={h}
@@ -295,7 +295,7 @@ export function ReservationModal({
 
   return (
     <div
-      className={`t-modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-[#2C211B]/70 p-4 sm:p-6 backdrop-blur-sm ${
+      className={`t-modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-[#182922]/70 p-4 sm:p-6 backdrop-blur-sm ${
         isOpen ? "is-open" : ""
       } ${closing ? "is-closing" : ""}`}
       onClick={onClose}
@@ -310,7 +310,7 @@ export function ReservationModal({
           isOpen ? "is-open" : ""
         } ${closing ? "is-closing" : ""}`}
       >
-        <div className="shrink-0 flex items-center justify-between bg-[#2C211B] px-6 sm:px-8 py-5 text-[#FAF8F5]">
+        <div className="shrink-0 flex items-center justify-between bg-[#182922] px-6 sm:px-8 py-5 text-[#FAF8F5]">
           <div>
             <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#C89D7C]">
               Direct Reservation &middot; Best Rate Guarantee
@@ -332,7 +332,7 @@ export function ReservationModal({
         <div className="flex-1 overflow-y-auto no-scrollbar">
           {confirmedCode ? (
             <div className="p-8 sm:p-10 text-center">
-              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#2C211B] text-[#C89D7C]">
+              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#182922] text-[#C89D7C]">
                 <span
                   className="t-success-check"
                   data-state="in"
@@ -400,7 +400,7 @@ export function ReservationModal({
                 </div>
                 <div className="flex justify-between border-t border-[#1C1816]/12 pt-2.5 font-medium text-sm">
                   <span className="text-[#1C1816]">Estimated Total</span>
-                  <span className="font-semibold text-[#2C211B] tabular-nums">
+                  <span className="font-semibold text-[#182922] tabular-nums">
                     ${total.toLocaleString("en-US")}
                   </span>
                 </div>
@@ -444,7 +444,7 @@ export function ReservationModal({
                             aria-hidden="true"
                             className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full border transition-colors ${
                               selected
-                                ? "border-[#2C211B] bg-[#2C211B]"
+                                ? "border-[#182922] bg-[#182922]"
                                 : "border-[#1C1816]/30"
                             }`}
                           >
@@ -463,7 +463,7 @@ export function ReservationModal({
                         </div>
                         <span
                           className={`text-xs font-medium tabular-nums shrink-0 ${
-                            selected ? "text-[#2C211B]" : "text-[#635850]"
+                            selected ? "text-[#182922]" : "text-[#635850]"
                           }`}
                         >
                           ${room.pricePerNight}{" "}
@@ -548,7 +548,7 @@ export function ReservationModal({
                         type="checkbox"
                         checked={addTransfer}
                         onChange={(e) => setAddTransfer(e.target.checked)}
-                        className="accent-[#2C211B] h-4 w-4 cursor-pointer"
+                        className="accent-[#182922] h-4 w-4 cursor-pointer"
                       />
                       <span>Private Chauffeur Pickup</span>
                     </span>
@@ -563,7 +563,7 @@ export function ReservationModal({
                         type="checkbox"
                         checked={addLateCheckout}
                         onChange={(e) => setAddLateCheckout(e.target.checked)}
-                        className="accent-[#2C211B] h-4 w-4 cursor-pointer"
+                        className="accent-[#182922] h-4 w-4 cursor-pointer"
                       />
                       <span>Late 2:00 PM Check-Out</span>
                     </span>
@@ -589,7 +589,7 @@ export function ReservationModal({
                     </label>
                     <div
                       ref={nameInputRef}
-                      className="t-input border-b border-[#1C1816]/25 bg-transparent py-2 focus-within:border-[#2C211B]"
+                      className="t-input border-b border-[#1C1816]/25 bg-transparent py-2 focus-within:border-[#182922]"
                     >
                       <input
                         id="res-name"
@@ -620,7 +620,7 @@ export function ReservationModal({
                     </label>
                     <div
                       ref={emailInputRef}
-                      className="t-input border-b border-[#1C1816]/25 bg-transparent py-2 focus-within:border-[#2C211B]"
+                      className="t-input border-b border-[#1C1816]/25 bg-transparent py-2 focus-within:border-[#182922]"
                     >
                       <input
                         id="res-email"
@@ -656,7 +656,7 @@ export function ReservationModal({
                     placeholder="High floor, feather-free pillows, arrival time..."
                     value={specialRequest}
                     onChange={(e) => setSpecialRequest(e.target.value)}
-                    className="w-full border-b border-[#1C1816]/25 bg-transparent py-2 text-sm text-[#1C1816] placeholder:text-[#827A70] focus:border-[#2C211B] focus:outline-none"
+                    className="w-full border-b border-[#1C1816]/25 bg-transparent py-2 text-sm text-[#1C1816] placeholder:text-[#827A70] focus:border-[#182922] focus:outline-none"
                   />
                 </div>
               </div>
@@ -692,7 +692,7 @@ export function ReservationModal({
                   </span>
                   <SubtleNumber
                     value={total}
-                    className="font-editorial text-2xl sm:text-3xl font-normal tracking-[-0.015em] text-[#2C211B]"
+                    className="font-editorial text-2xl sm:text-3xl font-normal tracking-[-0.015em] text-[#182922]"
                   />
                 </div>
               </div>

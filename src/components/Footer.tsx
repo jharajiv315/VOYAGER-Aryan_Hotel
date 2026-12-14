@@ -11,7 +11,7 @@ interface FooterProps {
 
 export function Footer({ onOpenReserve, onCopyEmail }: FooterProps) {
   return (
-    <footer className="bg-[#221914] text-[#FAF8F5] pt-16 sm:pt-24 pb-8 px-4 sm:px-8 lg:px-12 border-t border-white/10">
+    <footer className="bg-[#13211B] text-[#FAF8F5] pt-16 sm:pt-24 pb-8 px-4 sm:px-8 lg:px-12 border-t border-white/10">
       <div className="mx-auto max-w-[1360px]">
         {/* Top Reservation CTA */}
         <div className="flex flex-col items-center text-center pb-14 border-b border-white/10">
@@ -25,7 +25,7 @@ export function Footer({ onOpenReserve, onCopyEmail }: FooterProps) {
           <button
             type="button"
             onClick={onOpenReserve}
-            className="cursor-pointer mt-8 rounded-full bg-[#C89D7C] px-8 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#221914] transition-colors duration-200 hover:bg-[#D8B394]"
+            className="cursor-pointer mt-8 rounded-full bg-[#C89D7C] px-8 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#13211B] transition-colors duration-200 hover:bg-[#D8B394]"
           >
             Reserve Your Stay
           </button>
