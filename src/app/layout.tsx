@@ -1,20 +1,12 @@
 import type { Metadata } from "next";
 import {
+  Cormorant_Garamond,
   DM_Sans,
-  Instrument_Serif,
-  Manrope,
 } from "next/font/google";
 import "@/lib/ui-generation.css";
 import "@/lib/text-image-generation.css";
 import "lenis/dist/lenis.css";
 import "./globals.css";
-
-const manrope = Manrope({
-  variable: "--font-display",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  display: "swap",
-});
 
 const dmSans = DM_Sans({
   variable: "--font-sans",
@@ -23,10 +15,10 @@ const dmSans = DM_Sans({
   display: "swap",
 });
 
-const instrumentSerif = Instrument_Serif({
+const cormorant = Cormorant_Garamond({
   variable: "--font-serif",
   subsets: ["latin"],
-  weight: ["400"],
+  weight: ["400", "500", "600"],
   style: ["normal", "italic"],
   display: "swap",
 });
@@ -46,9 +38,9 @@ export default function RootLayout({
     <html
       lang="en"
       data-theme="light"
-      className={`${manrope.variable} ${dmSans.variable} ${instrumentSerif.variable} h-full antialiased`}
+      className={`${dmSans.variable} ${cormorant.variable} h-full antialiased`}
     >
-      <body className="min-h-full bg-[#FFFFFF] text-[#111315] font-sans selection:bg-[#111315]/10 selection:text-[#111315]">
+      <body className="min-h-full bg-[#F8F6F2] text-[#1A1917] font-sans text-[16px] leading-[1.6] selection:bg-[#1E2B24]/15 selection:text-[#1E2B24]">
         {children}
       </body>
     </html>
