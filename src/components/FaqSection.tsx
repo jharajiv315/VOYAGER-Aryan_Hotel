@@ -5,7 +5,6 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Copy } from "lucide-react";
 import { FAQS } from "@/data/hotel";
-import { GeneratedBlock } from "./GenerateEffects";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -53,33 +52,20 @@ export function FaqSection({ onCopyEmail, onOpenReserve }: FaqSectionProps) {
   };
 
   return (
-    <section ref={sectionRef} id="faq" className="bg-[#F4EFE6] py-14 sm:py-28">
-      <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-12">
+    <section ref={sectionRef} id="faq" className="bg-[#F5EFE6] py-16 sm:py-24">
+      <div className="mx-auto max-w-[1360px] px-4 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 gap-10 sm:gap-12 lg:grid-cols-12 lg:gap-16">
-          {/* Left Sticky Header + Concierge Card */}
+          {/* Left Sticky Header + Editorial Desk */}
           <div className="lg:col-span-5 lg:sticky lg:top-28 lg:self-start">
-            <GeneratedBlock
-              trigger="visible"
-              options={{
-                variant: "text",
-                duration: 1650,
-                fadeDelay: 60,
-                fade: 90,
-                fadeStagger: 45,
-                fadeBy: "word",
-                particles: true,
-              }}
-            >
-              <h2 className="traced-heading text-3xl sm:text-5xl font-medium tracking-[-0.03em] leading-[1.08] text-[#1B1917]">
-                Got Questions?
-                <br />
-                We&apos;re Here{" "}
-                <span className="font-editorial italic font-normal text-[1.12em] tracking-[-0.015em]">
-                  to Help
-                </span>
-                .
-              </h2>
-            </GeneratedBlock>
+            <h2 className="font-editorial text-3xl sm:text-5xl font-normal tracking-[-0.02em] leading-[1.08] text-[#1B1917]">
+              Got Questions?
+              <br />
+              We&apos;re Here{" "}
+              <span className="italic text-[#9C5C3E]">
+                to Help
+              </span>
+              .
+            </h2>
 
             <p className="mt-4 text-sm sm:text-base leading-relaxed text-[#5C564E] max-w-[38ch]">
               Everything you need to know before arrival, from check-in hours to

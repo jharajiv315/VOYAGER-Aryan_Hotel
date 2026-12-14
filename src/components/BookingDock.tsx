@@ -168,7 +168,7 @@ export function BookingDock({
   const dropdownOpen = Boolean(activeField) && isShown && !closing;
 
   return (
-    <div ref={containerRef} className="relative mt-10 sm:mt-12">
+    <div ref={containerRef} className="relative">
       <div className="mx-auto max-w-[980px] border-y border-[#1B1917]/14 py-2 sm:py-3">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-row lg:items-center gap-2 lg:gap-0">
           {/* Check-In Trigger */}

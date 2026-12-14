@@ -198,19 +198,19 @@ export function AmenitiesAndSanctuary() {
   const activeTour = SANCTUARY_GALLERY[tourIndex];
 
   return (
-    <div ref={rootRef} className="bg-[#F4EFE6]">
+    <div ref={rootRef} className="bg-[#E5DCCB]">
       {/* Hairline Architectural Amenities Index */}
-      <section id="amenities" className="py-14 sm:py-28">
-        <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-12">
+      <section id="amenities" className="py-16 sm:py-24">
+        <div className="mx-auto max-w-[1360px] px-4 sm:px-8 lg:px-12">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
             <div className="lg:col-span-4 lg:sticky lg:top-28 lg:self-start">
-              <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#827A70]">
+              <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#9C5C3E]">
                 In-House Access
               </p>
 
-              <h2 className="mt-2.5 text-3xl sm:text-4xl font-medium tracking-[-0.03em] leading-[1.12] text-[#1B1917]">
+              <h2 className="mt-2.5 font-editorial text-3xl sm:text-4xl font-normal tracking-[-0.02em] leading-[1.12] text-[#1B1917]">
                 Included with{" "}
-                <span className="font-editorial italic font-normal text-[1.12em] tracking-[-0.015em]">
+                <span className="italic text-[#9C5C3E]">
                   every stay
                 </span>
                 .
@@ -302,7 +302,7 @@ export function AmenitiesAndSanctuary() {
       </section>
 
       {/* Full-Width Architectural Sanctuary Showcase */}
-      <section id="sanctuary" className="pb-14 sm:pb-24">
+      <section id="sanctuary">
         <div
           ref={sanctuaryCardRef}
           className="group relative w-full min-h-[440px] sm:min-h-[540px] lg:min-h-[580px] overflow-hidden bg-[#182922] flex items-end"

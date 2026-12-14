@@ -1,16 +1,10 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useState } from "react";
 import Image from "next/image";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { HERO_SLIDES } from "@/data/hotel";
-import { LearnMoreButton } from "./LearnMoreLink";
 import { BookingDock } from "./BookingDock";
-import { GeneratedBlock } from "./GenerateEffects";
-
-gsap.registerPlugin(ScrollTrigger);
 
 export interface SearchQuery {
   checkIn: string;
@@ -30,8 +24,6 @@ export function HeroSection({
   onQuickReserve,
 }: HeroSectionProps) {
   const [slideIdx, setSlideIdx] = useState(0);
-
-  const sectionRef = useRef<HTMLElement | null>(null);
   const activeSlide = HERO_SLIDES[slideIdx];
 
   const cycleSlide = (dir: -1 | 1) => {
@@ -41,142 +33,103 @@ export function HeroSection({
   };
 
   return (
-    <section ref={sectionRef} id="top" className="bg-[#F4EFE6]">
-      <div className="flex w-full items-center justify-center">
-        <div className="w-full">
-          <div className="relative h-[78svh] min-h-[480px] max-h-[820px] sm:h-[86svh] w-full overflow-hidden bg-[#1E2B24]">
-            {/* Architectural Background Photography */}
-            <div className="absolute inset-0">
-              <div className="absolute inset-0">
-                {HERO_SLIDES.map((slide, idx) => (
-                  <div
-                    key={slide.id}
-                    className={`absolute inset-0 transition-opacity duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                      idx === slideIdx ? "opacity-100" : "opacity-0"
-                    }`}
-                  >
-                    <Image
-                      src={slide.image}
-                      alt={slide.alt}
-                      fill
-                      priority={idx === 0}
-                      sizes="(max-width: 640px) calc(100vw - 16px), calc(100vw - 32px)"
-                      className="object-cover object-center"
-                    />
-                  </div>
-                ))}
-              </div>
+    <section id="top" className="bg-[#182922] text-[#F5EFE6]">
+      {/* Split Architectural Hero */}
+      <div className="mx-auto max-w-[1360px] px-4 sm:px-8 lg:px-12 pt-24 sm:pt-32 pb-12 sm:pb-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          {/* Left Editorial Column */}
+          <div className="lg:col-span-5 flex flex-col justify-between">
+            <div>
+              <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#C69C6D]">
+                42 Mercer Avenue &middot; Riverfront District
+              </p>
+              <h1 className="mt-4 font-editorial text-[clamp(2.6rem,5vw,4.5rem)] font-normal leading-[1.03] tracking-[-0.02em] text-[#F5EFE6]">
+                A quiet house of{" "}
+                <span className="italic text-[#E5C9A8]">
+                  limestone &amp; oak
+                </span>
+                .
+              </h1>
+              <p className="mt-5 text-sm sm:text-base leading-relaxed text-[#D8D2C7] max-w-[40ch]">
+                Sixty-four private rooms and suites steps from the riverfront
+                galleries. Direct reservations include conservatory breakfast and
+                thermal bath access.
+              </p>
             </div>
 
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-b from-[#1E2B24]/35 via-transparent to-[#1E2B24]/80"
-            />
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <button
+                type="button"
+                onClick={onQuickReserve}
+                className="cursor-pointer rounded-full bg-[#C69C6D] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#182922] transition-colors duration-200 hover:bg-[#D9B387]"
+              >
+                Reserve a Stay
+              </button>
+              <a
+                href="#rooms"
+                className="inline-flex items-center gap-2 border-b border-[#F5EFE6]/35 pb-1 text-xs font-medium uppercase tracking-[0.12em] text-[#F5EFE6] transition-colors duration-200 hover:border-[#C69C6D] hover:text-[#C69C6D]"
+              >
+                Explore Rooms
+              </a>
+            </div>
 
-            {/* Foreground Bottom Hero Copy & Controls */}
-            <div className="relative z-10 flex h-full flex-col justify-end p-5 sm:p-10 lg:p-14">
-              <div className="t-stagger is-shown flex flex-col lg:flex-row lg:items-end justify-between gap-5 sm:gap-6">
-                <div className="max-w-2xl">
-                  <p className="t-stagger-line t-stagger-line--1 text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.16em] text-white/80 mb-2 sm:mb-3">
-                    42 Mercer Avenue &middot; {activeSlide.caption}
-                  </p>
-
-                  <h1 className="t-stagger-line t-stagger-line--2 font-display text-[clamp(2rem,8.2vw,3.625rem)] font-medium tracking-[-0.035em] leading-[1.06] text-white">
-                    {slideIdx === 0 ? (
-                      <>
-                        Find Your{" "}
-                        <span className="font-editorial italic font-normal text-[1.08em] tracking-[-0.02em]">
-                          Quiet Stay
-                        </span>{" "}
-                        at Aryan Hotel.
-                      </>
-                    ) : (
-                      activeSlide.headline
-                    )}
-                  </h1>
-                </div>
-
-                <div className="t-stagger-line t-stagger-line--3 shrink-0">
-                  <div className="flex flex-nowrap items-center gap-2.5 sm:gap-3">
-                    <LearnMoreButton
-                      label="Explore Rooms"
-                      href="#rooms"
-                      variant="light"
-                      className="shrink-0 whitespace-nowrap !px-5 sm:!px-6 !py-2.5 sm:!py-3"
-                    />
-                    <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-                      <button
-                        type="button"
-                        aria-label="Previous hero photograph"
-                        onClick={() => cycleSlide(-1)}
-                        className="btn-sweep btn-sweep--dark cursor-pointer flex h-10 w-10 items-center justify-center rounded-full border-white/25 bg-black/35 backdrop-blur-md"
-                      >
-                        <ChevronLeft className="h-4 w-4" />
-                      </button>
-                      <button
-                        type="button"
-                        aria-label="Next hero photograph"
-                        onClick={() => cycleSlide(1)}
-                        className="btn-sweep btn-sweep--dark cursor-pointer flex h-10 w-10 items-center justify-center rounded-full border-white/25 bg-black/35 backdrop-blur-md"
-                      >
-                        <ChevronRight className="h-4 w-4" />
-                      </button>
-                    </div>
-                  </div>
-                </div>
+            <div className="mt-10 pt-6 border-t border-white/12 flex items-center justify-between text-xs text-[#B8B2A6]">
+              <span>{activeSlide.caption}</span>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  aria-label="Previous hero photograph"
+                  onClick={() => cycleSlide(-1)}
+                  className="cursor-pointer flex h-9 w-9 items-center justify-center rounded-full border border-white/20 text-[#F5EFE6] transition-colors hover:border-[#C69C6D] hover:text-[#C69C6D]"
+                >
+                  <ChevronLeft className="h-4 w-4" />
+                </button>
+                <button
+                  type="button"
+                  aria-label="Next hero photograph"
+                  onClick={() => cycleSlide(1)}
+                  className="cursor-pointer flex h-9 w-9 items-center justify-center rounded-full border border-white/20 text-[#F5EFE6] transition-colors hover:border-[#C69C6D] hover:text-[#C69C6D]"
+                >
+                  <ChevronRight className="h-4 w-4" />
+                </button>
               </div>
+            </div>
+          </div>
+
+          {/* Right Unboxed Architectural Photography */}
+          <div className="lg:col-span-7">
+            <div className="relative h-[380px] sm:h-[520px] lg:h-[600px] w-full overflow-hidden bg-[#111C17]">
+              {HERO_SLIDES.map((slide, idx) => (
+                <div
+                  key={slide.id}
+                  className={`absolute inset-0 transition-opacity duration-500 ${
+                    idx === slideIdx ? "opacity-100" : "opacity-0"
+                  }`}
+                >
+                  <Image
+                    src={slide.image}
+                    alt={slide.alt}
+                    fill
+                    priority={idx === 0}
+                    sizes="(max-width: 1024px) 100vw, 58vw"
+                    className="object-cover object-center"
+                  />
+                </div>
+              ))}
             </div>
           </div>
         </div>
       </div>
 
-      {/* Asymmetric Editorial Intro + Full-Width Apple Booking Pill Dock */}
-      <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-12 pt-8 pb-14 sm:pt-14 sm:pb-20">
-        <div className="grid grid-cols-1 gap-6 sm:gap-8 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-6">
-            <GeneratedBlock
-              trigger="visible"
-              options={{
-                variant: "text",
-                duration: 1650,
-                fadeDelay: 60,
-                fade: 90,
-                fadeStagger: 45,
-                fadeBy: "word",
-                particles: true,
-              }}
-            >
-              <h2 className="traced-heading font-display text-[clamp(1.75rem,6vw,2.75rem)] font-medium tracking-[-0.035em] leading-[1.1] text-[#1B1917] max-w-[19ch]">
-                Sixty-four quiet rooms for{" "}
-                <span className="font-editorial italic font-normal text-[1.08em] tracking-[-0.015em]">
-                  unhurried
-                </span>{" "}
-                city stays.
-              </h2>
-            </GeneratedBlock>
-          </div>
-
-          <div className="lg:col-span-6 flex flex-col gap-3.5 sm:gap-4 lg:pb-1">
-            <p className="text-sm sm:text-base leading-relaxed text-[#5C564E] max-w-[52ch]">
-              Brushed smoked oak, honed travertine, and triple-glazed glass
-              steps from the riverfront galleries. Direct reservations include
-              conservatory breakfast and thermal bath access.
-            </p>
-            <div className="flex flex-wrap items-center gap-x-4 sm:gap-x-5 gap-y-1.5 text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.12em] text-[#827A70]">
-              <span>Direct Rate Guarantee</span>
-              <span aria-hidden="true">&middot;</span>
-              <span>48h Flexible Changes</span>
-              <span aria-hidden="true">&middot;</span>
-              <span>Breakfast Included</span>
-            </div>
-          </div>
+      {/* Warm Sand Booking Strip */}
+      <div className="bg-[#E5DCCB] text-[#1B1917] border-y border-[#1B1917]/10">
+        <div className="mx-auto max-w-[1360px] px-4 sm:px-8 lg:px-12 py-8 sm:py-10">
+          <BookingDock
+            searchQuery={searchQuery}
+            onChangeSearch={onChangeSearch}
+            onQuickReserve={onQuickReserve}
+          />
         </div>
-
-        <BookingDock
-          searchQuery={searchQuery}
-          onChangeSearch={onChangeSearch}
-          onQuickReserve={onQuickReserve}
-        />
       </div>
     </section>
   );
