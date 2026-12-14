@@ -120,7 +120,7 @@ export function FaqSection({ onCopyEmail, onOpenReserve }: FaqSectionProps) {
               return (
                 <div
                   key={item.id}
-                  className="t-acc faq-row border border-[#ECEEF1]/90"
+                  className="t-acc faq-row border-b border-[#1C1A17]/12"
                   data-open={isOpen ? "true" : "false"}
                 >
                   <button

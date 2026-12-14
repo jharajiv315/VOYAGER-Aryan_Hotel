@@ -213,14 +213,14 @@ export function RoomsCollection({
           </div>
         </div>
 
-        {/* Apple-Smooth Asymmetric Showcase Card */}
-        <div className="rooms-card-shell mt-8 sm:mt-10 rounded-[24px] sm:rounded-[28px] bg-white p-3.5 sm:p-6 shadow-soft transition-shadow duration-500 hover:shadow-elevated">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 lg:gap-8 items-stretch">
+        {/* Editorial Split Showcase (Card-Free) */}
+        <div className="rooms-card-shell mt-8 sm:mt-10 border-t border-[#1C1A17]/12 pt-8 sm:pt-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-stretch">
             {/* Left Specs & Direct Booking (Below image on mobile, Left on desktop) */}
-            <div className="order-2 lg:order-1 lg:col-span-5 flex flex-col justify-between p-1.5 sm:p-5">
+            <div className="order-2 lg:order-1 lg:col-span-5 flex flex-col justify-between py-1">
               <div>
                 <div className="flex items-center justify-between">
-                  <span className="inline-flex items-center rounded-full bg-[#F5F5F7] px-3.5 py-1.5 text-[11px] font-medium tracking-[0.04em] text-[#5E646E]">
+                  <span className="inline-flex items-center border border-[#1C1A17]/14 px-3 py-1 text-[11px] font-medium tracking-[0.04em] text-[#635E57]">
                     {activeRoom.floors} &middot; {activeRoom.view}
                   </span>
                   {filteredRooms.length > 1 && (

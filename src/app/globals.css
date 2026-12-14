@@ -7,17 +7,17 @@
 }
 
 :root {
-  /* ── Aryan Hotel Architectural Monochrome Palette (Ref-2) ──────── */
-  --bg-page: #ffffff;
-  --bg-soft: #f5f5f7;
-  --bg-obsidian: #0e1012;
-  --bg-obsidian-soft: #171a1e;
+  /* ── Aryan Hotel Warm Limestone & Espresso Palette ────────────── */
+  --bg-page: #f6f3ee;
+  --bg-soft: #ede8e0;
+  --bg-obsidian: #181614;
+  --bg-obsidian-soft: #221f1c;
 
-  --ink-primary: #111315;
-  --ink-secondary: #5e646e;
-  --ink-muted: #8a9099;
-  --border-hairline: #e6e8eb;
-  --border-strong: #d0d4da;
+  --ink-primary: #1c1a17;
+  --ink-secondary: #635e57;
+  --ink-muted: #8c857c;
+  --border-hairline: rgba(28, 26, 23, 0.12);
+  --border-strong: rgba(28, 26, 23, 0.24);
 
   /* ── Transitions.dev Motion Token Scale ──────────────────────────── */
   --duration-stagger: 40ms;
@@ -49,10 +49,10 @@
   /* ── Tabs sliding ───────────────────────────────────────────────── */
   --tabs-dur: 250ms;
   --tabs-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  --tabs-text-muted: #5e646e;
-  --tabs-text-active: #111315;
-  --tabs-bar-bg: #f0f1f3;
-  --tabs-pill-bg: #ffffff;
+  --tabs-text-muted: #635e57;
+  --tabs-text-active: #1c1a17;
+  --tabs-bar-bg: #ede8e0;
+  --tabs-pill-bg: #f6f3ee;
 
   /* ── Texts reveal ───────────────────────────────────────────────── */
   --stagger-dur: 520ms;

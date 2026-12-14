@@ -146,10 +146,10 @@ export function HeroSection({
   };
 
   return (
-    <section ref={sectionRef} id="top" className="bg-white">
-      <div className="flex w-full items-center justify-center p-2 sm:p-4">
+    <section ref={sectionRef} id="top" className="bg-[#F6F3EE]">
+      <div className="flex w-full items-center justify-center">
         <div ref={scrollFrameRef} className="w-full will-change-transform">
-          <div className="relative h-[78svh] min-h-[480px] max-h-[860px] sm:h-[90svh] w-full overflow-hidden rounded-[22px] sm:rounded-[28px] bg-[#0E1012] shadow-elevated will-change-transform">
+          <div className="relative h-[82svh] min-h-[500px] max-h-[880px] sm:h-[92svh] w-full overflow-hidden bg-[#181614] will-change-transform">
             {/* Architectural Background Photography */}
             <div ref={scrollImgRef} className="absolute inset-0 will-change-transform">
               <div className="absolute inset-0 will-change-transform">
@@ -175,7 +175,7 @@ export function HeroSection({
 
             <div
               aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-b from-[#0E1012]/45 via-[#0E1012]/15 to-[#0E1012]/85"
+              className="absolute inset-0 bg-gradient-to-b from-[#181614]/45 via-[#181614]/15 to-[#181614]/85"
             />
 
             {/* Reference-2 Signature Oversized Watermark Behind Horizon */}

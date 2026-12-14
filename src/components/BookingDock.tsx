@@ -169,7 +169,7 @@ export function BookingDock({
 
   return (
     <div ref={containerRef} className="relative mt-10 sm:mt-12">
-      <div className="mx-auto max-w-[980px] rounded-[24px] lg:rounded-full border border-[#E6E8EB] bg-white p-2 sm:p-2.5 shadow-soft transition-shadow duration-300 hover:shadow-elevated">
+      <div className="mx-auto max-w-[980px] border-y border-[#1C1A17]/14 py-2 sm:py-3">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-row lg:items-center gap-2 lg:gap-0">
           {/* Check-In Trigger */}
           <button
@@ -177,24 +177,24 @@ export function BookingDock({
             onClick={() =>
               activeField === "checkIn" ? closePicker() : openPicker("checkIn")
             }
-            className={`cursor-pointer lg:flex-1 flex flex-col justify-center rounded-2xl lg:rounded-full px-4 sm:px-5 py-3 text-left transition-colors duration-200 ${
+            className={`cursor-pointer lg:flex-1 flex flex-col justify-center px-3 sm:px-5 py-2.5 text-left transition-colors duration-200 ${
               activeField === "checkIn"
-                ? "bg-[#F5F5F7]"
-                : "bg-[#F5F5F7]/55 lg:bg-transparent hover:bg-[#F5F5F7]/80"
+                ? "bg-[#EDE8E0]/80"
+                : "hover:bg-[#EDE8E0]/45"
             }`}
           >
-            <span className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.12em] text-[#787F8A] whitespace-nowrap">
+            <span className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.12em] text-[#635E57] whitespace-nowrap">
               <Calendar className="h-3 w-3 shrink-0" aria-hidden="true" />
               <span>Check-In</span>
             </span>
-            <span className="mt-1 text-sm font-medium tracking-[-0.01em] text-[#111315] whitespace-nowrap tabular-nums">
+            <span className="mt-1 text-sm font-medium tracking-[-0.01em] text-[#1C1A17] whitespace-nowrap tabular-nums">
               {formatReadableDate(searchQuery.checkIn)}
             </span>
           </button>
 
           {/* Subtle Hairline + Night Count Pill */}
-          <div className="hidden lg:flex items-center justify-center px-1">
-            <span className="rounded-full bg-[#F5F5F7] px-2.5 py-1 text-[11px] font-medium text-[#5E646E] whitespace-nowrap tabular-nums">
+          <div className="hidden lg:flex items-center justify-center px-2">
+            <span className="border border-[#1C1A17]/12 px-2.5 py-0.5 text-[11px] font-medium text-[#635E57] whitespace-nowrap tabular-nums">
               {nightCount} {nightCount === 1 ? "night" : "nights"}
             </span>
           </div>
@@ -299,7 +299,7 @@ export function BookingDock({
           role="dialog"
           aria-label="Select stay dates"
           data-lenis-prevent
-          className={`t-dropdown absolute left-1/2 -translate-x-1/2 top-[calc(100%+12px)] z-40 w-[min(calc(100vw-2rem),372px)] max-h-[75svh] overflow-y-auto rounded-3xl border border-[#E6E8EB] bg-white p-4 sm:p-5 shadow-elevated ${
+          className={`t-dropdown absolute left-1/2 -translate-x-1/2 top-[calc(100%+12px)] z-40 w-[min(calc(100vw-2rem),372px)] max-h-[75svh] overflow-y-auto rounded-2xl border border-[#1C1A17]/12 bg-[#F6F3EE] p-4 sm:p-5 shadow-elevated ${
             dropdownOpen ? "is-open" : ""
           } ${closing ? "is-closing" : ""}`}
         >

@@ -228,14 +228,14 @@ export function SpacesShowcase() {
   return (
     <div ref={rootRef}>
       {/* Asymmetric Rounded Media Grid */}
-      <section id="spaces" className="bg-white py-10 sm:py-20">
+      <section id="spaces" className="bg-[#F6F3EE] py-12 sm:py-24">
         <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-12">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 border-b border-[#1C1A17]/12 pb-6">
             <div>
-              <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#787F8A]">
+              <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#635E57]">
                 Architecture &amp; Light
               </p>
-              <h2 className="mt-2 text-3xl sm:text-4xl font-medium tracking-[-0.03em] text-[#111315]">
+              <h2 className="mt-2 text-3xl sm:text-4xl font-medium tracking-[-0.03em] text-[#1C1A17]">
                 Quiet spaces across{" "}
                 <span className="font-editorial italic font-normal text-[1.12em] tracking-[-0.015em]">
                   ten floors
@@ -243,16 +243,16 @@ export function SpacesShowcase() {
                 .
               </h2>
             </div>
-            <p className="text-xs sm:text-sm text-[#5E646E] max-w-[36ch]">
+            <p className="text-xs sm:text-sm text-[#635E57] max-w-[36ch]">
               Built around a skylit limestone courtyard so every room stays
               bright by day and silent at night.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 items-start">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 items-start">
             <div
               ref={leftCardRef}
-              className="group lg:col-span-7 relative h-[360px] sm:h-[520px] overflow-hidden rounded-[24px] bg-[#F5F5F7] shadow-soft transition-shadow duration-500 hover:shadow-elevated will-change-transform"
+              className="group lg:col-span-7 relative h-[360px] sm:h-[520px] overflow-hidden rounded-lg bg-[#EDE8E0] will-change-transform"
             >
               <div
                 ref={leftMediaRef}

@@ -46,8 +46,8 @@ export function Footer({ onOpenReserve, onCopyEmail }: FooterProps) {
   }, []);
 
   return (
-    <footer ref={footerRef} className="px-2 sm:px-4 pb-2 sm:pb-4 bg-white">
-      <div className="relative overflow-hidden rounded-[24px] sm:rounded-[32px] bg-[#0E1012] text-white pt-14 sm:pt-24 pb-7 sm:pb-8 px-5 sm:px-12 lg:px-16">
+    <footer ref={footerRef} className="bg-[#F6F3EE]">
+      <div className="relative overflow-hidden bg-[#181614] text-white pt-14 sm:pt-24 pb-7 sm:pb-8 px-5 sm:px-12 lg:px-16">
         <div className="mx-auto max-w-[1280px]">
           {/* Reference-2 Top CTA Headline */}
           <div className="flex flex-col items-center text-center pb-16 border-b border-white/10">
