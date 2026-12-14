@@ -4,10 +4,11 @@ import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { Calendar, ChevronLeft, ChevronRight, Users } from "lucide-react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { HERO_SLIDES } from "@/data/hotel";
 import { LearnMoreButton } from "./LearnMoreLink";
 import { GeneratedBlock } from "./GenerateEffects";
+import { BookingDock } from "./BookingDock";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -167,15 +168,6 @@ export function HeroSection({
     );
   };
 
-  const nightCount = (() => {
-    const start = new Date(searchQuery.checkIn);
-    const end = new Date(searchQuery.checkOut);
-    const diff = Math.round(
-      (end.getTime() - start.getTime()) / (1000 * 60 * 60 * 24)
-    );
-    return Number.isFinite(diff) && diff > 0 ? diff : 1;
-  })();
-
   return (
     <section ref={sectionRef} id="top" className="bg-white">
       {/* GPU Clip-Path Expanding Inset Hero Container */}
@@ -305,7 +297,7 @@ export function HeroSection({
         </div>
       </div>
 
-      {/* Reference-2 Asymmetric Editorial Intro + UI-Generation Quick Booking Bar */}
+      {/* Reference-2 Asymmetric Editorial Intro + Full-Width Apple Booking Pill Dock */}
       <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12 pt-10 pb-16 sm:pt-14 sm:pb-20">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-6">
@@ -331,123 +323,27 @@ export function HeroSection({
             </GeneratedBlock>
           </div>
 
-          <div className="lg:col-span-6 flex flex-col gap-5">
+          <div className="lg:col-span-6 flex flex-col gap-4 lg:pb-1">
             <p className="text-sm sm:text-base leading-relaxed text-[#5E646E] max-w-[52ch]">
               Brushed smoked oak, honed travertine, and triple-glazed glass
               steps from the riverfront galleries. Direct reservations include
               conservatory breakfast and thermal bath access.
             </p>
-
-            {/* Streamlined Monochrome Booking Bar with Subtle UI Generation */}
-            <GeneratedBlock
-              trigger="visible"
-              options={{
-                variant: "generation",
-                duration: 1600,
-                fadeAt: 850,
-                fadeIn: 450,
-              }}
-              className="rounded-2xl border border-[#E6E8EB] bg-[#F5F5F7] p-2 transition-shadow duration-300 hover:shadow-soft"
-            >
-              <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-[1fr_1fr_0.85fr_auto] xl:items-center">
-                <label className="flex flex-col rounded-xl bg-white px-3.5 py-2.5 border border-transparent hover:border-[#D0D4DA] focus-within:border-[#111315] transition-colors">
-                  <span className="flex items-center gap-1.5 text-[10px] font-medium uppercase tracking-[0.12em] text-[#5E646E]">
-                    <Calendar className="h-3 w-3" /> Check-In
-                  </span>
-                  <input
-                    type="date"
-                    value={searchQuery.checkIn}
-                    min="2026-12-14"
-                    onChange={(e) => {
-                      const nextIn = e.target.value;
-                      const outDate = new Date(searchQuery.checkOut);
-                      const inDate = new Date(nextIn);
-                      let nextOut = searchQuery.checkOut;
-                      if (outDate <= inDate) {
-                        const d = new Date(inDate);
-                        d.setDate(d.getDate() + 1);
-                        nextOut = d.toISOString().slice(0, 10);
-                      }
-                      onChangeSearch({
-                        ...searchQuery,
-                        checkIn: nextIn,
-                        checkOut: nextOut,
-                      });
-                    }}
-                    className="mt-1 bg-transparent text-xs font-medium text-[#111315] tabular-nums focus:outline-none cursor-pointer"
-                  />
-                </label>
-
-                <label className="flex flex-col rounded-xl bg-white px-3.5 py-2.5 border border-transparent hover:border-[#D0D4DA] focus-within:border-[#111315] transition-colors">
-                  <span className="flex items-center gap-1.5 text-[10px] font-medium uppercase tracking-[0.12em] text-[#5E646E]">
-                    <Calendar className="h-3 w-3" /> Check-Out &middot;{" "}
-                    {nightCount} {nightCount === 1 ? "night" : "nights"}
-                  </span>
-                  <input
-                    type="date"
-                    value={searchQuery.checkOut}
-                    min={searchQuery.checkIn}
-                    onChange={(e) =>
-                      onChangeSearch({
-                        ...searchQuery,
-                        checkOut: e.target.value,
-                      })
-                    }
-                    className="mt-1 bg-transparent text-xs font-medium text-[#111315] tabular-nums focus:outline-none cursor-pointer"
-                  />
-                </label>
-
-                <div className="flex items-center justify-between rounded-xl bg-white px-3.5 py-2.5 border border-transparent hover:border-[#D0D4DA] transition-colors">
-                  <div>
-                    <span className="flex items-center gap-1.5 text-[10px] font-medium uppercase tracking-[0.12em] text-[#5E646E]">
-                      <Users className="h-3 w-3" /> Guests
-                    </span>
-                    <p className="mt-1 text-xs font-medium text-[#111315] tabular-nums">
-                      {searchQuery.guests}{" "}
-                      {searchQuery.guests === 1 ? "Adult" : "Adults"}
-                    </p>
-                  </div>
-                  <div className="flex items-center gap-1">
-                    <button
-                      type="button"
-                      aria-label="Decrease guests"
-                      onClick={() =>
-                        onChangeSearch({
-                          ...searchQuery,
-                          guests: Math.max(1, searchQuery.guests - 1),
-                        })
-                      }
-                      className="btn-sweep btn-sweep--light cursor-pointer flex h-6 w-6 items-center justify-center rounded-full text-xs"
-                    >
-                      <span>-</span>
-                    </button>
-                    <button
-                      type="button"
-                      aria-label="Increase guests"
-                      onClick={() =>
-                        onChangeSearch({
-                          ...searchQuery,
-                          guests: Math.min(4, searchQuery.guests + 1),
-                        })
-                      }
-                      className="btn-sweep btn-sweep--light cursor-pointer flex h-6 w-6 items-center justify-center rounded-full text-xs"
-                    >
-                      <span>+</span>
-                    </button>
-                  </div>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={onQuickReserve}
-                  className="btn-sweep btn-sweep--dark cursor-pointer h-full min-h-[48px] rounded-xl px-5 py-3 text-xs font-medium"
-                >
-                  <span>Check Availability</span>
-                </button>
-              </div>
-            </GeneratedBlock>
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] font-mono uppercase tracking-[0.12em] text-[#8A9099]">
+              <span>Direct Rate Guarantee</span>
+              <span aria-hidden="true">&middot;</span>
+              <span>48h Flexible Changes</span>
+              <span aria-hidden="true">&middot;</span>
+              <span>Breakfast Included</span>
+            </div>
           </div>
         </div>
+
+        <BookingDock
+          searchQuery={searchQuery}
+          onChangeSearch={onChangeSearch}
+          onQuickReserve={onQuickReserve}
+        />
       </div>
     </section>
   );
