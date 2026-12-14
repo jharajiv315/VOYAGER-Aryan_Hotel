@@ -36,24 +36,24 @@ export function Navbar({ visible, onOpenReserve }: NavbarProps) {
         visible
           ? "opacity-100 translate-y-0"
           : "opacity-0 -translate-y-2 pointer-events-none"
-      } ${scrolled ? "pt-3.5 px-4 sm:px-6" : "pt-6 px-5 sm:px-10"}`}
+      } ${scrolled ? "pt-3 px-3 sm:px-6" : "pt-4 px-3.5 sm:pt-6 sm:px-10"}`}
     >
       <div
         className={`mx-auto flex items-center justify-between transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           scrolled
-            ? "liquid-glass-nav max-w-[920px] rounded-full px-4 sm:px-5 py-2 text-[#111315]"
-            : "max-w-[1360px] rounded-full border border-transparent px-3 py-2 text-white"
+            ? "liquid-glass-nav max-w-[920px] rounded-full px-3.5 sm:px-5 py-2 text-[#111315]"
+            : "max-w-[1360px] rounded-full border border-transparent px-2.5 sm:px-3 py-2 text-white"
         }`}
       >
         {/* Minimalist Architectural Mark + Dual-Type Wordmark */}
         <a
           href="#top"
-          className="group inline-flex items-center gap-2.5 text-base sm:text-[18px] tracking-[-0.03em] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111315] rounded-full px-1 py-0.5"
+          className="group inline-flex items-center gap-2 sm:gap-2.5 text-[15px] sm:text-[18px] tracking-[-0.03em] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111315] rounded-full px-1 py-0.5 shrink-0"
         >
-          <AryanMark className="h-7 w-7 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105" />
-          <span className="inline-flex items-baseline gap-1.5">
+          <AryanMark className="h-6 w-6 sm:h-7 sm:w-7 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105" />
+          <span className="inline-flex items-baseline gap-1 sm:gap-1.5">
             <span className="font-semibold">Aryan</span>
-            <span className="font-editorial italic text-[20px] sm:text-[22px] font-normal opacity-85 transition-opacity duration-200 group-hover:opacity-100">
+            <span className="font-editorial italic text-[18px] sm:text-[22px] font-normal opacity-85 transition-opacity duration-200 group-hover:opacity-100">
               Hotel
             </span>
           </span>
@@ -80,11 +80,11 @@ export function Navbar({ visible, onOpenReserve }: NavbarProps) {
         </nav>
 
         {/* Pill Reserve CTA */}
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <button
             type="button"
             onClick={onOpenReserve}
-            className={`btn-sweep cursor-pointer rounded-full px-4.5 py-2 text-xs font-medium tracking-[-0.01em] ${
+            className={`btn-sweep cursor-pointer rounded-full px-3.5 sm:px-4.5 py-1.5 sm:py-2 text-xs font-medium tracking-[-0.01em] ${
               scrolled
                 ? "btn-sweep--dark"
                 : "btn-sweep--hero-light"

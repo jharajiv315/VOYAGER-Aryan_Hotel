@@ -170,7 +170,7 @@ export function BookingDock({
   return (
     <div ref={containerRef} className="relative mt-10 sm:mt-12">
       <div className="mx-auto max-w-[980px] rounded-[24px] lg:rounded-full border border-[#E6E8EB] bg-white p-2 sm:p-2.5 shadow-soft transition-shadow duration-300 hover:shadow-elevated">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-row lg:items-center gap-1 sm:gap-2 lg:gap-0">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-row lg:items-center gap-2 lg:gap-0">
           {/* Check-In Trigger */}
           <button
             type="button"
@@ -180,7 +180,7 @@ export function BookingDock({
             className={`cursor-pointer lg:flex-1 flex flex-col justify-center rounded-2xl lg:rounded-full px-4 sm:px-5 py-3 text-left transition-colors duration-200 ${
               activeField === "checkIn"
                 ? "bg-[#F5F5F7]"
-                : "hover:bg-[#F5F5F7]/75"
+                : "bg-[#F5F5F7]/55 lg:bg-transparent hover:bg-[#F5F5F7]/80"
             }`}
           >
             <span className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.12em] text-[#787F8A] whitespace-nowrap">
@@ -211,7 +211,7 @@ export function BookingDock({
             className={`cursor-pointer lg:flex-1 flex flex-col justify-center rounded-2xl lg:rounded-full px-4 sm:px-5 py-3 text-left transition-colors duration-200 ${
               activeField === "checkOut"
                 ? "bg-[#F5F5F7]"
-                : "hover:bg-[#F5F5F7]/75"
+                : "bg-[#F5F5F7]/55 lg:bg-transparent hover:bg-[#F5F5F7]/80"
             }`}
           >
             <span className="flex items-center justify-between gap-2 text-[11px] font-medium uppercase tracking-[0.12em] text-[#787F8A] whitespace-nowrap">
@@ -232,7 +232,7 @@ export function BookingDock({
           <div className="h-px w-full bg-[#E6E8EB] sm:hidden" />
 
           {/* Guests Stepper */}
-          <div className="lg:flex-1 flex items-center justify-between gap-4 rounded-2xl lg:rounded-full px-4 sm:px-5 py-3 hover:bg-[#F5F5F7]/50 transition-colors">
+          <div className="lg:flex-1 flex items-center justify-between gap-4 rounded-2xl lg:rounded-full bg-[#F5F5F7]/55 lg:bg-transparent px-4 sm:px-5 py-3 hover:bg-[#F5F5F7]/80 transition-colors">
             <div>
               <span className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.12em] text-[#787F8A] whitespace-nowrap">
                 <Users className="h-3 w-3 shrink-0" aria-hidden="true" />
@@ -298,7 +298,8 @@ export function BookingDock({
           data-origin="top-center"
           role="dialog"
           aria-label="Select stay dates"
-          className={`t-dropdown absolute left-1/2 -translate-x-1/2 top-[calc(100%+12px)] z-40 w-[min(calc(100vw-2rem),372px)] rounded-3xl border border-[#E6E8EB] bg-white p-4 sm:p-5 shadow-elevated ${
+          data-lenis-prevent
+          className={`t-dropdown absolute left-1/2 -translate-x-1/2 top-[calc(100%+12px)] z-40 w-[min(calc(100vw-2rem),372px)] max-h-[75svh] overflow-y-auto rounded-3xl border border-[#E6E8EB] bg-white p-4 sm:p-5 shadow-elevated ${
             dropdownOpen ? "is-open" : ""
           } ${closing ? "is-closing" : ""}`}
         >

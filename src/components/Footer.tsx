@@ -71,7 +71,7 @@ export function Footer({ onOpenReserve, onCopyEmail }: FooterProps) {
           </div>
 
           {/* Minimalist 4-Column Directory */}
-          <div className="grid grid-cols-2 gap-10 py-14 lg:grid-cols-4 text-xs">
+          <div className="grid grid-cols-2 gap-8 sm:gap-10 py-12 sm:py-14 lg:grid-cols-4 text-xs">
             <div className="col-span-2 lg:col-span-1">
               <div className="inline-flex items-center gap-2.5 text-white">
                 <AryanMark className="h-7 w-7" />
@@ -148,7 +148,7 @@ export function Footer({ onOpenReserve, onCopyEmail }: FooterProps) {
               </ul>
             </div>
 
-            <div>
+            <div className="col-span-2 sm:col-span-1">
               <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-white/45">
                 Direct Desk
               </p>

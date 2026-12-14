@@ -175,7 +175,7 @@ export function HeroSection({
     <section ref={sectionRef} id="top" className="bg-white">
       <div className="flex w-full items-center justify-center p-2 sm:p-4">
         <div ref={scrollFrameRef} className="w-full will-change-transform">
-          <div className="hero-intro-frame relative h-[84svh] min-h-[540px] max-h-[860px] sm:h-[92svh] w-full overflow-hidden rounded-[22px] sm:rounded-[28px] bg-[#0E1012] shadow-elevated will-change-transform">
+          <div className="hero-intro-frame relative h-[78svh] min-h-[480px] max-h-[860px] sm:h-[90svh] w-full overflow-hidden rounded-[22px] sm:rounded-[28px] bg-[#0E1012] shadow-elevated will-change-transform">
             {/* Architectural Background Photography */}
             <div ref={scrollImgRef} className="absolute inset-0 will-change-transform">
               <div className="hero-intro-media absolute inset-0 will-change-transform">
@@ -208,7 +208,7 @@ export function HeroSection({
             <div
               ref={scrollMarkRef}
               aria-hidden="true"
-              className="pointer-events-none select-none absolute inset-x-0 top-[22%] sm:top-[13%] flex justify-center will-change-transform"
+              className="pointer-events-none select-none absolute inset-x-0 top-[16%] sm:top-[13%] flex justify-center will-change-transform"
             >
               <div className="hero-intro-mark will-change-transform">
                 <span className="font-display text-[clamp(4.2rem,22vw,14rem)] font-semibold tracking-[-0.045em] leading-none text-white/[0.15]">
@@ -247,21 +247,20 @@ export function HeroSection({
                   </h1>
                 </div>
 
-                {/* Wrapped inside a plain flex row so .t-stagger-line's display:block never breaks button alignment */}
                 <div className="t-stagger-line t-stagger-line--3 shrink-0">
-                  <div className="flex flex-nowrap items-center gap-3">
+                  <div className="flex flex-nowrap items-center gap-2.5 sm:gap-3">
                     <LearnMoreButton
                       label="Explore Rooms"
                       href="#rooms"
                       variant="light"
-                      className="shrink-0 whitespace-nowrap"
+                      className="shrink-0 whitespace-nowrap !px-5 sm:!px-6 !py-2.5 sm:!py-3"
                     />
-                    <div className="flex items-center gap-2 shrink-0">
+                    <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
                       <button
                         type="button"
                         aria-label="Previous hero photograph"
                         onClick={() => cycleSlide(-1)}
-                        className="btn-sweep btn-sweep--dark cursor-pointer flex h-11 w-11 sm:h-10 sm:w-10 items-center justify-center rounded-full border-white/25 bg-black/35 backdrop-blur-md"
+                        className="btn-sweep btn-sweep--dark cursor-pointer flex h-10 w-10 items-center justify-center rounded-full border-white/25 bg-black/35 backdrop-blur-md"
                       >
                         <ChevronLeft className="h-4 w-4" />
                       </button>
@@ -269,7 +268,7 @@ export function HeroSection({
                         type="button"
                         aria-label="Next hero photograph"
                         onClick={() => cycleSlide(1)}
-                        className="btn-sweep btn-sweep--dark cursor-pointer flex h-11 w-11 sm:h-10 sm:w-10 items-center justify-center rounded-full border-white/25 bg-black/35 backdrop-blur-md"
+                        className="btn-sweep btn-sweep--dark cursor-pointer flex h-10 w-10 items-center justify-center rounded-full border-white/25 bg-black/35 backdrop-blur-md"
                       >
                         <ChevronRight className="h-4 w-4" />
                       </button>

@@ -158,8 +158,8 @@ export function RoomsCollection({
   };
 
   return (
-    <section ref={sectionRef} id="rooms" className="bg-[#F5F5F7] py-20 sm:py-28">
-      <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12">
+    <section ref={sectionRef} id="rooms" className="bg-[#F5F5F7] py-14 sm:py-28">
+      <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-12">
         {/* Header + Sliding Pill Tabs */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div>
@@ -214,10 +214,10 @@ export function RoomsCollection({
         </div>
 
         {/* Apple-Smooth Asymmetric Showcase Card */}
-        <div className="rooms-card-shell mt-10 rounded-[28px] bg-white p-4 sm:p-6 shadow-soft transition-shadow duration-500 hover:shadow-elevated">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
-            {/* Left Specs & Direct Booking */}
-            <div className="lg:col-span-5 flex flex-col justify-between p-2 sm:p-5">
+        <div className="rooms-card-shell mt-8 sm:mt-10 rounded-[24px] sm:rounded-[28px] bg-white p-3.5 sm:p-6 shadow-soft transition-shadow duration-500 hover:shadow-elevated">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 lg:gap-8 items-stretch">
+            {/* Left Specs & Direct Booking (Below image on mobile, Left on desktop) */}
+            <div className="order-2 lg:order-1 lg:col-span-5 flex flex-col justify-between p-1.5 sm:p-5">
               <div>
                 <div className="flex items-center justify-between">
                   <span className="inline-flex items-center rounded-full bg-[#F5F5F7] px-3.5 py-1.5 text-[11px] font-medium tracking-[0.04em] text-[#5E646E]">
@@ -331,8 +331,8 @@ export function RoomsCollection({
               </div>
             </div>
 
-            {/* Right Rounded High-Resolution Photograph with Scrubbed Parallax */}
-            <div className="group lg:col-span-7 relative aspect-[4/3] lg:aspect-auto lg:min-h-[490px] overflow-hidden rounded-[22px] bg-[#0E1012]">
+            {/* Right Rounded High-Resolution Photograph with Scrubbed Parallax (First on mobile) */}
+            <div className="order-1 lg:order-2 group lg:col-span-7 relative aspect-[4/3] lg:aspect-auto lg:min-h-[490px] overflow-hidden rounded-[18px] sm:rounded-[22px] bg-[#0E1012]">
               <div
                 ref={photoParallaxRef}
                 className="absolute -inset-y-6 inset-x-0 will-change-transform"

@@ -200,8 +200,8 @@ export function AmenitiesAndSanctuary() {
   return (
     <div ref={rootRef} className="bg-white">
       {/* Hairline Architectural Amenities Index */}
-      <section id="amenities" className="py-20 sm:py-28">
-        <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12">
+      <section id="amenities" className="py-14 sm:py-28">
+        <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-12">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
             <div className="lg:col-span-4 lg:sticky lg:top-28 lg:self-start">
               <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#787F8A]">
@@ -231,20 +231,25 @@ export function AmenitiesAndSanctuary() {
                 <div
                   key={item.id}
                   onMouseEnter={() => setHoveredAmenityId(item.id)}
-                  className="amenity-row group grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 py-5 px-3 rounded-xl transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#F5F5F7]/85"
+                  className="amenity-row group grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-6 py-4.5 sm:py-5 px-2.5 sm:px-3 rounded-xl transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[#F5F5F7]/85"
                 >
-                  <div className="sm:col-span-5 flex items-baseline gap-3">
-                    <span className="text-xs font-medium text-[#787F8A] tabular-nums transition-colors duration-200 group-hover:text-[#111315]">
-                      0{idx + 1}
+                  <div className="sm:col-span-5 flex items-baseline justify-between sm:justify-start gap-3">
+                    <div className="flex items-baseline gap-3">
+                      <span className="text-xs font-medium text-[#787F8A] tabular-nums transition-colors duration-200 group-hover:text-[#111315]">
+                        0{idx + 1}
+                      </span>
+                      <h3 className="text-base sm:text-lg font-medium tracking-[-0.015em] text-[#111315] transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1">
+                        {item.title}
+                      </h3>
+                    </div>
+                    <span className="sm:hidden text-[11px] font-medium text-[#787F8A] tabular-nums shrink-0">
+                      {item.hours}
                     </span>
-                    <h3 className="text-base sm:text-lg font-medium tracking-[-0.015em] text-[#111315] transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1">
-                      {item.title}
-                    </h3>
                   </div>
-                  <p className="sm:col-span-5 text-xs sm:text-sm leading-relaxed text-[#5E646E]">
+                  <p className="sm:col-span-5 pl-7 sm:pl-0 text-xs sm:text-sm leading-relaxed text-[#5E646E]">
                     {item.detail}
                   </p>
-                  <div className="sm:col-span-2 sm:text-right text-xs font-medium text-[#787F8A] tabular-nums self-center transition-colors duration-200 group-hover:text-[#111315]">
+                  <div className="hidden sm:block sm:col-span-2 sm:text-right text-xs font-medium text-[#787F8A] tabular-nums self-center transition-colors duration-200 group-hover:text-[#111315]">
                     {item.hours}
                   </div>
                 </div>
@@ -296,11 +301,11 @@ export function AmenitiesAndSanctuary() {
         </div>
       </section>
 
-      {/* Inset Rounded Sanctuary Showcase with Scroll-Scrubbed Clip Reveal */}
-      <section id="sanctuary" className="px-3 sm:px-6 pb-20 sm:pb-28">
+      {/* Inset Rounded Sanctuary Showcase */}
+      <section id="sanctuary" className="px-2.5 sm:px-6 pb-14 sm:pb-28">
         <div
           ref={sanctuaryCardRef}
-          className="group relative mx-auto max-w-[1360px] min-h-[460px] sm:min-h-[560px] overflow-hidden rounded-[24px] sm:rounded-[28px] bg-[#0E1012] flex items-end shadow-soft transition-shadow duration-500 hover:shadow-elevated will-change-transform"
+          className="group relative mx-auto max-w-[1360px] min-h-[420px] sm:min-h-[540px] lg:min-h-[560px] overflow-hidden rounded-[24px] sm:rounded-[28px] bg-[#0E1012] flex items-end shadow-soft transition-shadow duration-500 hover:shadow-elevated will-change-transform"
         >
           <div ref={poolBgRef} className="absolute inset-0 will-change-transform">
             <Image
@@ -316,7 +321,7 @@ export function AmenitiesAndSanctuary() {
             className="absolute inset-0 bg-gradient-to-t from-[#0E1012]/90 via-[#0E1012]/35 to-[#0E1012]/25"
           />
 
-          <div className="relative z-10 flex w-full flex-col sm:flex-row sm:items-end justify-between gap-6 p-7 sm:p-12 lg:p-14 text-white">
+          <div className="relative z-10 flex w-full flex-col sm:flex-row sm:items-end justify-between gap-6 p-6 sm:p-12 lg:p-14 text-white">
             <div className="max-w-xl">
               <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-white/70">
                 Level B1 &middot; Resident Guests Only
@@ -338,7 +343,7 @@ export function AmenitiesAndSanctuary() {
               type="button"
               onClick={openTour}
               aria-label="Open architectural photo walkthrough"
-              className="btn-sweep btn-sweep--hero-light cursor-pointer group/btn shrink-0 inline-flex items-center gap-3 rounded-full pl-2.5 pr-5 py-2 text-xs font-medium"
+              className="btn-sweep btn-sweep--hero-light cursor-pointer group/btn self-start sm:self-auto shrink-0 inline-flex items-center gap-3 rounded-full pl-2.5 pr-5 py-2 text-xs font-medium"
             >
               <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#111315] text-white transition-all duration-300 group-hover/btn:bg-white group-hover/btn:text-[#111315] group-hover/btn:scale-105">
                 <Play className="h-3.5 w-3.5 fill-current ml-0.5" aria-hidden="true" />

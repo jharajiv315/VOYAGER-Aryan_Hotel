@@ -53,9 +53,9 @@ export function FaqSection({ onCopyEmail, onOpenReserve }: FaqSectionProps) {
   };
 
   return (
-    <section ref={sectionRef} id="faq" className="bg-white py-20 sm:py-28">
-      <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+    <section ref={sectionRef} id="faq" className="bg-white py-14 sm:py-28">
+      <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-12">
+        <div className="grid grid-cols-1 gap-10 sm:gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Left Sticky Header + Concierge Card */}
           <div className="lg:col-span-5 lg:sticky lg:top-28 lg:self-start">
             <GeneratedBlock
@@ -86,18 +86,18 @@ export function FaqSection({ onCopyEmail, onOpenReserve }: FaqSectionProps) {
               private Mercedes transfers.
             </p>
 
-            <div className="mt-8 rounded-2xl bg-[#F5F5F7] p-6 transition-shadow duration-300 hover:shadow-soft">
+            <div className="mt-7 sm:mt-8 rounded-2xl bg-[#F5F5F7] p-5 sm:p-6 transition-shadow duration-300 hover:shadow-soft">
               <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-[#787F8A]">
                 24-Hour Floor Desk
               </p>
-              <p className="mt-1.5 text-lg font-medium tracking-[-0.015em] text-[#111315]">
+              <p className="mt-1.5 text-base sm:text-lg font-medium tracking-[-0.015em] text-[#111315] break-all sm:break-normal">
                 concierge@aryanhotel.com
               </p>
-              <div className="mt-5 flex flex-wrap items-center gap-2.5">
+              <div className="mt-5 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5">
                 <button
                   type="button"
                   onClick={onCopyEmail}
-                  className="btn-sweep btn-sweep--light cursor-pointer inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-medium"
+                  className="btn-sweep btn-sweep--light cursor-pointer inline-flex items-center justify-center gap-2 rounded-full px-4 py-2.5 sm:py-2 text-xs font-medium"
                 >
                   <Copy className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Copy Email</span>
@@ -105,7 +105,7 @@ export function FaqSection({ onCopyEmail, onOpenReserve }: FaqSectionProps) {
                 <button
                   type="button"
                   onClick={onOpenReserve}
-                  className="btn-sweep btn-sweep--dark cursor-pointer inline-flex items-center rounded-full px-5 py-2 text-xs font-medium"
+                  className="btn-sweep btn-sweep--dark cursor-pointer inline-flex items-center justify-center rounded-full px-5 py-2.5 sm:py-2 text-xs font-medium"
                 >
                   <span>Book a Stay</span>
                 </button>

@@ -69,40 +69,42 @@ export function SpacesShowcase() {
     const ctx = gsap.context(() => {
       const mm = gsap.matchMedia();
       mm.add("(prefers-reduced-motion: no-preference)", () => {
-        // Opposing Card Drift + Inner Photo Parallax
-        if (leftCardRef.current) {
-          gsap.fromTo(
-            leftCardRef.current,
-            { y: 36 },
-            {
-              y: -18,
-              ease: "none",
-              scrollTrigger: {
-                trigger: "#spaces",
-                start: "top bottom",
-                end: "bottom top",
-                scrub: true,
-              },
-            }
-          );
-        }
+        // Opposing Card Drift (Desktop lg+ only so mobile stacked cards never overlap)
+        mm.add("(min-width: 1024px)", () => {
+          if (leftCardRef.current) {
+            gsap.fromTo(
+              leftCardRef.current,
+              { y: 36 },
+              {
+                y: -18,
+                ease: "none",
+                scrollTrigger: {
+                  trigger: "#spaces",
+                  start: "top bottom",
+                  end: "bottom top",
+                  scrub: true,
+                },
+              }
+            );
+          }
 
-        if (rightColRef.current) {
-          gsap.fromTo(
-            rightColRef.current,
-            { y: 56 },
-            {
-              y: -26,
-              ease: "none",
-              scrollTrigger: {
-                trigger: "#spaces",
-                start: "top bottom",
-                end: "bottom top",
-                scrub: true,
-              },
-            }
-          );
-        }
+          if (rightColRef.current) {
+            gsap.fromTo(
+              rightColRef.current,
+              { y: 56 },
+              {
+                y: -26,
+                ease: "none",
+                scrollTrigger: {
+                  trigger: "#spaces",
+                  start: "top bottom",
+                  end: "bottom top",
+                  scrub: true,
+                },
+              }
+            );
+          }
+        });
 
         if (leftMediaRef.current) {
           gsap.fromTo(
@@ -226,8 +228,8 @@ export function SpacesShowcase() {
   return (
     <div ref={rootRef}>
       {/* Asymmetric Rounded Media Grid */}
-      <section id="spaces" className="bg-white py-12 sm:py-20">
-        <div className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12">
+      <section id="spaces" className="bg-white py-10 sm:py-20">
+        <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-12">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div>
               <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#787F8A]">
@@ -343,8 +345,8 @@ export function SpacesShowcase() {
       </section>
 
       {/* Apple Sticky Dwell Walkthrough + Scrubbed 2D Fanned Arc */}
-      <section className="arc-runway relative bg-white lg:min-h-[160vh] py-16 lg:py-24">
-        <div className="lg:sticky lg:top-16 overflow-x-clip py-8 sm:py-12">
+      <section className="arc-runway relative bg-white lg:min-h-[160vh] py-10 sm:py-16 lg:py-24">
+        <div className="lg:sticky lg:top-16 overflow-x-clip py-4 sm:py-12">
           <div
             ref={arcHeaderRef}
             className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12 text-center will-change-transform"
@@ -409,6 +411,9 @@ export function SpacesShowcase() {
                 </div>
               ))}
             </div>
+            <p className="mt-3 text-center text-[11px] font-medium uppercase tracking-[0.14em] text-[#8A9099] md:hidden">
+              Swipe to explore spaces &rarr;
+            </p>
           </div>
         </div>
       </section>
