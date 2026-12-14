@@ -304,16 +304,16 @@ export function ReservationModal({
         aria-label="Direct Reservation at Aryan Hotel"
         data-lenis-prevent
         onClick={(e) => e.stopPropagation()}
-        className={`t-modal relative w-full max-w-2xl max-h-[90svh] overflow-y-auto rounded-[24px] border border-[#D8CFC0] bg-[#F4EFE6] shadow-elevated ${
+        className={`t-modal relative flex flex-col w-full max-w-2xl max-h-[90svh] overflow-hidden rounded-2xl border border-[#1B1917]/15 bg-[#F5EFE6] shadow-elevated ${
           isOpen ? "is-open" : ""
         } ${closing ? "is-closing" : ""}`}
       >
-        <div className="sticky top-0 z-20 flex items-center justify-between border-b border-[#D8CFC0] bg-white/95 px-6 py-4 backdrop-blur-sm">
+        <div className="shrink-0 flex items-center justify-between bg-[#182922] px-6 sm:px-8 py-5 text-[#F5EFE6]">
           <div>
-            <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-[#827A70]">
-              Direct Booking &middot; Best Rate
+            <p className="text-[10px] font-medium uppercase tracking-[0.2em] text-[#C69C6D]">
+              Direct Reservation &middot; Best Rate Guarantee
             </p>
-            <h3 className="text-xl font-medium tracking-[-0.02em] text-[#1B1917]">
+            <h3 className="mt-1 font-editorial text-2xl sm:text-3xl font-normal tracking-[-0.015em] text-[#F5EFE6]">
               {confirmedCode ? "Reservation Confirmed" : "Complete Your Stay"}
             </h3>
           </div>
@@ -321,352 +321,391 @@ export function ReservationModal({
             type="button"
             aria-label="Close reservation dialog"
             onClick={onClose}
-            className="cursor-pointer flex h-9 w-9 items-center justify-center rounded-full border border-[#D8CFC0] bg-[#EAE2D3] text-[#1B1917] hover:bg-[#D8CFC0] transition-colors"
+            className="cursor-pointer flex h-9 w-9 items-center justify-center rounded-full border border-white/20 text-[#F5EFE6] hover:border-[#C69C6D] hover:text-[#C69C6D] transition-colors"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        {confirmedCode ? (
-          <div className="p-8 sm:p-10 text-center">
-            <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#1B1917] text-white">
-              <span
-                className="t-success-check"
-                data-state="in"
-                aria-hidden="true"
-              >
-                <svg
-                  width="28"
-                  height="28"
-                  viewBox="0 0 32 32"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.4"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
+        <div className="flex-1 overflow-y-auto no-scrollbar">
+          {confirmedCode ? (
+            <div className="p-8 sm:p-10 text-center">
+              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-[#182922] text-[#C69C6D]">
+                <span
+                  className="t-success-check"
+                  data-state="in"
+                  aria-hidden="true"
                 >
-                  <path d="M7 16.5L13 22.5L25 10.5" />
-                </svg>
-              </span>
+                  <svg
+                    width="28"
+                    height="28"
+                    viewBox="0 0 32 32"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.4"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M7 16.5L13 22.5L25 10.5" />
+                  </svg>
+                </span>
+              </div>
+
+              <p className="mt-5 text-[11px] font-medium uppercase tracking-[0.18em] text-[#9C5C3E]">
+                Reference {confirmedCode}
+              </p>
+              <h4 className="mt-2 font-editorial text-2xl sm:text-3xl font-normal tracking-[-0.015em] text-[#1B1917]">
+                We look forward to welcoming you, {guestName}.
+              </h4>
+              <p className="mt-2 text-sm text-[#5C564E] max-w-md mx-auto">
+                A confirmation summary for{" "}
+                <span className="font-medium text-[#1B1917]">
+                  {activeRoom.name}
+                </span>{" "}
+                ({nights} {nights === 1 ? "night" : "nights"}) has been prepared
+                for <span className="font-medium">{guestEmail}</span>.
+              </p>
+
+              <GeneratedBlock
+                trigger="mount"
+                options={{
+                  variant: "generation",
+                  duration: 1450,
+                  fadeAt: 800,
+                  fadeIn: 420,
+                }}
+                className="mt-7 border-y border-[#1B1917]/14 bg-[#EAE2D3]/60 p-5 text-left text-xs space-y-2.5"
+              >
+                <div className="flex justify-between">
+                  <span className="text-[#5C564E]">Check-In</span>
+                  <span className="font-medium text-[#1B1917] tabular-nums">
+                    {searchQuery.checkIn} · from 3:00 PM
+                  </span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-[#5C564E]">Check-Out</span>
+                  <span className="font-medium text-[#1B1917] tabular-nums">
+                    {searchQuery.checkOut} ·{" "}
+                    {addLateCheckout ? "2:00 PM (Late)" : "12:00 PM"}
+                  </span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-[#5C564E]">Guests</span>
+                  <span className="font-medium text-[#1B1917] tabular-nums">
+                    {searchQuery.guests}{" "}
+                    {searchQuery.guests === 1 ? "Adult" : "Adults"}
+                  </span>
+                </div>
+                <div className="flex justify-between border-t border-[#1B1917]/12 pt-2.5 font-medium text-sm">
+                  <span className="text-[#1B1917]">Estimated Total</span>
+                  <span className="font-semibold text-[#182922] tabular-nums">
+                    ${total.toLocaleString("en-US")}
+                  </span>
+                </div>
+              </GeneratedBlock>
+
+              <button
+                type="button"
+                onClick={onClose}
+                className="btn-sweep btn-sweep--dark cursor-pointer mt-7 rounded-full px-8 py-3 text-xs font-medium uppercase tracking-[0.12em]"
+              >
+                <span>Done</span>
+              </button>
             </div>
-
-            <p className="mt-5 text-xs font-medium uppercase tracking-[0.16em] text-[#827A70]">
-              Reference {confirmedCode}
-            </p>
-            <h4 className="mt-2 text-2xl sm:text-3xl font-medium tracking-[-0.025em] text-[#1B1917]">
-              We look forward to welcoming you, {guestName}.
-            </h4>
-            <p className="mt-2 text-sm text-[#5C564E] max-w-md mx-auto">
-              A confirmation summary for{" "}
-              <span className="font-medium text-[#1B1917]">
-                {activeRoom.name}
-              </span>{" "}
-              ({nights} {nights === 1 ? "night" : "nights"}) has been prepared
-              for <span className="font-medium">{guestEmail}</span>.
-            </p>
-
-            <GeneratedBlock
-              trigger="mount"
-              options={{
-                variant: "generation",
-                duration: 1450,
-                fadeAt: 800,
-                fadeIn: 420,
-              }}
-              className="mt-7 rounded-2xl bg-[#EAE2D3] p-5 text-left text-xs space-y-2.5"
+          ) : (
+            <form
+              onSubmit={handleConfirm}
+              noValidate
+              className="p-6 sm:p-8 space-y-7"
             >
-              <div className="flex justify-between">
-                <span className="text-[#5C564E]">Check-In</span>
-                <span className="font-medium text-[#1B1917] tabular-nums">
-                  {searchQuery.checkIn} · from 3:00 PM
+              {/* 1. Architectural Hairline Accommodation Selector */}
+              <div>
+                <span className="block text-[10px] font-medium uppercase tracking-[0.18em] text-[#9C5C3E] mb-3">
+                  01 &middot; Select Accommodation
                 </span>
+                <div className="divide-y divide-[#1B1917]/10 border-y border-[#1B1917]/12">
+                  {ROOMS.map((room) => {
+                    const selected = room.id === activeRoom.id;
+                    return (
+                      <button
+                        key={room.id}
+                        type="button"
+                        onClick={() => setSelectedRoomId(room.id)}
+                        className={`cursor-pointer w-full flex items-center justify-between gap-4 px-3 py-3 text-left transition-colors ${
+                          selected
+                            ? "bg-[#EAE2D3]"
+                            : "bg-transparent hover:bg-[#EAE2D3]/45"
+                        }`}
+                      >
+                        <div className="flex items-center gap-3 min-w-0">
+                          <span
+                            aria-hidden="true"
+                            className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full border transition-colors ${
+                              selected
+                                ? "border-[#182922] bg-[#182922]"
+                                : "border-[#1B1917]/30"
+                            }`}
+                          >
+                            {selected && (
+                              <span className="h-1.5 w-1.5 rounded-full bg-[#C69C6D]" />
+                            )}
+                          </span>
+                          <div className="min-w-0">
+                            <p className="text-sm font-medium text-[#1B1917] truncate">
+                              {room.name}
+                            </p>
+                            <p className="text-[11px] text-[#5C564E] truncate">
+                              {room.sizeSqm} m&sup2; &middot; {room.bed}
+                            </p>
+                          </div>
+                        </div>
+                        <span
+                          className={`text-xs font-medium tabular-nums shrink-0 ${
+                            selected ? "text-[#182922]" : "text-[#5C564E]"
+                          }`}
+                        >
+                          ${room.pricePerNight}{" "}
+                          <span className="text-[10px] font-normal">/ night</span>
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
-              <div className="flex justify-between">
-                <span className="text-[#5C564E]">Check-Out</span>
-                <span className="font-medium text-[#1B1917] tabular-nums">
-                  {searchQuery.checkOut} ·{" "}
-                  {addLateCheckout ? "2:00 PM (Late)" : "12:00 PM"}
-                </span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-[#5C564E]">Guests</span>
-                <span className="font-medium text-[#1B1917] tabular-nums">
-                  {searchQuery.guests}{" "}
-                  {searchQuery.guests === 1 ? "Adult" : "Adults"}
-                </span>
-              </div>
-              <div className="flex justify-between border-t border-[#D8CFC0] pt-2.5 font-medium text-sm">
-                <span className="text-[#1B1917]">Estimated Total</span>
-                <span className="font-semibold text-[#1B1917] tabular-nums">
-                  ${total.toLocaleString("en-US")}
-                </span>
-              </div>
-            </GeneratedBlock>
 
-            <button
-              type="button"
-              onClick={onClose}
-              className="btn-sweep btn-sweep--dark cursor-pointer mt-7 rounded-full px-8 py-3 text-xs font-medium"
-            >
-              <span>Done</span>
-            </button>
-          </div>
-        ) : (
-          <form onSubmit={handleConfirm} noValidate className="p-6 space-y-6">
-            <div>
-              <label className="block text-[11px] font-medium uppercase tracking-[0.14em] text-[#827A70] mb-2">
-                1. Accommodation
-              </label>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                {ROOMS.map((room) => {
-                  const selected = room.id === activeRoom.id;
-                  return (
-                    <button
-                      key={room.id}
-                      type="button"
-                      onClick={() => setSelectedRoomId(room.id)}
-                      className={`cursor-pointer flex items-center justify-between rounded-xl border px-3.5 py-3 text-left transition-all ${
-                        selected
-                          ? "border-[#1B1917] bg-[#EAE2D3]"
-                          : "border-[#D8CFC0] bg-[#F4EFE6] hover:bg-[#EAE2D3]/60"
-                      }`}
+              {/* Clean Hairline Dates & Guests Strip */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#1B1917]/12 border-y border-[#1B1917]/12">
+                <label className="block px-3 py-3">
+                  <span className="flex items-center gap-1.5 text-[10px] font-medium uppercase tracking-[0.14em] text-[#5C564E]">
+                    <Calendar className="h-3 w-3 text-[#9C5C3E]" /> Check-In
+                  </span>
+                  <input
+                    type="date"
+                    value={searchQuery.checkIn}
+                    min="2026-12-14"
+                    onChange={(e) =>
+                      onChangeSearch({
+                        ...searchQuery,
+                        checkIn: e.target.value,
+                      })
+                    }
+                    className="mt-1.5 w-full bg-transparent text-xs font-medium text-[#1B1917] focus:outline-none"
+                  />
+                </label>
+
+                <label className="block px-3 py-3">
+                  <span className="flex items-center gap-1.5 text-[10px] font-medium uppercase tracking-[0.14em] text-[#5C564E]">
+                    <Calendar className="h-3 w-3 text-[#9C5C3E]" /> Check-Out
+                  </span>
+                  <input
+                    type="date"
+                    value={searchQuery.checkOut}
+                    min={searchQuery.checkIn}
+                    onChange={(e) =>
+                      onChangeSearch({
+                        ...searchQuery,
+                        checkOut: e.target.value,
+                      })
+                    }
+                    className="mt-1.5 w-full bg-transparent text-xs font-medium text-[#1B1917] focus:outline-none"
+                  />
+                </label>
+
+                <label className="block px-3 py-3">
+                  <span className="flex items-center gap-1.5 text-[10px] font-medium uppercase tracking-[0.14em] text-[#5C564E]">
+                    <Users className="h-3 w-3 text-[#9C5C3E]" /> Guests
+                  </span>
+                  <select
+                    value={searchQuery.guests}
+                    onChange={(e) =>
+                      onChangeSearch({
+                        ...searchQuery,
+                        guests: Number(e.target.value),
+                      })
+                    }
+                    className="mt-1.5 w-full bg-transparent text-xs font-medium text-[#1B1917] focus:outline-none cursor-pointer"
+                  >
+                    {[1, 2, 3, 4].map((n) => (
+                      <option key={n} value={n}>
+                        {n} {n === 1 ? "Adult" : "Adults"}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              </div>
+
+              {/* 2. Optional Arrival Additions */}
+              <div>
+                <span className="block text-[10px] font-medium uppercase tracking-[0.18em] text-[#9C5C3E] mb-3">
+                  02 &middot; Optional Arrival Additions
+                </span>
+                <div className="divide-y divide-[#1B1917]/10 border-y border-[#1B1917]/12">
+                  <label className="cursor-pointer flex items-center justify-between px-3 py-3 text-xs transition-colors hover:bg-[#EAE2D3]/45">
+                    <span className="flex items-center gap-3 text-[#1B1917]">
+                      <input
+                        type="checkbox"
+                        checked={addTransfer}
+                        onChange={(e) => setAddTransfer(e.target.checked)}
+                        className="accent-[#182922] h-4 w-4 cursor-pointer"
+                      />
+                      <span>Private Chauffeur Pickup</span>
+                    </span>
+                    <span className="font-medium text-[#5C564E] tabular-nums">
+                      +$85
+                    </span>
+                  </label>
+
+                  <label className="cursor-pointer flex items-center justify-between px-3 py-3 text-xs transition-colors hover:bg-[#EAE2D3]/45">
+                    <span className="flex items-center gap-3 text-[#1B1917]">
+                      <input
+                        type="checkbox"
+                        checked={addLateCheckout}
+                        onChange={(e) => setAddLateCheckout(e.target.checked)}
+                        className="accent-[#182922] h-4 w-4 cursor-pointer"
+                      />
+                      <span>Late 2:00 PM Check-Out</span>
+                    </span>
+                    <span className="font-medium text-[#5C564E] tabular-nums">
+                      +$60
+                    </span>
+                  </label>
+                </div>
+              </div>
+
+              {/* 3. Guest Details */}
+              <div className="space-y-5">
+                <span className="block text-[10px] font-medium uppercase tracking-[0.18em] text-[#9C5C3E]">
+                  03 &middot; Guest Details
+                </span>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div ref={nameWrapRef} className="t-input-wrap">
+                    <label
+                      htmlFor="res-name"
+                      className="block text-[10px] font-medium uppercase tracking-[0.14em] text-[#5C564E] mb-1.5"
                     >
-                      <div>
-                        <p className="text-sm font-medium text-[#1B1917]">
-                          {room.name}
-                        </p>
-                        <p className="text-[11px] text-[#5C564E]">
-                          {room.sizeSqm} m&sup2; &middot; {room.bed}
-                        </p>
-                      </div>
-                      <span className="text-xs font-medium text-[#1B1917] tabular-nums">
-                        ${room.pricePerNight}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
+                      Full Name *
+                    </label>
+                    <div
+                      ref={nameInputRef}
+                      className="t-input border-b border-[#1B1917]/25 bg-transparent py-2 focus-within:border-[#182922]"
+                    >
+                      <input
+                        id="res-name"
+                        type="text"
+                        placeholder="Aarav Mehta"
+                        value={guestName}
+                        onChange={(e) => {
+                          setGuestName(e.target.value);
+                          clearFieldError(
+                            nameWrapRef.current,
+                            nameInputRef.current
+                          );
+                        }}
+                        className="w-full bg-transparent text-sm text-[#1B1917] placeholder:text-[#827A70] focus:outline-none"
+                      />
+                    </div>
+                    <p className="t-error-msg mt-1 text-[11px] text-[#B43C32]">
+                      Please enter your full name.
+                    </p>
+                  </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-              <label className="rounded-xl bg-[#EAE2D3] px-3.5 py-2.5">
-                <span className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.12em] text-[#5C564E]">
-                  <Calendar className="h-3 w-3" /> Check-In
-                </span>
-                <input
-                  type="date"
-                  value={searchQuery.checkIn}
-                  min="2026-12-14"
-                  onChange={(e) =>
-                    onChangeSearch({
-                      ...searchQuery,
-                      checkIn: e.target.value,
-                    })
-                  }
-                  className="mt-1 w-full bg-transparent text-xs font-medium text-[#1B1917] focus:outline-none"
-                />
-              </label>
+                  <div ref={emailWrapRef} className="t-input-wrap">
+                    <label
+                      htmlFor="res-email"
+                      className="block text-[10px] font-medium uppercase tracking-[0.14em] text-[#5C564E] mb-1.5"
+                    >
+                      Email Address *
+                    </label>
+                    <div
+                      ref={emailInputRef}
+                      className="t-input border-b border-[#1B1917]/25 bg-transparent py-2 focus-within:border-[#182922]"
+                    >
+                      <input
+                        id="res-email"
+                        type="email"
+                        placeholder="guest@domain.com"
+                        value={guestEmail}
+                        onChange={(e) => {
+                          setGuestEmail(e.target.value);
+                          clearFieldError(
+                            emailWrapRef.current,
+                            emailInputRef.current
+                          );
+                        }}
+                        className="w-full bg-transparent text-sm text-[#1B1917] placeholder:text-[#827A70] focus:outline-none"
+                      />
+                    </div>
+                    <p className="t-error-msg mt-1 text-[11px] text-[#B43C32]">
+                      Please enter a valid email address.
+                    </p>
+                  </div>
+                </div>
 
-              <label className="rounded-xl bg-[#EAE2D3] px-3.5 py-2.5">
-                <span className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.12em] text-[#5C564E]">
-                  <Calendar className="h-3 w-3" /> Check-Out
-                </span>
-                <input
-                  type="date"
-                  value={searchQuery.checkOut}
-                  min={searchQuery.checkIn}
-                  onChange={(e) =>
-                    onChangeSearch({
-                      ...searchQuery,
-                      checkOut: e.target.value,
-                    })
-                  }
-                  className="mt-1 w-full bg-transparent text-xs font-medium text-[#1B1917] focus:outline-none"
-                />
-              </label>
-
-              <label className="rounded-xl bg-[#EAE2D3] px-3.5 py-2.5">
-                <span className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.12em] text-[#5C564E]">
-                  <Users className="h-3 w-3" /> Guests
-                </span>
-                <select
-                  value={searchQuery.guests}
-                  onChange={(e) =>
-                    onChangeSearch({
-                      ...searchQuery,
-                      guests: Number(e.target.value),
-                    })
-                  }
-                  className="mt-1 w-full bg-transparent text-xs font-medium text-[#1B1917] focus:outline-none cursor-pointer"
-                >
-                  {[1, 2, 3, 4].map((n) => (
-                    <option key={n} value={n}>
-                      {n} {n === 1 ? "Adult" : "Adults"}
-                    </option>
-                  ))}
-                </select>
-              </label>
-            </div>
-
-            <div>
-              <span className="block text-[11px] font-medium uppercase tracking-[0.14em] text-[#827A70] mb-2">
-                2. Optional Arrival Additions
-              </span>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <label className="cursor-pointer flex items-center justify-between rounded-xl border border-[#D8CFC0] bg-[#F4EFE6] px-3.5 py-3 text-xs">
-                  <span className="flex items-center gap-2.5">
-                    <input
-                      type="checkbox"
-                      checked={addTransfer}
-                      onChange={(e) => setAddTransfer(e.target.checked)}
-                      className="accent-[#1B1917] h-4 w-4"
-                    />
-                    <span>Private Chauffeur Pickup</span>
-                  </span>
-                  <span className="font-medium text-[#5C564E] tabular-nums">+$85</span>
-                </label>
-
-                <label className="cursor-pointer flex items-center justify-between rounded-xl border border-[#D8CFC0] bg-[#F4EFE6] px-3.5 py-3 text-xs">
-                  <span className="flex items-center gap-2.5">
-                    <input
-                      type="checkbox"
-                      checked={addLateCheckout}
-                      onChange={(e) => setAddLateCheckout(e.target.checked)}
-                      className="accent-[#1B1917] h-4 w-4"
-                    />
-                    <span>Late 2:00 PM Check-Out</span>
-                  </span>
-                  <span className="font-medium text-[#5C564E] tabular-nums">+$60</span>
-                </label>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div ref={nameWrapRef} className="t-input-wrap">
-                <label
-                  htmlFor="res-name"
-                  className="block text-[11px] font-medium uppercase tracking-[0.1em] text-[#5C564E] mb-1.5"
-                >
-                  Full Name *
-                </label>
-                <div
-                  ref={nameInputRef}
-                  className="t-input rounded-xl border border-[#D0D4DA] bg-[#F4EFE6] px-3.5 py-2.5 focus-within:border-[#1B1917]"
-                >
+                <div>
+                  <label
+                    htmlFor="res-notes"
+                    className="block text-[10px] font-medium uppercase tracking-[0.14em] text-[#5C564E] mb-1.5"
+                  >
+                    Arrival Notes (Optional)
+                  </label>
                   <input
-                    id="res-name"
+                    id="res-notes"
                     type="text"
-                    placeholder="Aarav Mehta"
-                    value={guestName}
-                    onChange={(e) => {
-                      setGuestName(e.target.value);
-                      clearFieldError(
-                        nameWrapRef.current,
-                        nameInputRef.current
-                      );
-                    }}
-                    className="w-full bg-transparent text-sm text-[#1B1917] placeholder:text-[#827A70] focus:outline-none"
+                    placeholder="High floor, feather-free pillows, arrival time..."
+                    value={specialRequest}
+                    onChange={(e) => setSpecialRequest(e.target.value)}
+                    className="w-full border-b border-[#1B1917]/25 bg-transparent py-2 text-sm text-[#1B1917] placeholder:text-[#827A70] focus:border-[#182922] focus:outline-none"
                   />
                 </div>
-                <p className="t-error-msg mt-1 text-[11px] text-[#B43C32]">
-                  Please enter your full name.
-                </p>
               </div>
 
-              <div ref={emailWrapRef} className="t-input-wrap">
-                <label
-                  htmlFor="res-email"
-                  className="block text-[11px] font-medium uppercase tracking-[0.1em] text-[#5C564E] mb-1.5"
-                >
-                  Email Address *
-                </label>
-                <div
-                  ref={emailInputRef}
-                  className="t-input rounded-xl border border-[#D0D4DA] bg-[#F4EFE6] px-3.5 py-2.5 focus-within:border-[#1B1917]"
-                >
-                  <input
-                    id="res-email"
-                    type="email"
-                    placeholder="guest@domain.com"
-                    value={guestEmail}
-                    onChange={(e) => {
-                      setGuestEmail(e.target.value);
-                      clearFieldError(
-                        emailWrapRef.current,
-                        emailInputRef.current
-                      );
-                    }}
-                    className="w-full bg-transparent text-sm text-[#1B1917] placeholder:text-[#827A70] focus:outline-none"
-                  />
-                </div>
-                <p className="t-error-msg mt-1 text-[11px] text-[#B43C32]">
-                  Please enter a valid email address.
-                </p>
-              </div>
-            </div>
-
-            <div>
-              <label
-                htmlFor="res-notes"
-                className="block text-[11px] font-medium uppercase tracking-[0.1em] text-[#5C564E] mb-1.5"
-              >
-                Arrival Notes (Optional)
-              </label>
-              <input
-                id="res-notes"
-                type="text"
-                placeholder="High floor, feather-free pillows, arrival time..."
-                value={specialRequest}
-                onChange={(e) => setSpecialRequest(e.target.value)}
-                className="w-full rounded-xl border border-[#D0D4DA] bg-[#F4EFE6] px-3.5 py-2.5 text-sm text-[#1B1917] placeholder:text-[#827A70] focus:border-[#1B1917] focus:outline-none"
-              />
-            </div>
-
-            <div className="rounded-2xl bg-[#EAE2D3] p-4 space-y-2 text-xs">
-              <div className="flex justify-between text-[#5C564E]">
-                <span>
-                  {activeRoom.name} ({nights}{" "}
-                  {nights === 1 ? "night" : "nights"})
-                </span>
-                <span className="font-medium tabular-nums text-[#1B1917]">
-                  ${roomSubtotal.toLocaleString("en-US")}
-                </span>
-              </div>
-              {extras > 0 && (
+              {/* Stay Summary */}
+              <div className="border-t border-[#1B1917]/12 bg-[#EAE2D3]/65 p-5 space-y-2 text-xs">
                 <div className="flex justify-between text-[#5C564E]">
-                  <span>Arrival Additions</span>
+                  <span>
+                    {activeRoom.name} ({nights}{" "}
+                    {nights === 1 ? "night" : "nights"})
+                  </span>
                   <span className="font-medium tabular-nums text-[#1B1917]">
-                    ${extras.toLocaleString("en-US")}
+                    ${roomSubtotal.toLocaleString("en-US")}
                   </span>
                 </div>
-              )}
-              <div className="flex justify-between text-[#5C564E]">
-                <span>Local Occupancy Taxes (12%)</span>
-                <span className="font-medium tabular-nums text-[#1B1917]">
-                  ${taxes.toLocaleString("en-US")}
-                </span>
+                {extras > 0 && (
+                  <div className="flex justify-between text-[#5C564E]">
+                    <span>Arrival Additions</span>
+                    <span className="font-medium tabular-nums text-[#1B1917]">
+                      ${extras.toLocaleString("en-US")}
+                    </span>
+                  </div>
+                )}
+                <div className="flex justify-between text-[#5C564E]">
+                  <span>Local Occupancy Taxes (12%)</span>
+                  <span className="font-medium tabular-nums text-[#1B1917]">
+                    ${taxes.toLocaleString("en-US")}
+                  </span>
+                </div>
+                <div className="flex items-baseline justify-between border-t border-[#1B1917]/12 pt-3">
+                  <span className="text-sm font-medium text-[#1B1917]">
+                    Estimated Stay Total
+                  </span>
+                  <SubtleNumber
+                    value={total}
+                    className="font-editorial text-2xl sm:text-3xl font-normal tracking-[-0.015em] text-[#182922]"
+                  />
+                </div>
               </div>
-              <div className="flex items-baseline justify-between border-t border-[#D8CFC0] pt-3">
-                <span className="text-sm font-medium text-[#1B1917]">
-                  Estimated Stay Total
-                </span>
-                <SubtleNumber
-                  value={total}
-                  className="text-2xl font-semibold tracking-[-0.02em] text-[#1B1917]"
-                />
-              </div>
-            </div>
 
-            <button
-              type="submit"
-              className="btn-sweep btn-sweep--dark cursor-pointer w-full rounded-full py-3.5 text-xs font-medium"
-            >
-              <span>
-                Confirm Reservation &middot; ${total.toLocaleString("en-US")}
-              </span>
-            </button>
-          </form>
-        )}
+              <button
+                type="submit"
+                className="btn-sweep btn-sweep--dark cursor-pointer w-full rounded-full py-4 text-xs font-semibold uppercase tracking-[0.14em]"
+              >
+                <span>
+                  Confirm Reservation &middot; ${total.toLocaleString("en-US")}
+                </span>
+              </button>
+            </form>
+          )}
+        </div>
       </div>
     </div>
   );
