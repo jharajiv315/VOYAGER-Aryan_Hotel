@@ -195,7 +195,7 @@ export function RoomsCollection({
 
           <div
             ref={tabBarRef}
-            className="t-tabs self-start md:self-auto"
+            className="t-tabs max-w-full overflow-x-auto no-scrollbar self-start md:self-auto"
             role="tablist"
             aria-label="Room categories"
           >
@@ -270,7 +270,7 @@ export function RoomsCollection({
                   </p>
 
                   {/* Crisp Architectural Spec Grid */}
-                  <div className="mt-7 grid grid-cols-2 gap-x-5 gap-y-4 border-y border-[#ECEEF1] py-5 text-[13px] text-[#111315]">
+                  <div className="mt-7 grid grid-cols-1 min-[380px]:grid-cols-2 gap-x-5 gap-y-3.5 sm:gap-y-4 border-y border-[#ECEEF1] py-5 text-[13px] text-[#111315]">
                     <div className="flex items-center gap-2.5">
                       <Maximize2
                         className="h-3.5 w-3.5 shrink-0 text-[#787F8A]"
@@ -337,7 +337,7 @@ export function RoomsCollection({
             </div>
 
             {/* Right Rounded High-Resolution Photograph with Scrubbed Parallax */}
-            <div className="group lg:col-span-7 relative min-h-[300px] sm:min-h-[430px] lg:min-h-[490px] overflow-hidden rounded-[22px] bg-[#0E1012]">
+            <div className="group lg:col-span-7 relative aspect-[4/3] lg:aspect-auto lg:min-h-[490px] overflow-hidden rounded-[22px] bg-[#0E1012]">
               <div
                 ref={photoParallaxRef}
                 className="absolute -inset-y-6 inset-x-0 will-change-transform"

@@ -167,7 +167,7 @@ export function FaqSection({ onCopyEmail, onOpenReserve }: FaqSectionProps) {
                   </button>
                   <div className="t-acc-panel">
                     <div className="t-acc-panel-inner">
-                      <p className="px-5 sm:px-6 pb-6 pl-12 sm:pl-14 pr-10 text-sm leading-relaxed text-[#5E646E]">
+                      <p className="px-5 sm:px-6 sm:pl-14 pb-5 sm:pb-6 sm:pr-10 text-sm leading-relaxed text-[#5E646E]">
                         {item.answer}
                       </p>
                     </div>

@@ -75,8 +75,9 @@ export function RoomDetailModal({
         role="dialog"
         aria-modal="true"
         aria-label={active.name}
+        data-lenis-prevent
         onClick={(e) => e.stopPropagation()}
-        className={`t-modal relative w-full max-w-3xl overflow-hidden rounded-[24px] border border-[#E6E8EB] bg-white shadow-elevated ${
+        className={`t-modal relative w-full max-w-3xl max-h-[90svh] overflow-y-auto rounded-[24px] border border-[#E6E8EB] bg-white shadow-elevated ${
           isOpen ? "is-open" : ""
         } ${closing ? "is-closing" : ""}`}
       >
@@ -89,7 +90,7 @@ export function RoomDetailModal({
           <X className="h-4 w-4" />
         </button>
 
-        <div className="relative h-64 sm:h-80 w-full bg-[#0E1012]">
+        <div className="relative h-52 sm:h-80 w-full bg-[#0E1012]">
           <Image
             src={active.image}
             alt={active.name}
@@ -303,7 +304,7 @@ export function ReservationModal({
         aria-label="Direct Reservation at Aryan Hotel"
         data-lenis-prevent
         onClick={(e) => e.stopPropagation()}
-        className={`t-modal relative w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-[24px] border border-[#E6E8EB] bg-white shadow-elevated ${
+        className={`t-modal relative w-full max-w-2xl max-h-[90svh] overflow-y-auto rounded-[24px] border border-[#E6E8EB] bg-white shadow-elevated ${
           isOpen ? "is-open" : ""
         } ${closing ? "is-closing" : ""}`}
       >

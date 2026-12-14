@@ -416,6 +416,14 @@ h1, h2, h3 {
 }
 
 /* ── Transitions.dev: Tabs sliding ──────────────────────────────── */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 .t-tabs {
   position: relative;
   display: inline-flex;
@@ -431,12 +439,19 @@ h1, h2, h3 {
   border: 0;
   background: transparent;
   height: 34px;
-  padding: 6px 18px;
+  padding: 6px 12px;
+  white-space: nowrap;
+  flex-shrink: 0;
   color: var(--tabs-text-muted);
   cursor: pointer;
   border-radius: 9999px;
   z-index: 1;
   transition: color var(--tabs-dur) var(--tabs-ease);
+}
+@media (min-width: 640px) {
+  .t-tab {
+    padding: 6px 18px;
+  }
 }
 .t-tab:not([aria-selected="true"]):hover,
 .t-tab[aria-selected="true"] {

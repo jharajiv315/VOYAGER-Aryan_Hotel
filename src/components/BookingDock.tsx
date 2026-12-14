@@ -178,16 +178,16 @@ export function BookingDock({
           fadeAt: 800,
           fadeIn: 450,
         }}
-        className="mx-auto max-w-[980px] rounded-[28px] lg:rounded-full border border-[#E6E8EB] bg-white p-2 shadow-soft transition-shadow duration-300 hover:shadow-elevated"
+        className="mx-auto max-w-[980px] rounded-[24px] lg:rounded-full border border-[#E6E8EB] bg-white p-2 sm:p-2.5 shadow-soft transition-shadow duration-300 hover:shadow-elevated"
       >
-        <div className="flex flex-col lg:flex-row lg:items-center">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-row lg:items-center gap-1 sm:gap-2 lg:gap-0">
           {/* Check-In Trigger */}
           <button
             type="button"
             onClick={() =>
               activeField === "checkIn" ? closePicker() : openPicker("checkIn")
             }
-            className={`cursor-pointer flex-1 flex flex-col justify-center rounded-2xl lg:rounded-full px-5 py-3 text-left transition-colors duration-200 ${
+            className={`cursor-pointer lg:flex-1 flex flex-col justify-center rounded-2xl lg:rounded-full px-4 sm:px-5 py-3 text-left transition-colors duration-200 ${
               activeField === "checkIn"
                 ? "bg-[#F5F5F7]"
                 : "hover:bg-[#F5F5F7]/75"
@@ -208,7 +208,7 @@ export function BookingDock({
               {nightCount} {nightCount === 1 ? "night" : "nights"}
             </span>
           </div>
-          <div className="h-px w-full bg-[#E6E8EB] my-1 lg:hidden" />
+          <div className="h-px w-full bg-[#E6E8EB] sm:hidden" />
 
           {/* Check-Out Trigger */}
           <button
@@ -218,7 +218,7 @@ export function BookingDock({
                 ? closePicker()
                 : openPicker("checkOut")
             }
-            className={`cursor-pointer flex-1 flex flex-col justify-center rounded-2xl lg:rounded-full px-5 py-3 text-left transition-colors duration-200 ${
+            className={`cursor-pointer lg:flex-1 flex flex-col justify-center rounded-2xl lg:rounded-full px-4 sm:px-5 py-3 text-left transition-colors duration-200 ${
               activeField === "checkOut"
                 ? "bg-[#F5F5F7]"
                 : "hover:bg-[#F5F5F7]/75"
@@ -239,10 +239,10 @@ export function BookingDock({
           </button>
 
           <div className="hidden lg:block h-8 w-px bg-[#E6E8EB] mx-1" />
-          <div className="h-px w-full bg-[#E6E8EB] my-1 lg:hidden" />
+          <div className="h-px w-full bg-[#E6E8EB] sm:hidden" />
 
           {/* Guests Stepper */}
-          <div className="flex-1 flex items-center justify-between gap-4 rounded-2xl lg:rounded-full px-5 py-3 hover:bg-[#F5F5F7]/50 transition-colors">
+          <div className="lg:flex-1 flex items-center justify-between gap-4 rounded-2xl lg:rounded-full px-4 sm:px-5 py-3 hover:bg-[#F5F5F7]/50 transition-colors">
             <div>
               <span className="flex items-center gap-1.5 text-[11px] font-medium uppercase tracking-[0.12em] text-[#787F8A] whitespace-nowrap">
                 <Users className="h-3 w-3 shrink-0" aria-hidden="true" />
@@ -265,7 +265,7 @@ export function BookingDock({
                     guests: Math.max(1, searchQuery.guests - 1),
                   })
                 }
-                className="btn-sweep btn-sweep--light cursor-pointer disabled:opacity-40 disabled:pointer-events-none flex h-8 w-8 items-center justify-center rounded-full text-sm font-medium"
+                className="btn-sweep btn-sweep--light cursor-pointer disabled:opacity-40 disabled:pointer-events-none flex h-10 w-10 sm:h-8 sm:w-8 items-center justify-center rounded-full text-sm font-medium"
               >
                 <span>-</span>
               </button>
@@ -279,7 +279,7 @@ export function BookingDock({
                     guests: Math.min(4, searchQuery.guests + 1),
                   })
                 }
-                className="btn-sweep btn-sweep--light cursor-pointer disabled:opacity-40 disabled:pointer-events-none flex h-8 w-8 items-center justify-center rounded-full text-sm font-medium"
+                className="btn-sweep btn-sweep--light cursor-pointer disabled:opacity-40 disabled:pointer-events-none flex h-10 w-10 sm:h-8 sm:w-8 items-center justify-center rounded-full text-sm font-medium"
               >
                 <span>+</span>
               </button>
@@ -287,14 +287,14 @@ export function BookingDock({
           </div>
 
           {/* Primary Single-Line Pill CTA */}
-          <div className="pt-2 lg:pt-0 lg:pl-2">
+          <div className="pt-1 sm:pt-0 lg:pl-2 flex items-center">
             <button
               type="button"
               onClick={() => {
                 closePicker();
                 onQuickReserve();
               }}
-              className="btn-sweep btn-sweep--dark cursor-pointer w-full lg:w-auto rounded-2xl lg:rounded-full px-7 py-4 text-xs font-medium whitespace-nowrap"
+              className="btn-sweep btn-sweep--dark cursor-pointer w-full rounded-2xl lg:rounded-full px-7 py-4 text-xs font-medium whitespace-nowrap"
             >
               <span>Check Availability</span>
             </button>
@@ -308,7 +308,7 @@ export function BookingDock({
           data-origin="top-center"
           role="dialog"
           aria-label="Select stay dates"
-          className={`t-dropdown absolute left-1/2 -translate-x-1/2 top-[calc(100%+12px)] z-40 w-[336px] sm:w-[372px] rounded-3xl border border-[#E6E8EB] bg-white p-5 shadow-elevated ${
+          className={`t-dropdown absolute left-1/2 -translate-x-1/2 top-[calc(100%+12px)] z-40 w-[min(calc(100vw-2rem),372px)] rounded-3xl border border-[#E6E8EB] bg-white p-4 sm:p-5 shadow-elevated ${
             dropdownOpen ? "is-open" : ""
           } ${closing ? "is-closing" : ""}`}
         >

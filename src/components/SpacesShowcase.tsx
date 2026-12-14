@@ -122,54 +122,56 @@ export function SpacesShowcase() {
           );
         }
 
-        // Apple-Style Sticky Dwell + Scrubbed 2D Arc Fan-Out (lets-scroll pacing)
-        const cards = gsap.utils.toArray<HTMLElement>(".arc-card");
-        const arcTl = gsap.timeline({
-          scrollTrigger: {
-            trigger: ".arc-runway",
-            start: "top 75%",
-            end: "bottom bottom",
-            scrub: 0.85,
-          },
-        });
+        // Apple-Style Sticky Dwell + Scrubbed 2D Arc Fan-Out (Desktop/Tablet only; mobile uses swipe carousel)
+        mm.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
+          const cards = gsap.utils.toArray<HTMLElement>(".arc-card");
+          const arcTl = gsap.timeline({
+            scrollTrigger: {
+              trigger: ".arc-runway",
+              start: "top 75%",
+              end: "bottom bottom",
+              scrub: 0.85,
+            },
+          });
 
-        cards.forEach((card, idx) => {
-          const item = ARC_CARDS[idx];
-          if (!item) return;
-          arcTl.fromTo(
-            card,
-            {
-              x: item.clusterX,
-              y: item.baseY + 56,
-              rotate: 0,
-              scale: 0.9,
-              opacity: 0.65,
-            },
-            {
-              x: 0,
-              y: item.baseY,
-              rotate: item.baseRotate,
-              scale: 1,
-              opacity: 1,
-              ease: "power2.out",
-              duration: 0.65,
-            },
-            0
-          );
-        });
+          cards.forEach((card, idx) => {
+            const item = ARC_CARDS[idx];
+            if (!item) return;
+            arcTl.fromTo(
+              card,
+              {
+                x: item.clusterX,
+                y: item.baseY + 56,
+                rotate: 0,
+                scale: 0.9,
+                opacity: 0.65,
+              },
+              {
+                x: 0,
+                y: item.baseY,
+                rotate: item.baseRotate,
+                scale: 1,
+                opacity: 1,
+                ease: "power2.out",
+                duration: 0.65,
+              },
+              0
+            );
+          });
 
-        if (arcTrackRef.current) {
-          arcTl.fromTo(
-            arcTrackRef.current,
-            { xPercent: 2 },
-            {
-              xPercent: -2,
-              ease: "none",
-              duration: 0.35,
-            },
-            0.65
-          );
-        }
+          if (arcTrackRef.current) {
+            arcTl.fromTo(
+              arcTrackRef.current,
+              { xPercent: 2 },
+              {
+                xPercent: -2,
+                ease: "none",
+                duration: 0.35,
+              },
+              0.65
+            );
+          }
+        });
       });
     }, rootRef);
 
@@ -336,30 +338,33 @@ export function SpacesShowcase() {
             </p>
           </div>
 
-          <div className="mt-12 sm:mt-16 pb-10">
+          <div className="mt-10 sm:mt-14 pb-6 md:pb-10">
             <div
               ref={arcTrackRef}
-              className="mx-auto flex max-w-[1440px] items-center justify-center gap-3 sm:gap-5 px-4 will-change-transform"
+              className="mx-auto flex max-w-[1440px] items-center justify-start md:justify-center gap-3.5 sm:gap-5 px-5 md:px-4 overflow-x-auto md:overflow-visible snap-x snap-mandatory md:snap-none no-scrollbar will-change-transform"
             >
               {ARC_CARDS.map((card, i) => (
                 <div
                   key={card.id}
-                  style={{
-                    transform: `translateY(${card.baseY}px) rotate(${card.baseRotate}deg)`,
-                  }}
-                  className={`arc-card group relative shrink-0 overflow-hidden rounded-[22px] bg-[#F5F5F7] shadow-soft transition-shadow duration-500 hover:shadow-elevated will-change-transform ${
+                  style={
+                    {
+                      "--arc-y": `${card.baseY}px`,
+                      "--arc-rot": `${card.baseRotate}deg`,
+                    } as React.CSSProperties
+                  }
+                  className={`arc-card group relative shrink-0 snap-center overflow-hidden rounded-[22px] bg-[#F5F5F7] shadow-soft transition-shadow duration-500 hover:shadow-elevated will-change-transform md:[transform:translateY(var(--arc-y))_rotate(var(--arc-rot))] ${
                     i === 0 || i === 4
-                      ? "hidden md:block w-[180px] lg:w-[220px] h-[250px] lg:h-[300px]"
+                      ? "w-[72vw] max-w-[260px] h-[310px] md:w-[180px] lg:w-[220px] md:h-[250px] lg:h-[300px]"
                       : i === 2
-                      ? "w-[180px] sm:w-[240px] lg:w-[270px] h-[250px] sm:h-[320px] lg:h-[360px]"
-                      : "w-[155px] sm:w-[210px] lg:w-[240px] h-[220px] sm:h-[290px] lg:h-[320px]"
+                      ? "w-[72vw] max-w-[260px] h-[310px] md:w-[240px] lg:w-[270px] md:h-[320px] lg:h-[360px]"
+                      : "w-[72vw] max-w-[260px] h-[310px] md:w-[210px] lg:w-[240px] md:h-[290px] lg:h-[320px]"
                   }`}
                 >
                   <Image
                     src={card.image}
                     alt={card.title}
                     fill
-                    sizes="(max-width: 768px) 45vw, 270px"
+                    sizes="(max-width: 768px) 72vw, 270px"
                     className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.05]"
                   />
                   <div

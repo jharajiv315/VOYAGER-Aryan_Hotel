@@ -43,7 +43,7 @@ export function HeroSection({
 
   const activeSlide = HERO_SLIDES[slideIdx];
 
-  // Silky Apple-Style Continuous Intro Choreography (Zero Snap, Overlapping Entrances)
+  // Subtle, Seamless Apple-Style Deceleration Intro (Visible immediately at 50ms, gently settles)
   useEffect(() => {
     const prefersReduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
@@ -52,7 +52,7 @@ export function HeroSection({
     if (prefersReduced) {
       const raf = requestAnimationFrame(() => {
         if (frameRef.current) {
-          frameRef.current.style.clipPath = "inset(0% 0% 0% 0% round 26px)";
+          frameRef.current.style.clipPath = "inset(0% 0% 0% 0% round 24px)";
         }
         setCopyVisible(true);
         onIntroComplete();
@@ -62,38 +62,38 @@ export function HeroSection({
 
     const isMobile = window.innerWidth < 640;
     const initialClip = isMobile
-      ? "inset(18% 9% 18% 9% round 26px)"
-      : "inset(19% 30% 19% 30% round 28px)";
+      ? "inset(3% 3% 3% 3% round 28px)"
+      : "inset(4% 6% 4% 6% round 32px)";
 
     const ctx = gsap.context(() => {
       const tl = gsap.timeline();
 
       gsap.set(frameRef.current, { clipPath: initialClip });
-      gsap.set(imgWrapRef.current, { scale: 1.09 });
+      gsap.set(imgWrapRef.current, { scale: 1.05 });
       gsap.set(watermarkRef.current, {
-        y: 44,
-        scale: 0.74,
-        opacity: 0.8,
+        y: 16,
+        scale: 0.96,
+        opacity: 0.72,
       });
 
-      // Continuous fluid expansion (starts gently with zero abrupt pause)
+      // Pure smooth deceleration (no abrupt acceleration spike)
       tl.to(
         frameRef.current,
         {
-          clipPath: "inset(0% 0% 0% 0% round 26px)",
-          duration: 1.25,
-          ease: "power3.inOut",
+          clipPath: "inset(0% 0% 0% 0% round 24px)",
+          duration: 1.05,
+          ease: "power3.out",
         },
-        0.04
+        0
       )
         .to(
           imgWrapRef.current,
           {
             scale: 1,
-            duration: 1.5,
+            duration: 1.25,
             ease: "power2.out",
           },
-          0.04
+          0
         )
         .to(
           watermarkRef.current,
@@ -101,26 +101,25 @@ export function HeroSection({
             y: 0,
             scale: 1,
             opacity: 1,
-            duration: 1.35,
+            duration: 1.1,
             ease: "power3.out",
           },
-          0.08
+          0.04
         )
-        // Overlap navbar + hero copy smoothly before frame finishes expanding
         .call(
           () => {
             setCopyVisible(true);
             onIntroComplete();
           },
           undefined,
-          0.72
+          0.22
         );
     }, sectionRef);
 
     return () => ctx.revert();
   }, [onIntroComplete]);
 
-  // Continuous 2D Scroll-Scrubbed Depth Settle (Never hides copy at scrollY = 0)
+  // Continuous 2D Scroll-Scrubbed Depth Settle
   useEffect(() => {
     if (!copyVisible) return;
     const ctx = gsap.context(() => {
@@ -129,10 +128,10 @@ export function HeroSection({
         if (frameRef.current) {
           gsap.fromTo(
             frameRef.current,
-            { scale: 1, borderRadius: "26px" },
+            { scale: 1, borderRadius: "24px" },
             {
-              scale: 0.96,
-              borderRadius: "34px",
+              scale: 0.965,
+              borderRadius: "32px",
               ease: "none",
               immediateRender: false,
               scrollTrigger: {
@@ -166,7 +165,7 @@ export function HeroSection({
             watermarkRef.current,
             { yPercent: 0, opacity: 1 },
             {
-              yPercent: -16,
+              yPercent: -14,
               opacity: 0.15,
               ease: "none",
               immediateRender: false,
@@ -184,7 +183,7 @@ export function HeroSection({
             heroCopyRef.current,
             { y: 0, opacity: 1 },
             {
-              y: -20,
+              y: -18,
               opacity: 0.12,
               ease: "none",
               immediateRender: false,
@@ -200,7 +199,7 @@ export function HeroSection({
         if (introBlockRef.current) {
           gsap.fromTo(
             introBlockRef.current,
-            { y: 24, opacity: 0.65 },
+            { y: 20, opacity: 0.7 },
             {
               y: 0,
               opacity: 1,
@@ -208,7 +207,7 @@ export function HeroSection({
               scrollTrigger: {
                 trigger: introBlockRef.current,
                 start: "top 92%",
-                end: "top 48%",
+                end: "top 52%",
                 scrub: 0.7,
               },
             }
@@ -228,12 +227,12 @@ export function HeroSection({
 
   return (
     <section ref={sectionRef} id="top" className="bg-white">
-      {/* GPU Clip-Path Expanding Inset Hero Container */}
-      <div className="flex min-h-[92vh] sm:min-h-[96vh] w-full items-center justify-center p-2.5 sm:p-4">
+      {/* Subtle Inset Hero Container using Small Viewport Height (svh) for Mobile Stability */}
+      <div className="flex w-full items-center justify-center p-2 sm:p-4">
         <div
           ref={frameRef}
-          style={{ clipPath: "inset(19% 30% 19% 30% round 28px)" }}
-          className="relative h-[88vh] sm:h-[92vh] w-full overflow-hidden rounded-[22px] sm:rounded-[26px] bg-[#0E1012] shadow-elevated will-change-[transform,clip-path]"
+          style={{ clipPath: "inset(3% 3% 3% 3% round 28px)" }}
+          className="relative h-[84svh] min-h-[540px] max-h-[860px] sm:h-[92svh] w-full overflow-hidden rounded-[22px] sm:rounded-[26px] bg-[#0E1012] shadow-elevated will-change-[transform,clip-path]"
         >
           {/* Architectural Background Photography */}
           <div
@@ -252,46 +251,46 @@ export function HeroSection({
                   alt={slide.alt}
                   fill
                   priority={idx === 0}
-                  sizes="(max-width: 640px) calc(100vw - 20px), calc(100vw - 32px)"
+                  sizes="(max-width: 640px) calc(100vw - 16px), calc(100vw - 32px)"
                   className="object-cover object-center"
                 />
               </div>
             ))}
           </div>
 
-          {/* Balanced Atmospheric Scrim for Crisp Text Legibility */}
+          {/* Balanced Atmospheric Scrim */}
           <div
             aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-b from-[#0E1012]/40 via-[#0E1012]/15 to-[#0E1012]/85"
+            className="absolute inset-0 bg-gradient-to-b from-[#0E1012]/45 via-[#0E1012]/15 to-[#0E1012]/85"
           />
 
-          {/* Reference-2 Signature Oversized Watermark Behind Horizon */}
+          {/* Subtle Oversized Watermark Behind Horizon */}
           <div
             ref={watermarkRef}
             aria-hidden="true"
-            className="pointer-events-none select-none absolute inset-x-0 top-[14%] sm:top-[12%] flex justify-center will-change-transform"
+            className="pointer-events-none select-none absolute inset-x-0 top-[22%] sm:top-[13%] flex justify-center will-change-transform"
           >
-            <span className="font-display text-[clamp(4.5rem,17vw,14rem)] font-semibold tracking-[-0.045em] leading-none text-white/[0.16]">
+            <span className="font-display text-[clamp(4.2rem,22vw,14rem)] font-semibold tracking-[-0.045em] leading-none text-white/[0.15]">
               Aryan
             </span>
           </div>
 
-          {/* Foreground Bottom Hero Copy & Controls (Transitions.dev Staggered Texts Reveal) */}
+          {/* Foreground Bottom Hero Copy & Controls */}
           <div
             ref={heroCopyRef}
-            className="relative z-10 flex h-full flex-col justify-end p-6 sm:p-10 lg:p-14 will-change-transform"
+            className="relative z-10 flex h-full flex-col justify-end p-5 sm:p-10 lg:p-14 will-change-transform"
           >
             <div
-              className={`t-stagger flex flex-col lg:flex-row lg:items-end justify-between gap-6 ${
+              className={`t-stagger flex flex-col lg:flex-row lg:items-end justify-between gap-5 sm:gap-6 ${
                 copyVisible ? "is-shown" : "pointer-events-none"
               }`}
             >
               <div className="max-w-2xl">
-                <p className="t-stagger-line t-stagger-line--1 text-[11px] font-medium uppercase tracking-[0.16em] text-white/80 mb-3">
+                <p className="t-stagger-line t-stagger-line--1 text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.16em] text-white/80 mb-2 sm:mb-3">
                   42 Mercer Avenue &middot; {activeSlide.caption}
                 </p>
 
-                <h1 className="t-stagger-line t-stagger-line--2 font-display text-3xl sm:text-5xl lg:text-[58px] font-medium tracking-[-0.035em] leading-[1.06] text-white">
+                <h1 className="t-stagger-line t-stagger-line--2 font-display text-[clamp(2rem,8.2vw,3.625rem)] font-medium tracking-[-0.035em] leading-[1.06] text-white">
                   {slideIdx === 0 ? (
                     <>
                       Find Your{" "}
@@ -317,7 +316,7 @@ export function HeroSection({
                     type="button"
                     aria-label="Previous hero photograph"
                     onClick={() => cycleSlide(-1)}
-                    className="btn-sweep btn-sweep--dark cursor-pointer flex h-10 w-10 items-center justify-center rounded-full border-white/25 bg-black/35 backdrop-blur-md"
+                    className="btn-sweep btn-sweep--dark cursor-pointer flex h-11 w-11 sm:h-10 sm:w-10 items-center justify-center rounded-full border-white/25 bg-black/35 backdrop-blur-md"
                   >
                     <ChevronLeft className="h-4 w-4" />
                   </button>
@@ -325,7 +324,7 @@ export function HeroSection({
                     type="button"
                     aria-label="Next hero photograph"
                     onClick={() => cycleSlide(1)}
-                    className="btn-sweep btn-sweep--dark cursor-pointer flex h-10 w-10 items-center justify-center rounded-full border-white/25 bg-black/35 backdrop-blur-md"
+                    className="btn-sweep btn-sweep--dark cursor-pointer flex h-11 w-11 sm:h-10 sm:w-10 items-center justify-center rounded-full border-white/25 bg-black/35 backdrop-blur-md"
                   >
                     <ChevronRight className="h-4 w-4" />
                   </button>
@@ -336,12 +335,12 @@ export function HeroSection({
         </div>
       </div>
 
-      {/* Reference-2 Asymmetric Editorial Intro + Full-Width Apple Booking Pill Dock */}
+      {/* Asymmetric Editorial Intro + Full-Width Apple Booking Pill Dock */}
       <div
         ref={introBlockRef}
-        className="mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12 pt-10 pb-16 sm:pt-14 sm:pb-20 will-change-transform"
+        className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-12 pt-8 pb-14 sm:pt-14 sm:pb-20 will-change-transform"
       >
-        <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
+        <div className="grid grid-cols-1 gap-6 sm:gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-6">
             <GeneratedBlock
               trigger="visible"
@@ -355,7 +354,7 @@ export function HeroSection({
                 particles: true,
               }}
             >
-              <h2 className="traced-heading text-3xl sm:text-4xl lg:text-[44px] font-medium tracking-[-0.035em] leading-[1.1] text-[#111315] max-w-[19ch]">
+              <h2 className="traced-heading text-[clamp(1.75rem,6vw,2.75rem)] font-medium tracking-[-0.035em] leading-[1.1] text-[#111315] max-w-[19ch]">
                 Sixty-four quiet rooms for{" "}
                 <span className="font-editorial italic font-normal text-[1.08em] tracking-[-0.015em]">
                   unhurried
@@ -365,13 +364,13 @@ export function HeroSection({
             </GeneratedBlock>
           </div>
 
-          <div className="lg:col-span-6 flex flex-col gap-4 lg:pb-1">
+          <div className="lg:col-span-6 flex flex-col gap-3.5 sm:gap-4 lg:pb-1">
             <p className="text-sm sm:text-base leading-relaxed text-[#5E646E] max-w-[52ch]">
               Brushed smoked oak, honed travertine, and triple-glazed glass
               steps from the riverfront galleries. Direct reservations include
               conservatory breakfast and thermal bath access.
             </p>
-            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] font-medium uppercase tracking-[0.12em] text-[#787F8A]">
+            <div className="flex flex-wrap items-center gap-x-4 sm:gap-x-5 gap-y-1.5 text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.12em] text-[#787F8A]">
               <span>Direct Rate Guarantee</span>
               <span aria-hidden="true">&middot;</span>
               <span>48h Flexible Changes</span>
