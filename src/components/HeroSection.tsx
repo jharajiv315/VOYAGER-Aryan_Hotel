@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useRef, useState } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -32,112 +32,7 @@ export function HeroSection({
   const [slideIdx, setSlideIdx] = useState(0);
 
   const sectionRef = useRef<HTMLElement | null>(null);
-  const scrollFrameRef = useRef<HTMLDivElement | null>(null);
-  const scrollImgRef = useRef<HTMLDivElement | null>(null);
-  const scrollMarkRef = useRef<HTMLDivElement | null>(null);
-  const heroCopyRef = useRef<HTMLDivElement | null>(null);
-  const introBlockRef = useRef<HTMLDivElement | null>(null);
-
   const activeSlide = HERO_SLIDES[slideIdx];
-
-  // Continuous 2D Scroll-Scrubbed Depth Settle
-  useEffect(() => {
-    const ctx = gsap.context(() => {
-      const mm = gsap.matchMedia();
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
-        if (scrollFrameRef.current) {
-          gsap.fromTo(
-            scrollFrameRef.current,
-            { scale: 1 },
-            {
-              scale: 0.94,
-              ease: "none",
-              immediateRender: false,
-              scrollTrigger: {
-                trigger: sectionRef.current,
-                start: "20px top",
-                end: "75% top",
-                scrub: true,
-              },
-            }
-          );
-        }
-        if (scrollImgRef.current) {
-          gsap.fromTo(
-            scrollImgRef.current,
-            { yPercent: 0, scale: 1 },
-            {
-              yPercent: 12,
-              scale: 1.05,
-              ease: "none",
-              immediateRender: false,
-              scrollTrigger: {
-                trigger: sectionRef.current,
-                start: "20px top",
-                end: "80% top",
-                scrub: true,
-              },
-            }
-          );
-        }
-        if (scrollMarkRef.current) {
-          gsap.fromTo(
-            scrollMarkRef.current,
-            { yPercent: 0, opacity: 1 },
-            {
-              yPercent: -22,
-              opacity: 0.08,
-              ease: "none",
-              immediateRender: false,
-              scrollTrigger: {
-                trigger: sectionRef.current,
-                start: "20px top",
-                end: "60% top",
-                scrub: true,
-              },
-            }
-          );
-        }
-        if (heroCopyRef.current) {
-          gsap.fromTo(
-            heroCopyRef.current,
-            { y: 0, opacity: 1 },
-            {
-              y: -24,
-              opacity: 0,
-              ease: "none",
-              immediateRender: false,
-              scrollTrigger: {
-                trigger: sectionRef.current,
-                start: "30px top",
-                end: "45% top",
-                scrub: true,
-              },
-            }
-          );
-        }
-        if (introBlockRef.current) {
-          gsap.fromTo(
-            introBlockRef.current,
-            { y: 36, opacity: 0.4 },
-            {
-              y: 0,
-              opacity: 1,
-              ease: "none",
-              scrollTrigger: {
-                trigger: introBlockRef.current,
-                start: "top 95%",
-                end: "top 50%",
-                scrub: true,
-              },
-            }
-          );
-        }
-      });
-    }, sectionRef);
-
-    return () => ctx.revert();
-  }, []);
 
   const cycleSlide = (dir: -1 | 1) => {
     setSlideIdx(
@@ -146,13 +41,13 @@ export function HeroSection({
   };
 
   return (
-    <section ref={sectionRef} id="top" className="bg-[#F6F3EE]">
+    <section ref={sectionRef} id="top" className="bg-[#F8F6F2]">
       <div className="flex w-full items-center justify-center">
-        <div ref={scrollFrameRef} className="w-full will-change-transform">
-          <div className="relative h-[82svh] min-h-[500px] max-h-[880px] sm:h-[92svh] w-full overflow-hidden bg-[#181614] will-change-transform">
+        <div className="w-full">
+          <div className="relative h-[78svh] min-h-[480px] max-h-[820px] sm:h-[86svh] w-full overflow-hidden bg-[#1E2B24]">
             {/* Architectural Background Photography */}
-            <div ref={scrollImgRef} className="absolute inset-0 will-change-transform">
-              <div className="absolute inset-0 will-change-transform">
+            <div className="absolute inset-0">
+              <div className="absolute inset-0">
                 {HERO_SLIDES.map((slide, idx) => (
                   <div
                     key={slide.id}
@@ -175,27 +70,11 @@ export function HeroSection({
 
             <div
               aria-hidden="true"
-              className="absolute inset-0 bg-gradient-to-b from-[#181614]/45 via-[#181614]/15 to-[#181614]/85"
+              className="absolute inset-0 bg-gradient-to-b from-[#1E2B24]/35 via-transparent to-[#1E2B24]/80"
             />
 
-            {/* Reference-2 Signature Oversized Watermark Behind Horizon */}
-            <div
-              ref={scrollMarkRef}
-              aria-hidden="true"
-              className="pointer-events-none select-none absolute inset-x-0 top-[16%] sm:top-[13%] flex justify-center will-change-transform"
-            >
-              <div className="will-change-transform">
-                <span className="font-display text-[clamp(4.2rem,22vw,14rem)] font-semibold tracking-[-0.045em] leading-none text-white/[0.15]">
-                  Aryan
-                </span>
-              </div>
-            </div>
-
             {/* Foreground Bottom Hero Copy & Controls */}
-            <div
-              ref={heroCopyRef}
-              className="relative z-10 flex h-full flex-col justify-end p-5 sm:p-10 lg:p-14 will-change-transform"
-            >
+            <div className="relative z-10 flex h-full flex-col justify-end p-5 sm:p-10 lg:p-14">
               <div className="t-stagger is-shown flex flex-col lg:flex-row lg:items-end justify-between gap-5 sm:gap-6">
                 <div className="max-w-2xl">
                   <p className="t-stagger-line t-stagger-line--1 text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.16em] text-white/80 mb-2 sm:mb-3">
@@ -252,10 +131,7 @@ export function HeroSection({
       </div>
 
       {/* Asymmetric Editorial Intro + Full-Width Apple Booking Pill Dock */}
-      <div
-        ref={introBlockRef}
-        className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-12 pt-8 pb-14 sm:pt-14 sm:pb-20 will-change-transform"
-      >
+      <div className="mx-auto max-w-[1320px] px-4 sm:px-8 lg:px-12 pt-8 pb-14 sm:pt-14 sm:pb-20">
         <div className="grid grid-cols-1 gap-6 sm:gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-6">
             <GeneratedBlock
