@@ -1,23 +1,21 @@
 "use client";
 
 import React from "react";
-import { Check } from "lucide-react";
 
 interface ToastProps {
   message: string | null;
 }
 
 export function Toast({ message }: ToastProps) {
+  if (!message) return null;
+
   return (
     <div
       role="status"
       aria-live="polite"
-      className={`t-toast fixed bottom-6 right-6 z-50 flex items-center gap-2.5 rounded-full border border-[#E4DDD3] bg-[#1C1816] px-4 py-2.5 text-xs font-medium text-white shadow-elevated ${
-        message ? "is-open" : ""
-      }`}
+      className="fixed bottom-6 right-6 z-50 border border-[#2E2C29] bg-[#181817] px-5 py-3 text-[13px] font-normal text-[#F2EFE9]"
     >
-      <Check className="h-3.5 w-3.5 text-white" aria-hidden="true" />
-      <span>{message}</span>
+      {message}
     </div>
   );
 }

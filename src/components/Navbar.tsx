@@ -2,93 +2,84 @@
 
 import React, { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
-import { AryanMark } from "./AryanMark";
 
 interface NavbarProps {
-  visible: boolean;
   onOpenReserve: () => void;
 }
 
 const NAV_LINKS = [
-  { label: "Spaces", href: "#spaces" },
-  { label: "Rooms", href: "#rooms" },
-  { label: "Amenities", href: "#amenities" },
-  { label: "Sanctuary", href: "#sanctuary" },
-  { label: "FAQ", href: "#faq" },
+  { label: "Stays", href: "#stays" },
+  { label: "Dining", href: "#dining" },
+  { label: "Spa", href: "#spa" },
+  { label: "Experiences", href: "#experiences" },
 ];
 
-export function Navbar({ visible, onOpenReserve }: NavbarProps) {
-  const [scrolled, setScrolled] = useState(false);
+export function Navbar({ onOpenReserve }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
 
   useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 24);
+    const updateProgress = () => {
+      const maxScroll =
+        document.documentElement.scrollHeight - window.innerHeight;
+      if (maxScroll <= 0) {
+        setScrollProgress(0);
+        return;
+      }
+      setScrollProgress(Math.min(1, Math.max(0, window.scrollY / maxScroll)));
     };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    updateProgress();
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    window.addEventListener("resize", updateProgress, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", updateProgress);
+      window.removeEventListener("resize", updateProgress);
+    };
   }, []);
 
   return (
-    <header
-      className={`fixed top-0 inset-x-0 z-40 transition-all duration-300 ${
-        visible ? "opacity-100" : "opacity-0 pointer-events-none"
-      } ${
-        scrolled
-          ? "bg-[#FAF8F5]/88 backdrop-blur-xl border-b border-[#2C211B]/10"
-          : "bg-[#FAF8F5] border-b border-[#2C211B]/8"
-      }`}
-    >
-      <div className="mx-auto flex h-16 sm:h-[72px] max-w-[1360px] items-center justify-between px-4 sm:px-8 lg:px-12 text-[#1C1816]">
-        {/* Brand Wordmark */}
+    <header className="sticky top-0 z-40 h-[72px] w-full border-b border-[#2E2C29] bg-[#111111]">
+      <div className="mx-auto flex h-full max-w-[1360px] items-center justify-between px-5 sm:px-10 lg:px-16">
+        {/* Left: Uppercase Serif Brand Wordmark */}
         <a
           href="#top"
-          className="inline-flex items-center gap-2.5 text-[16px] sm:text-[18px] tracking-[-0.02em] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#8B5E3C] shrink-0"
+          className="font-editorial text-[17px] sm:text-[18px] font-normal uppercase tracking-[0.14em] text-[#F2EFE9] transition-opacity duration-300 hover:opacity-80 focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#F2EFE9] focus-visible:outline-offset-4"
         >
-          <AryanMark className="h-6 w-6 sm:h-7 sm:w-7 text-[#8B5E3C]" />
-          <span className="inline-flex items-baseline gap-1.5">
-            <span className="font-semibold tracking-[-0.02em] text-[#1C1816]">
-              Aryan
-            </span>
-            <span className="font-editorial italic text-[20px] sm:text-[22px] font-normal text-[#8B5E3C]">
-              Hotel
-            </span>
-          </span>
+          ARYAN HOTEL
         </a>
 
-        {/* Desktop Editorial Navigation */}
+        {/* Center: 4 Quiet Sans-Serif Links */}
         <nav
           aria-label="Primary navigation"
-          className="hidden md:flex items-center gap-8"
+          className="hidden md:flex items-center gap-9 lg:gap-10"
         >
           {NAV_LINKS.map((item) => (
             <a
               key={item.href}
               href={item.href}
-              className="text-xs font-medium uppercase tracking-[0.14em] text-[#635850] transition-colors duration-200 hover:text-[#2C211B]"
+              className="text-[13px] font-normal tracking-[0.02em] text-[#9E9A93] transition-colors duration-300 hover:text-[#F2EFE9] focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#F2EFE9] focus-visible:outline-offset-4"
             >
               {item.label}
             </a>
           ))}
         </nav>
 
-        {/* Direct Reservation CTA + Mobile Menu Toggle */}
-        <div className="flex items-center gap-3 shrink-0">
+        {/* Right: Thin-Bordered Reserve Button */}
+        <div className="flex items-center gap-2.5 sm:gap-4">
           <button
             type="button"
             onClick={onOpenReserve}
-            className="btn-sweep btn-sweep--dark cursor-pointer rounded-full px-5 py-2 text-[11px] font-semibold uppercase tracking-[0.14em]"
+            className="cursor-pointer rounded-[6px] border border-[#4A4640] bg-[#F2EFE9]/[0.04] px-3.5 sm:px-5 py-2 text-[12px] sm:text-[13px] font-medium tracking-[0.015em] text-[#F2EFE9] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-[1px] hover:border-[#F2EFE9] hover:bg-[#F2EFE9]/[0.1] active:translate-y-0 active:scale-[0.98] focus-visible:outline focus-visible:outline-1 focus-visible:outline-[#F2EFE9] focus-visible:outline-offset-2"
           >
-            <span>Reserve</span>
+            Reserve
           </button>
 
           <button
             type="button"
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
-            onClick={() => setMobileOpen((o) => !o)}
-            className="md:hidden cursor-pointer inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#2C211B]/15 text-[#1C1816] transition-colors hover:border-[#8B5E3C]"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            className="md:hidden cursor-pointer inline-flex h-9 w-9 items-center justify-center rounded-[6px] border border-[#2E2C29] text-[#F2EFE9] transition-all duration-250 hover:border-[#F2EFE9] active:scale-[0.97]"
           >
             {mobileOpen ? (
               <X className="h-4 w-4" />
@@ -99,19 +90,26 @@ export function Navbar({ visible, onOpenReserve }: NavbarProps) {
         </div>
       </div>
 
-      {/* Frosted Mobile Drawer */}
+      {/* Ultra-Thin Apple Scroll Progress Hairline */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute bottom-0 left-0 right-0 h-[1px] origin-left bg-[#F2EFE9]/55 will-change-transform"
+        style={{ transform: `scaleX(${scrollProgress})` }}
+      />
+
+      {/* Flat Single-Column Mobile Drawer */}
       {mobileOpen && (
         <nav
           aria-label="Mobile navigation"
-          className="md:hidden border-t border-[#2C211B]/10 bg-[#FAF8F5]/95 backdrop-blur-xl px-4 py-4 text-[#1C1816]"
+          className="md:hidden border-b border-[#2E2C29] bg-[#111111] px-5 py-4"
         >
-          <ul className="flex flex-col divide-y divide-[#2C211B]/10">
+          <ul className="flex flex-col divide-y divide-[#2E2C29]">
             {NAV_LINKS.map((item) => (
               <li key={item.href}>
                 <a
                   href={item.href}
                   onClick={() => setMobileOpen(false)}
-                  className="block py-3.5 text-xs font-medium uppercase tracking-[0.14em] text-[#635850] hover:text-[#2C211B]"
+                  className="block py-3.5 text-[14px] text-[#9E9A93] transition-colors hover:text-[#F2EFE9]"
                 >
                   {item.label}
                 </a>

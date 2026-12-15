@@ -1,82 +1,91 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef } from "react";
 import Image from "next/image";
-import { ChevronLeft, ChevronRight, Play, X } from "lucide-react";
-import { AMENITIES, SANCTUARY_GALLERY } from "@/data/hotel";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { EXPERIENCES } from "@/data/hotel";
+
+gsap.registerPlugin(ScrollTrigger);
 
 export function AmenitiesAndSanctuary() {
-  const [tourOpen, setTourOpen] = useState(false);
-  const [tourClosing, setTourClosing] = useState(false);
-  const [tourIndex, setTourIndex] = useState(0);
+  const rootRef = useRef<HTMLDivElement | null>(null);
+  const spaImageRef = useRef<HTMLDivElement | null>(null);
 
-  const openTour = () => {
-    setTourClosing(false);
-    setTourOpen(true);
-  };
-
-  const closeTour = () => {
-    setTourOpen(false);
-    setTourClosing(true);
-    setTimeout(() => setTourClosing(false), 160);
-  };
+  const diningItems = EXPERIENCES.filter((e) => e.section === "Dining");
+  const spaItems = EXPERIENCES.filter((e) => e.section === "Spa");
+  const experienceItems = EXPERIENCES.filter(
+    (e) => e.section === "Experiences"
+  );
 
   useEffect(() => {
-    if (!tourOpen) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") closeTour();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [tourOpen]);
+    const ctx = gsap.context(() => {
+      const mm = gsap.matchMedia();
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        if (spaImageRef.current) {
+          gsap.fromTo(
+            spaImageRef.current,
+            { yPercent: -3.5, scale: 1.04 },
+            {
+              yPercent: 3.5,
+              scale: 1.04,
+              ease: "none",
+              scrollTrigger: {
+                trigger: "#experiences",
+                start: "top bottom",
+                end: "bottom top",
+                scrub: true,
+              },
+            }
+          );
+        }
+      });
+    }, rootRef);
 
-  const activeTour = SANCTUARY_GALLERY[tourIndex];
+    return () => ctx.revert();
+  }, []);
 
   return (
-    <div className="bg-[#FAF8F5]">
-      {/* Hairline Architectural Amenities Index */}
-      <section id="amenities" className="py-16 sm:py-24">
-        <div className="mx-auto max-w-[1360px] px-4 sm:px-8 lg:px-12">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-4 lg:sticky lg:top-28 lg:self-start">
-              <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#8B5E3C]">
-                In-House Access
-              </p>
-
-              <h2 className="mt-2.5 font-editorial text-3xl sm:text-4xl font-normal tracking-[-0.02em] leading-[1.12] text-[#1C1816]">
-                Included with{" "}
-                <span className="italic text-[#8B5E3C]">every stay</span>.
+    <div ref={rootRef} className="bg-[#111111]">
+      {/* Dining, Spa & Experiences Hairline Directory */}
+      <section
+        id="dining"
+        className="py-12 sm:py-20 lg:py-28 border-t border-[#2E2C29]"
+      >
+        <div className="mx-auto max-w-[1360px] px-5 sm:px-10 lg:px-16">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16">
+            <div className="lg:col-span-4">
+              <h2 className="font-editorial text-[clamp(2rem,3.4vw,2.8rem)] font-normal leading-[1.1] tracking-[-0.02em] text-[#F2EFE9]">
+                Dining &amp; Sanctuary
               </h2>
-              <p className="mt-4 text-sm leading-relaxed text-[#635850] max-w-[34ch]">
-                Every facility inside Aryan Hotel is restricted to resident
-                guests so spaces stay calm throughout the day.
+              <p className="mt-4 max-w-[38ch] text-[15px] leading-[1.65] text-[#9E9A93]">
+                Every table, thermal bath, and harbour sail is reserved
+                exclusively for in-house guests.
               </p>
             </div>
 
-            <div className="lg:col-span-8 divide-y divide-[#1C1816]/12 border-y border-[#1C1816]/12">
-              {AMENITIES.map((item, idx) => (
+            <div className="lg:col-span-8 divide-y divide-[#2E2C29] border-y border-[#2E2C29]">
+              {[...diningItems, ...spaItems].map((item) => (
                 <div
                   key={item.id}
-                  className="grid grid-cols-1 sm:grid-cols-12 gap-1.5 sm:gap-6 py-5 px-2 transition-colors duration-200 hover:bg-[#FAF8F5]/45"
+                  id={item.section === "Spa" ? "spa" : undefined}
+                  className="grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-6 py-6 transition-colors duration-300 hover:bg-[#1F1E1C] px-2"
                 >
-                  <div className="sm:col-span-5 flex items-baseline justify-between sm:justify-start gap-3">
-                    <div className="flex items-baseline gap-3">
-                      <span className="text-xs font-medium text-[#8B5E3C] tabular-nums">
-                        0{idx + 1}
-                      </span>
-                      <h3 className="text-base sm:text-lg font-medium tracking-[-0.015em] text-[#1C1816]">
-                        {item.title}
-                      </h3>
-                    </div>
-                    <span className="sm:hidden text-[11px] font-medium text-[#635850] tabular-nums shrink-0">
-                      {item.hours}
-                    </span>
+                  <div className="sm:col-span-4">
+                    <p className="text-[11px] uppercase tracking-[0.04em] text-[#6B6760]">
+                      {item.section}
+                    </p>
+                    <h3 className="mt-1 font-editorial text-[20px] font-normal text-[#F2EFE9]">
+                      {item.title}
+                    </h3>
                   </div>
-                  <p className="sm:col-span-5 pl-7 sm:pl-0 text-xs sm:text-sm leading-relaxed text-[#635850]">
+
+                  <p className="sm:col-span-5 text-[14px] leading-[1.6] text-[#9E9A93]">
                     {item.detail}
                   </p>
-                  <div className="hidden sm:block sm:col-span-2 sm:text-right text-xs font-medium text-[#635850] tabular-nums self-center">
-                    {item.hours}
+
+                  <div className="sm:col-span-3 sm:text-right text-[12px] text-[#9E9A93] tabular-nums self-start sm:self-center">
+                    {item.schedule}
                   </div>
                 </div>
               ))}
@@ -85,136 +94,59 @@ export function AmenitiesAndSanctuary() {
         </div>
       </section>
 
-      {/* Full-Width Architectural Sanctuary Showcase */}
-      <section id="sanctuary">
-        <div className="relative w-full min-h-[440px] sm:min-h-[540px] lg:min-h-[580px] overflow-hidden bg-[#182922] flex items-end">
-          <div className="absolute inset-0">
-            <Image
-              src="/images/sanctuary-pool.jpg"
-              alt="Aryan Hotel 25-meter heated basalt indoor lap pool"
-              fill
-              sizes="100vw"
-              className="object-cover"
-            />
-          </div>
-          <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-[#182922]/90 via-[#182922]/35 to-[#182922]/25"
-          />
-
-          <div className="relative z-10 mx-auto flex w-full max-w-[1360px] flex-col sm:flex-row sm:items-end justify-between gap-6 px-4 sm:px-8 lg:px-12 py-10 sm:py-14 text-[#FAF8F5]">
-            <div className="max-w-xl">
-              <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#C89D7C]">
-                Level B1 &middot; Resident Guests Only
-              </p>
-              <h2 className="mt-2.5 font-editorial text-3xl sm:text-5xl font-normal tracking-[-0.02em] leading-[1.08]">
-                The Subterranean Pool &amp;{" "}
-                <span className="italic text-[#E5CEB9]">Thermal Baths</span>.
-              </h2>
-              <p className="mt-3 text-sm sm:text-base text-[#D8D2C7] font-light max-w-md leading-relaxed">
-                A 25-meter basalt lap pool kept at 28&deg;C alongside cedar dry
-                saunas and cold plunges, open 6:00 AM to 11:00 PM.
+      {/* Borderless Twilight Sanctuary Split */}
+      <section
+        id="experiences"
+        className="py-12 sm:py-20 lg:py-28 border-t border-[#2E2C29]"
+      >
+        <div className="mx-auto max-w-[1360px] px-5 sm:px-10 lg:px-16">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center">
+            <div className="lg:col-span-7">
+              <div className="group relative aspect-[16/9] w-full overflow-hidden bg-[#181817]">
+                <div
+                  ref={spaImageRef}
+                  className="absolute inset-0 will-change-transform"
+                >
+                  <Image
+                    src="/images/sanctuary-pool.jpg"
+                    alt="Subterranean Deccan basalt stone baths illuminated softly at night"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 58vw"
+                    className="suite-image-zoom object-cover"
+                  />
+                </div>
+              </div>
+              <p className="mt-3 text-[12px] text-[#6B6760]">
+                Subterranean Stone Baths &mdash; Resident Hours 6:30 AM to
+                10:00 PM
               </p>
             </div>
 
-            <button
-              type="button"
-              onClick={openTour}
-              aria-label="Open architectural photo walkthrough"
-              className="cursor-pointer self-start sm:self-auto shrink-0 inline-flex items-center gap-3 rounded-full bg-[#C89D7C] pl-2.5 pr-6 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#182922] transition-colors duration-200 hover:bg-[#D8B394]"
-            >
-              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#182922] text-[#FAF8F5]">
-                <Play className="h-3.5 w-3.5 fill-current ml-0.5" aria-hidden="true" />
-              </span>
-              <span>Architectural Tour</span>
-            </button>
+            <div className="lg:col-span-5">
+              <h2 className="font-editorial text-[clamp(2rem,3.4vw,2.8rem)] font-normal leading-[1.1] tracking-[-0.02em] text-[#F2EFE9]">
+                Water, stone &amp; unhurried time.
+              </h2>
+              <div className="mt-8 divide-y divide-[#2E2C29] border-y border-[#2E2C29]">
+                {experienceItems.map((exp) => (
+                  <div key={exp.id} className="py-5">
+                    <div className="flex items-baseline justify-between gap-4">
+                      <h3 className="font-editorial text-[20px] font-normal text-[#F2EFE9]">
+                        {exp.title}
+                      </h3>
+                      <span className="text-[12px] text-[#9E9A93] tabular-nums shrink-0">
+                        {exp.schedule}
+                      </span>
+                    </div>
+                    <p className="mt-2 text-[14px] leading-[1.6] text-[#9E9A93]">
+                      {exp.detail}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </section>
-
-      {/* Architectural Tour Modal */}
-      {(tourOpen || tourClosing) && (
-        <div
-          className={`t-modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-[#13211B]/80 p-4 sm:p-6 backdrop-blur-sm ${
-            tourOpen ? "is-open" : ""
-          } ${tourClosing ? "is-closing" : ""}`}
-          onClick={closeTour}
-        >
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-label="Architectural tour of Aryan Hotel"
-            onClick={(e) => e.stopPropagation()}
-            className={`t-modal relative w-full max-w-4xl overflow-hidden border border-white/15 bg-[#182922] text-[#FAF8F5] shadow-elevated ${
-              tourOpen ? "is-open" : ""
-            } ${tourClosing ? "is-closing" : ""}`}
-          >
-            <button
-              type="button"
-              aria-label="Close architectural tour"
-              onClick={closeTour}
-              className="cursor-pointer absolute right-4 top-4 z-20 flex h-9 w-9 items-center justify-center rounded-full bg-black/60 text-white/85 hover:bg-black hover:text-white transition-colors"
-            >
-              <X className="h-4 w-4" />
-            </button>
-
-            <div className="relative aspect-[16/9] w-full bg-[#13211B]">
-              <Image
-                src={activeTour.image}
-                alt={activeTour.title}
-                fill
-                sizes="(max-width: 1024px) 100vw, 896px"
-                className="object-cover"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#182922] via-transparent to-transparent" />
-            </div>
-
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 p-6 sm:p-8">
-              <div>
-                <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#C89D7C]">
-                  {activeTour.label} &middot; {activeTour.hours}
-                </p>
-                <h3 className="mt-1.5 font-editorial text-2xl sm:text-3xl font-normal text-[#FAF8F5]">
-                  {activeTour.title}
-                </h3>
-                <p className="mt-2 text-xs sm:text-sm text-[#D8D2C7] max-w-xl leading-relaxed">
-                  {activeTour.description}
-                </p>
-              </div>
-
-              <div className="flex items-center gap-2 shrink-0">
-                <button
-                  type="button"
-                  aria-label="Previous architectural space"
-                  onClick={() =>
-                    setTourIndex(
-                      (i) =>
-                        (i - 1 + SANCTUARY_GALLERY.length) %
-                        SANCTUARY_GALLERY.length
-                    )
-                  }
-                  className="cursor-pointer flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-[#FAF8F5] hover:border-[#C89D7C] hover:text-[#C89D7C] transition-colors"
-                >
-                  <ChevronLeft className="h-4 w-4" />
-                </button>
-                <span className="px-2 text-xs font-medium text-[#D8D2C7] tabular-nums">
-                  0{tourIndex + 1} / 0{SANCTUARY_GALLERY.length}
-                </span>
-                <button
-                  type="button"
-                  aria-label="Next architectural space"
-                  onClick={() =>
-                    setTourIndex((i) => (i + 1) % SANCTUARY_GALLERY.length)
-                  }
-                  className="cursor-pointer flex h-10 w-10 items-center justify-center rounded-full border border-white/20 text-[#FAF8F5] hover:border-[#C89D7C] hover:text-[#C89D7C] transition-colors"
-                >
-                  <ChevronRight className="h-4 w-4" />
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
     </div>
   );
 }

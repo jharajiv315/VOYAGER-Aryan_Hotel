@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import { Copy } from "lucide-react";
 import { FAQS } from "@/data/hotel";
 
 interface FaqSectionProps {
@@ -17,106 +16,70 @@ export function FaqSection({ onCopyEmail, onOpenReserve }: FaqSectionProps) {
   };
 
   return (
-    <section id="faq" className="bg-white py-16 sm:py-24">
-      <div className="mx-auto max-w-[1360px] px-4 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-1 gap-10 sm:gap-12 lg:grid-cols-12 lg:gap-16">
-          {/* Left Sticky Header + Editorial Desk */}
-          <div className="lg:col-span-5 lg:sticky lg:top-28 lg:self-start">
-            <h2 className="font-editorial text-3xl sm:text-5xl font-normal tracking-[-0.02em] leading-[1.08] text-[#1C1816]">
-              Before You{" "}
-              <span className="italic text-[#8B5E3C]">
-                Arrive
-              </span>
-              .
+    <section
+      id="faq"
+      className="bg-[#111111] py-12 sm:py-20 lg:py-28 border-t border-[#2E2C29]"
+    >
+      <div className="mx-auto max-w-[1360px] px-5 sm:px-10 lg:px-16">
+        <div className="grid grid-cols-1 gap-8 sm:gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-4">
+            <h2 className="font-editorial text-[clamp(2rem,3.4vw,2.8rem)] font-normal leading-[1.1] tracking-[-0.02em] text-[#F2EFE9]">
+              Arrival Notes
             </h2>
-
-            <p className="mt-4 text-sm sm:text-base leading-relaxed text-[#635850] max-w-[38ch]">
-              Check-in times, cancellation terms, breakfast hours, and private
-              airport transfers.
+            <p className="mt-4 max-w-[36ch] text-[15px] leading-[1.65] text-[#9E9A93]">
+              Check-in hours, airport transfers, and direct reservation terms.
             </p>
-
-            <div className="mt-8 border-t border-[#1C1816]/14 pt-6">
-              <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-[#827A70]">
-                24-Hour Floor Desk
-              </p>
-              <p className="mt-1.5 text-base sm:text-lg font-medium tracking-[-0.015em] text-[#1C1816] break-all sm:break-normal">
-                concierge@aryanhotel.com
-              </p>
-              <div className="mt-5 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5">
-                <button
-                  type="button"
-                  onClick={onCopyEmail}
-                  className="btn-sweep btn-sweep--light cursor-pointer inline-flex items-center justify-center gap-2 rounded-full px-4 py-2.5 sm:py-2 text-xs font-medium"
-                >
-                  <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Copy Email</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={onOpenReserve}
-                  className="btn-sweep btn-sweep--dark cursor-pointer inline-flex items-center justify-center rounded-full px-5 py-2.5 sm:py-2 text-xs font-medium"
-                >
-                  <span>Book a Stay</span>
-                </button>
-              </div>
+            <div className="mt-8 flex flex-wrap items-center gap-6">
+              <button
+                type="button"
+                onClick={onOpenReserve}
+                className="btn-primary-bone cursor-pointer"
+              >
+                Reserve
+              </button>
+              <button
+                type="button"
+                onClick={onCopyEmail}
+                className="link-arrow cursor-pointer"
+              >
+                <span>concierge@aryanhotel.in</span>
+                <span className="link-arrow-glyph" aria-hidden="true">
+                  &rarr;
+                </span>
+              </button>
             </div>
           </div>
 
-          {/* Right Transitions.dev Accordion with Apple Hover & Expand Craft */}
-          <div className="faq-list lg:col-span-7 space-y-2">
-            {FAQS.map((item, idx) => {
+          {/* Full-Width Hairline Accordion with Simple + / - Indicator */}
+          <div className="lg:col-span-8 divide-y divide-[#2E2C29] border-y border-[#2E2C29]">
+            {FAQS.map((item) => {
               const isOpen = openId === item.id;
               return (
                 <div
                   key={item.id}
-                  className="t-acc faq-row border-b border-[#1C1816]/12"
+                  className="acc-row"
                   data-open={isOpen ? "true" : "false"}
                 >
                   <button
                     type="button"
                     aria-expanded={isOpen}
                     onClick={() => toggle(item.id)}
-                    className="t-acc-head cursor-pointer flex w-full items-center justify-between gap-4 px-5 sm:px-6 py-5 sm:py-6 text-left group"
+                    className="cursor-pointer flex w-full items-center justify-between gap-6 py-6 text-left transition-colors duration-300 hover:text-[#F2EFE9]"
                   >
-                    <div className="flex items-baseline gap-3.5 sm:gap-4 pr-2">
-                      <span
-                        className={`text-xs font-medium tabular-nums transition-colors duration-200 ${
-                          isOpen
-                            ? "text-[#1C1816]"
-                            : "text-[#827A70] group-hover:text-[#1C1816]"
-                        }`}
-                      >
-                        0{idx + 1}
-                      </span>
-                      <span className="text-base sm:text-[18px] font-medium tracking-[-0.015em] text-[#1C1816] transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:translate-x-1">
-                        {item.question}
-                      </span>
-                    </div>
+                    <span className="font-editorial text-[20px] sm:text-[22px] font-normal text-[#F2EFE9]">
+                      {item.question}
+                    </span>
                     <span
-                      className={`t-acc-chevron shrink-0 flex h-9 w-9 items-center justify-center rounded-full border transition-transform duration-200 group-hover:scale-105 group-active:scale-95 ${
-                        isOpen
-                          ? "border-[#1C1816] bg-[#1C1816] text-white"
-                          : "border-[#D0D4DA] bg-[#FAF8F5] text-[#1C1816] group-hover:border-[#1C1816] group-hover:bg-[#1C1816] group-hover:text-white"
-                      }`}
                       aria-hidden="true"
+                      className="text-[18px] font-normal text-[#9E9A93] tabular-nums shrink-0"
                     >
-                      <svg
-                        width="16"
-                        height="16"
-                        viewBox="0 0 16 16"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="1.6"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      >
-                        <path d="M4 6.5L8 10.5L12 6.5" />
-                      </svg>
+                      {isOpen ? "\u2212" : "+"}
                     </span>
                   </button>
-                  <div className="t-acc-panel">
-                    <div className="t-acc-panel-inner">
-                      <p className="px-5 sm:px-6 sm:pl-14 pb-5 sm:pb-6 sm:pr-10 text-sm leading-relaxed text-[#635850]">
+
+                  <div className="acc-body">
+                    <div className="acc-body-inner">
+                      <p className="pb-6 max-w-[60ch] text-[15px] leading-[1.65] text-[#9E9A93]">
                         {item.answer}
                       </p>
                     </div>

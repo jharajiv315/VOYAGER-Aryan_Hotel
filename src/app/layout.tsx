@@ -1,32 +1,27 @@
 import type { Metadata } from "next";
-import {
-  Cormorant_Garamond,
-  DM_Sans,
-} from "next/font/google";
-import "@/lib/ui-generation.css";
-import "@/lib/text-image-generation.css";
+import { Cormorant_Garamond, Inter } from "next/font/google";
 import "lenis/dist/lenis.css";
 import "./globals.css";
-
-const dmSans = DM_Sans({
-  variable: "--font-sans",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  display: "swap",
-});
 
 const cormorant = Cormorant_Garamond({
   variable: "--font-serif",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500"],
   style: ["normal", "italic"],
   display: "swap",
 });
 
+const inter = Inter({
+  variable: "--font-sans",
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  title: "Aryan Hotel — Quiet Architectural Stays",
+  title: "ARYAN HOTEL — Mumbai",
   description:
-    "Sixty-four limestone and smoked-oak rooms at 42 Mercer Avenue. Book direct with morning conservatory dining and thermal baths included.",
+    "Quiet architectural heritage stays overlooking the Arabian Sea in South Mumbai. Carved basalt and sandstone pavilions, private dining, and thermal baths.",
 };
 
 export default function RootLayout({
@@ -37,10 +32,10 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      data-theme="light"
-      className={`${dmSans.variable} ${cormorant.variable} h-full antialiased`}
+      data-theme="dark"
+      className={`${cormorant.variable} ${inter.variable} h-full antialiased`}
     >
-      <body className="min-h-full bg-[#FAF8F5] text-[#1C1816] font-sans text-[16px] leading-[1.6] selection:bg-[#8B5E3C]/15 selection:text-[#2C211B]">
+      <body className="min-h-full bg-[#111111] text-[#F2EFE9] font-sans text-[15px] sm:text-[16px] leading-[1.65] selection:bg-[#F2EFE9]/15 selection:text-[#F2EFE9]">
         {children}
       </body>
     </html>

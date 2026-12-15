@@ -2,7 +2,6 @@
 
 import React from "react";
 import Image from "next/image";
-import { AryanMark } from "./AryanMark";
 
 interface FooterProps {
   onOpenReserve: () => void;
@@ -11,139 +10,120 @@ interface FooterProps {
 
 export function Footer({ onOpenReserve, onCopyEmail }: FooterProps) {
   return (
-    <footer className="bg-[#13211B] text-[#FAF8F5] pt-16 sm:pt-24 pb-8 px-4 sm:px-8 lg:px-12 border-t border-white/10">
-      <div className="mx-auto max-w-[1360px]">
-        {/* Top Reservation CTA */}
-        <div className="flex flex-col items-center text-center pb-14 border-b border-white/10">
-          <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#C89D7C]">
-            42 Mercer Avenue &middot; Riverfront District
-          </p>
-          <h2 className="mt-3 font-editorial text-3xl sm:text-5xl font-normal tracking-[-0.02em] leading-[1.08] text-[#FAF8F5] max-w-2xl">
-            Plan a quiet stay at{" "}
-            <span className="italic text-[#E5CEB9]">42 Mercer Avenue</span>.
-          </h2>
-          <button
-            type="button"
-            onClick={onOpenReserve}
-            className="cursor-pointer mt-8 rounded-full bg-[#C89D7C] px-8 py-3.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#13211B] transition-colors duration-200 hover:bg-[#D8B394]"
-          >
-            Reserve Your Stay
-          </button>
-        </div>
-
-        {/* 4-Column Architectural Directory */}
-        <div className="grid grid-cols-2 gap-8 sm:gap-10 py-12 sm:py-14 lg:grid-cols-4 text-xs">
-          <div className="col-span-2 lg:col-span-1">
-            <div className="inline-flex items-center gap-2.5 text-[#FAF8F5]">
-              <AryanMark className="h-7 w-7 text-[#C89D7C]" />
-              <p className="text-base font-semibold tracking-[-0.02em]">
-                Aryan{" "}
-                <span className="font-editorial italic font-normal text-lg text-[#E5CEB9]">
-                  Hotel
-                </span>
-              </p>
+    <footer className="border-t border-[#2E2C29] bg-[#111111] text-[#F2EFE9]">
+      <div className="mx-auto max-w-[1360px] px-5 sm:px-10 lg:px-16 py-12 sm:py-16 lg:py-24">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 pb-10 sm:pb-14 border-b border-[#2E2C29]">
+          {/* Editorial Property Note */}
+          <div className="lg:col-span-5">
+            <p className="font-editorial text-[18px] font-normal uppercase tracking-[0.14em] text-[#F2EFE9]">
+              ARYAN HOTEL
+            </p>
+            <p className="mt-4 max-w-[40ch] text-[15px] leading-[1.65] text-[#9E9A93]">
+              Apollo Bunder, Colaba, Mumbai. Hand-dressed Deccan basalt and
+              weathered teakwood overlooking the harbour.
+            </p>
+            <div className="mt-8">
+              <button
+                type="button"
+                onClick={onOpenReserve}
+                className="btn-primary-bone cursor-pointer"
+              >
+                Reserve a Stay
+              </button>
             </div>
-            <p className="mt-4 max-w-[28ch] leading-relaxed text-[#B8B2A6]">
-              42 Mercer Avenue, Riverfront District. Direct bookings include
-              conservatory breakfast and thermal bath access.
-            </p>
           </div>
 
-          <div>
-            <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#C89D7C]">
-              Property
-            </p>
-            <ul className="mt-4 space-y-2.5 text-[#D8D2C7]">
-              <li>
-                <a
-                  href="#spaces"
-                  className="hover:text-[#C89D7C] transition-colors"
-                >
-                  Spaces
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#rooms"
-                  className="hover:text-[#C89D7C] transition-colors"
-                >
-                  Rooms &amp; Suites
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#amenities"
-                  className="hover:text-[#C89D7C] transition-colors"
-                >
-                  Amenities
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#sanctuary"
-                  className="hover:text-[#C89D7C] transition-colors"
-                >
-                  Thermal Sanctuary
-                </a>
-              </li>
-              <li>
-                <a
-                  href="#faq"
-                  className="hover:text-[#C89D7C] transition-colors"
-                >
-                  FAQ
-                </a>
-              </li>
-            </ul>
-          </div>
+          {/* 3 Clean Hairline Directory Columns */}
+          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-3 gap-10 text-[13px]">
+            <div>
+              <p className="text-[11px] uppercase tracking-[0.06em] text-[#6B6760]">
+                The Property
+              </p>
+              <ul className="mt-4 space-y-3 text-[#9E9A93]">
+                <li>
+                  <a
+                    href="#stays"
+                    className="transition-colors duration-300 hover:text-[#F2EFE9]"
+                  >
+                    Suites &amp; Pavilions
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#dining"
+                    className="transition-colors duration-300 hover:text-[#F2EFE9]"
+                  >
+                    Dining
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#spa"
+                    className="transition-colors duration-300 hover:text-[#F2EFE9]"
+                  >
+                    Stone Baths &amp; Spa
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="#experiences"
+                    className="transition-colors duration-300 hover:text-[#F2EFE9]"
+                  >
+                    Experiences
+                  </a>
+                </li>
+              </ul>
+            </div>
 
-          <div>
-            <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#C89D7C]">
-              Hours
-            </p>
-            <ul className="mt-4 space-y-2.5 text-[#D8D2C7]">
-              <li>Check-In: From 3:00 PM</li>
-              <li>Check-Out: Until 12:00 PM</li>
-              <li>Conservatory: 7:00 AM – 10:30 PM</li>
-              <li>Thermal Pool: 6:00 AM – 11:00 PM</li>
-            </ul>
-          </div>
+            <div>
+              <p className="text-[11px] uppercase tracking-[0.06em] text-[#6B6760]">
+                Stay Information
+              </p>
+              <ul className="mt-4 space-y-3 text-[#9E9A93] tabular-nums">
+                <li>Check-in: 2:00 PM</li>
+                <li>Check-out: 12:00 PM</li>
+                <li>Veranda Table: 7:00 AM – 11:00 PM</li>
+                <li>Stone Baths: 6:30 AM – 10:00 PM</li>
+              </ul>
+            </div>
 
-          <div className="col-span-2 sm:col-span-1">
-            <p className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#C89D7C]">
-              Direct Desk
-            </p>
-            <ul className="mt-4 space-y-2.5 text-[#D8D2C7]">
-              <li>
-                <button
-                  type="button"
-                  onClick={onCopyEmail}
-                  className="cursor-pointer hover:text-[#C89D7C] transition-colors text-left"
-                >
-                  concierge@aryanhotel.com
-                </button>
-              </li>
-              <li className="tabular-nums">+1 (212) 555-0194</li>
-              <li className="text-[#827A70]">24-hour arrival concierge</li>
-            </ul>
+            <div>
+              <p className="text-[11px] uppercase tracking-[0.06em] text-[#6B6760]">
+                Reservations Desk
+              </p>
+              <ul className="mt-4 space-y-3 text-[#9E9A93]">
+                <li>
+                  <button
+                    type="button"
+                    onClick={onCopyEmail}
+                    className="cursor-pointer text-left transition-colors duration-300 hover:text-[#F2EFE9]"
+                  >
+                    concierge@aryanhotel.in
+                  </button>
+                </li>
+                <li className="tabular-nums">+91 22 5550 0148</li>
+                <li className="text-[#6B6760]">
+                  Apollo Bunder, Colaba, Mumbai 400001
+                </li>
+              </ul>
+            </div>
           </div>
         </div>
 
-        {/* Bottom Legal & Designed by Voyager Colophon */}
-        <div className="mt-4 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-white/10 pt-6 text-[11px] text-[#B8B2A6]">
-          <p>&copy; 2026 Aryan Hotel. All rights reserved.</p>
+        <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[12px] text-[#6B6760]">
+          <p>&copy; 2026 Aryan Hotel, Mumbai. All rights reserved.</p>
 
-          <div className="flex items-center gap-2.5 text-[#D8D2C7]">
-            <span className="text-[10px] uppercase tracking-[0.16em]">
-              Designed by
+          <div className="flex items-center gap-3.5 text-[#F2EFE9]/85">
+            <span className="text-[12px] uppercase tracking-[0.1em]">
+              Designed by VOYAGER
             </span>
             <Image
               src="/brand/voyager-white.svg"
               alt="Voyager"
-              width={96}
-              height={30}
+              width={120}
+              height={36}
               unoptimized
-              className="h-5 w-auto opacity-95 hover:opacity-100 transition-opacity"
+              className="h-7 sm:h-8 w-auto opacity-95"
             />
           </div>
         </div>

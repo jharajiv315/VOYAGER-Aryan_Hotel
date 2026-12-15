@@ -1,280 +1,192 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
-import {
-  ArrowUpRight,
-  BedDouble,
-  ChevronLeft,
-  ChevronRight,
-  Coffee,
-  Eye,
-  Maximize2,
-  ShieldCheck,
-  Users,
-} from "lucide-react";
-import { ROOMS, type RoomCategory, type RoomType } from "@/data/hotel";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { SUITES, SuiteFilter, SuiteType, formatInr } from "@/data/hotel";
+import type { SearchQuery } from "./HeroSection";
+import { formatShortDate } from "./BookingDock";
+
+gsap.registerPlugin(ScrollTrigger);
 
 interface RoomsCollectionProps {
-  onBookRoom: (room: RoomType) => void;
-  onViewRoom: (room: RoomType) => void;
+  searchQuery: SearchQuery;
+  onBookRoom: (suite: SuiteType) => void;
+  onViewRoom: (suite: SuiteType) => void;
 }
 
-const TABS: { id: RoomCategory; label: string }[] = [
-  { id: "all", label: "All Stays" },
-  { id: "rooms", label: "Rooms" },
-  { id: "suites", label: "Suites" },
-  { id: "residence", label: "Residence" },
+const FILTERS: { id: SuiteFilter; label: string }[] = [
+  { id: "all", label: "All" },
+  { id: "sea-view", label: "Sea View" },
+  { id: "courtyard", label: "Courtyard" },
 ];
 
 export function RoomsCollection({
+  searchQuery,
   onBookRoom,
   onViewRoom,
 }: RoomsCollectionProps) {
-  const [category, setCategory] = useState<RoomCategory>("all");
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [filter, setFilter] = useState<SuiteFilter>("all");
+  const sectionRef = useRef<HTMLElement | null>(null);
 
-  const filteredRooms = useMemo(() => {
-    if (category === "all") return ROOMS;
-    return ROOMS.filter((room) => room.category === category);
-  }, [category]);
+  const filteredSuites = useMemo(() => {
+    if (filter === "all") return SUITES;
+    return SUITES.filter((s) => s.category === filter);
+  }, [filter]);
 
-  const safeIndex = activeIndex < filteredRooms.length ? activeIndex : 0;
-  const activeRoom = filteredRooms[safeIndex] ?? ROOMS[0];
-
-  const handleSelectTab = (nextCat: RoomCategory) => {
-    setCategory(nextCat);
-    setActiveIndex(0);
-  };
-
-  const cycleRoom = (dir: -1 | 1) => {
-    setActiveIndex(
-      (prev) => (prev + dir + filteredRooms.length) % filteredRooms.length
+  const nightCount = useMemo(() => {
+    const start = new Date(searchQuery.checkIn);
+    const end = new Date(searchQuery.checkOut);
+    const diff = Math.round(
+      (end.getTime() - start.getTime()) / (1000 * 60 * 60 * 24)
     );
-  };
+    return Number.isFinite(diff) && diff > 0 ? diff : 1;
+  }, [searchQuery.checkIn, searchQuery.checkOut]);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      const mm = gsap.matchMedia();
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.utils.toArray<HTMLElement>(".suite-row-reveal").forEach((row) => {
+          gsap.fromTo(
+            row,
+            { y: 14, opacity: 0.01 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.6,
+              ease: "power3.out",
+              clearProps: "opacity,transform",
+              scrollTrigger: {
+                trigger: row,
+                start: "top 88%",
+                once: true,
+              },
+            }
+          );
+        });
+      });
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, [filter]);
 
   return (
-    <section id="rooms" className="bg-[#182922] py-16 sm:py-28 text-[#FAF8F5]">
-      <div className="mx-auto max-w-[1360px] px-4 sm:px-8 lg:px-12">
-        {/* Header + Clean Architectural Category Tabs */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-white/12">
-          <div>
-            <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-[#C89D7C]">
-              64 Rooms &middot; Direct Best-Rate Guarantee
-            </p>
-            <h2 className="mt-2.5 font-editorial text-3xl sm:text-5xl font-normal tracking-[-0.02em] text-[#FAF8F5]">
-              Discover your{" "}
-              <span className="italic text-[#E5CEB9]">ideal room</span>.
-            </h2>
-          </div>
+    <section
+      ref={sectionRef}
+      id="stays"
+      className="bg-[#111111] py-12 sm:py-20 lg:py-28 border-t border-[#2E2C29]"
+    >
+      <div className="mx-auto max-w-[1360px] px-5 sm:px-10 lg:px-16">
+        {/* Page / Section Header */}
+        <h2 className="font-editorial text-[clamp(2.25rem,4vw,3.4rem)] font-normal leading-[1.08] tracking-[-0.02em] text-[#F2EFE9]">
+          Suites &amp; Pavilions
+        </h2>
+
+        {/* Inline Summary & Filter Bar */}
+        <div className="mt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-y border-[#2E2C29] py-4">
+          <p className="text-[13px] text-[#9E9A93] tabular-nums">
+            {formatShortDate(searchQuery.checkIn)} &ndash;{" "}
+            {formatShortDate(searchQuery.checkOut)} ({nightCount}{" "}
+            {nightCount === 1 ? "Night" : "Nights"}) &middot;{" "}
+            {searchQuery.guests}{" "}
+            {searchQuery.guests === 1 ? "Adult" : "Adults"}
+          </p>
 
           <div
-            className="flex items-center gap-5 overflow-x-auto no-scrollbar"
             role="tablist"
-            aria-label="Room categories"
+            aria-label="Filter suites by view"
+            className="flex items-center gap-7"
           >
-            {TABS.map((t) => {
-              const selected = category === t.id;
+            {FILTERS.map((tab) => {
+              const active = filter === tab.id;
               return (
                 <button
-                  key={t.id}
+                  key={tab.id}
                   type="button"
                   role="tab"
-                  aria-selected={selected}
-                  onClick={() => handleSelectTab(t.id)}
-                  className={`cursor-pointer whitespace-nowrap pb-1.5 text-xs font-medium uppercase tracking-[0.14em] transition-colors border-b ${
-                    selected
-                      ? "border-[#C89D7C] text-[#C89D7C]"
-                      : "border-transparent text-[#B8B2A6] hover:text-[#FAF8F5]"
+                  aria-selected={active}
+                  onClick={() => setFilter(tab.id)}
+                  className={`cursor-pointer pb-1.5 text-[13px] transition-colors duration-300 border-b ${
+                    active
+                      ? "border-[#F2EFE9] text-[#F2EFE9] font-medium"
+                      : "border-transparent text-[#9E9A93] hover:text-[#F2EFE9]"
                   }`}
                 >
-                  {t.label}
+                  {tab.label}
                 </button>
               );
             })}
           </div>
         </div>
 
-        {/* Unboxed Editorial Split Showcase */}
-        <div className="mt-10 sm:mt-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
-          {/* Left Specs & Direct Booking */}
-          <div className="order-2 lg:order-1 lg:col-span-5 flex flex-col justify-between">
-            <div>
-              <div className="flex items-center justify-between">
-                <span className="text-[11px] font-medium uppercase tracking-[0.14em] text-[#C89D7C]">
-                  {activeRoom.floors} &middot; {activeRoom.view}
-                </span>
-                {filteredRooms.length > 1 && (
-                  <div className="flex items-center gap-2">
-                    <button
-                      type="button"
-                      aria-label="Previous room"
-                      onClick={() => cycleRoom(-1)}
-                      className="cursor-pointer flex h-9 w-9 items-center justify-center rounded-full border border-white/20 text-[#FAF8F5] transition-colors hover:border-[#C89D7C] hover:text-[#C89D7C]"
-                    >
-                      <ChevronLeft className="h-4 w-4" />
-                    </button>
-                    <button
-                      type="button"
-                      aria-label="Next room"
-                      onClick={() => cycleRoom(1)}
-                      className="cursor-pointer flex h-9 w-9 items-center justify-center rounded-full border border-white/20 text-[#FAF8F5] transition-colors hover:border-[#C89D7C] hover:text-[#C89D7C]"
-                    >
-                      <ChevronRight className="h-4 w-4" />
-                    </button>
-                  </div>
-                )}
-              </div>
-
-              <div className="mt-6 flex items-baseline gap-2">
-                <span className="font-editorial text-4xl sm:text-5xl font-normal tracking-[-0.02em] text-[#FAF8F5] tabular-nums">
-                  ${activeRoom.pricePerNight}
-                </span>
-                <span className="text-xs font-medium uppercase tracking-[0.12em] text-[#B8B2A6]">
-                  / night
-                </span>
-              </div>
-
-              <h3 className="mt-2 font-editorial text-2xl sm:text-3xl font-normal text-[#E5CEB9]">
-                {activeRoom.name}
-              </h3>
-
-              <p className="mt-3 text-sm leading-relaxed text-[#D8D2C7]">
-                {activeRoom.description}
-              </p>
-
-              {/* Hairline Architectural Spec Grid */}
-              <div className="mt-7 grid grid-cols-2 gap-y-3.5 gap-x-4 border-y border-white/12 py-5 text-xs text-[#D8D2C7]">
-                <div className="flex items-center gap-2.5">
-                  <Maximize2
-                    className="h-3.5 w-3.5 text-[#C89D7C]"
-                    aria-hidden="true"
-                  />
-                  <span className="tabular-nums">{activeRoom.sizeSqm} m&sup2;</span>
-                </div>
-                <div className="flex items-center gap-2.5">
-                  <Eye className="h-3.5 w-3.5 text-[#C89D7C]" aria-hidden="true" />
-                  <span>{activeRoom.view}</span>
-                </div>
-                <div className="flex items-center gap-2.5">
-                  <BedDouble
-                    className="h-3.5 w-3.5 text-[#C89D7C]"
-                    aria-hidden="true"
-                  />
-                  <span>{activeRoom.bed}</span>
-                </div>
-                <div className="flex items-center gap-2.5">
-                  <ShieldCheck
-                    className="h-3.5 w-3.5 text-[#C89D7C]"
-                    aria-hidden="true"
-                  />
-                  <span>{activeRoom.smoking}</span>
-                </div>
-                <div className="flex items-center gap-2.5">
-                  <Users
-                    className="h-3.5 w-3.5 text-[#C89D7C]"
-                    aria-hidden="true"
-                  />
-                  <span className="tabular-nums">{activeRoom.occupancy}</span>
-                </div>
-                <div className="flex items-center gap-2.5">
-                  <Coffee
-                    className="h-3.5 w-3.5 text-[#C89D7C]"
-                    aria-hidden="true"
-                  />
-                  <span>{activeRoom.breakfast}</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="mt-8 flex flex-wrap items-center gap-4">
-              <button
-                type="button"
-                onClick={() => onBookRoom(activeRoom)}
-                className="cursor-pointer rounded-full bg-[#C89D7C] px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#182922] transition-colors duration-200 hover:bg-[#D8B394]"
-              >
-                Book Now
-              </button>
-              <button
-                type="button"
-                onClick={() => onViewRoom(activeRoom)}
-                className="cursor-pointer inline-flex items-center gap-1.5 border-b border-[#FAF8F5]/35 pb-1 text-xs font-medium uppercase tracking-[0.12em] text-[#FAF8F5] transition-colors duration-200 hover:border-[#C89D7C] hover:text-[#C89D7C]"
-              >
-                <span>Room Details</span>
-                <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
-              </button>
-            </div>
-          </div>
-
-          {/* Right Unboxed Architectural Photograph */}
-          <div className="order-1 lg:order-2 lg:col-span-7">
-            <div className="relative h-[280px] sm:h-[420px] lg:h-[490px] w-full overflow-hidden bg-[#13211B]">
-              {filteredRooms.map((room) => (
-                <div
-                  key={room.id}
-                  className={`absolute inset-0 transition-opacity duration-400 ${
-                    room.id === activeRoom.id
-                      ? "opacity-100 pointer-events-auto"
-                      : "opacity-0 pointer-events-none"
-                  }`}
-                >
+        {/* Full-Width Horizontal Suite Rows (NO Card Grid) */}
+        <div className="divide-y divide-[#2E2C29] border-b border-[#2E2C29]">
+          {filteredSuites.map((suite) => (
+            <article
+              key={suite.id}
+              className="suite-row-reveal group grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 py-8 sm:py-12 lg:py-14 items-center"
+            >
+              {/* Left 50% (6 cols): Borderless 16:10 Photography */}
+              <div className="lg:col-span-6">
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#181817]">
                   <Image
-                    src={room.image}
-                    alt={`${room.name} interior at Aryan Hotel`}
+                    src={suite.image}
+                    alt={suite.name}
                     fill
-                    sizes="(max-width: 1024px) 100vw, 58vw"
-                    className="object-cover"
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    className="suite-image-zoom object-cover"
                   />
                 </div>
-              ))}
-            </div>
-          </div>
-        </div>
+              </div>
 
-        {/* Editorial Hairline Room Index */}
-        <div className="mt-12 border-t border-white/12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-white/10">
-          {filteredRooms.map((room, idx) => {
-            const isActive = room.id === activeRoom.id;
-            return (
-              <button
-                key={room.id}
-                type="button"
-                onClick={() => setActiveIndex(idx)}
-                className={`group cursor-pointer flex items-center justify-between gap-3 py-4 px-2 sm:px-4 text-left transition-colors duration-200 border-b-2 ${
-                  isActive
-                    ? "border-[#C89D7C] text-[#FAF8F5]"
-                    : "border-transparent text-[#B8B2A6] hover:text-[#FAF8F5]"
-                }`}
-              >
-                <div className="min-w-0">
-                  <p className="text-[11px] font-medium text-[#B8B2A6] tabular-nums">
-                    0{idx + 1} &middot; {room.sizeSqm} m&sup2;
-                  </p>
-                  <p className="mt-0.5 truncate text-sm font-medium text-[#FAF8F5]">
-                    {room.name}
-                  </p>
-                </div>
+              {/* Right 50% (6 cols): Details, Tabular Pricing, Sharp Actions */}
+              <div className="lg:col-span-6 flex flex-col justify-center">
+                <h3 className="font-editorial text-[28px] sm:text-[34px] font-normal leading-[1.12] tracking-[-0.02em] text-[#F2EFE9]">
+                  {suite.name}
+                </h3>
 
-                <div className="flex items-center gap-1 shrink-0">
-                  <span
-                    className={`text-xs font-medium tabular-nums ${
-                      isActive ? "text-[#C89D7C]" : "text-[#B8B2A6]"
-                    }`}
-                  >
-                    ${room.pricePerNight}
+                <p className="mt-2.5 text-[12px] tracking-[0.04em] text-[#9E9A93] tabular-nums">
+                  {suite.specLine}
+                </p>
+
+                <p className="mt-5 max-w-[52ch] text-[15px] leading-[1.65] text-[#9E9A93]">
+                  {suite.description}
+                </p>
+
+                <div className="mt-7 flex items-baseline gap-2.5">
+                  <span className="text-[22px] sm:text-[24px] font-medium tracking-[-0.01em] text-[#F2EFE9] tabular-nums">
+                    {formatInr(suite.pricePerNightInr)} / night
                   </span>
-                  <ArrowUpRight
-                    className={`h-3.5 w-3.5 transition-opacity duration-200 ${
-                      isActive
-                        ? "text-[#C89D7C] opacity-100"
-                        : "text-[#B8B2A6] opacity-0 group-hover:opacity-100"
-                    }`}
-                    aria-hidden="true"
-                  />
+                  <span className="text-[12px] text-[#6B6760]">
+                    (excl. taxes)
+                  </span>
                 </div>
-              </button>
-            );
-          })}
+
+                <div className="mt-7 flex flex-wrap items-center gap-7">
+                  <button
+                    type="button"
+                    onClick={() => onBookRoom(suite)}
+                    className="btn-primary-bone cursor-pointer"
+                  >
+                    Select Suite
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => onViewRoom(suite)}
+                    className="link-arrow cursor-pointer"
+                  >
+                    <span>View Details</span>
+                    <span className="link-arrow-glyph" aria-hidden="true">
+                      &rarr;
+                    </span>
+                  </button>
+                </div>
+              </div>
+            </article>
+          ))}
         </div>
       </div>
     </section>

@@ -4,7 +4,7 @@ import React, { useCallback, useEffect, useRef, useState } from "react";
 import Lenis from "lenis";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ROOMS, RoomType } from "@/data/hotel";
+import { SUITES, SuiteType } from "@/data/hotel";
 import { Navbar } from "./Navbar";
 import { HeroSection, SearchQuery } from "./HeroSection";
 import { SpacesShowcase } from "./SpacesShowcase";
@@ -24,15 +24,14 @@ export function AryanHotelClient() {
     guests: 2,
   });
 
-  const [detailRoom, setDetailRoom] = useState<RoomType | null>(null);
+  const [detailRoom, setDetailRoom] = useState<SuiteType | null>(null);
   const [reserveOpen, setReserveOpen] = useState(false);
-  const [reserveRoom, setReserveRoom] = useState<RoomType>(ROOMS[0]);
+  const [reserveRoom, setReserveRoom] = useState<SuiteType>(SUITES[0]);
 
   const [toastMsg, setToastMsg] = useState<string | null>(null);
   const toastTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const lenisRef = useRef<Lenis | null>(null);
 
-  // Apple-smooth inertia scrolling synced with GSAP ScrollTrigger
   useEffect(() => {
     const prefersReduced = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
@@ -41,9 +40,9 @@ export function AryanHotelClient() {
     if (prefersReduced) return;
 
     const lenis = new Lenis({
-      lerp: 0.12,
+      lerp: 0.1,
       smoothWheel: true,
-      wheelMultiplier: 1,
+      wheelMultiplier: 0.95,
       anchors: true,
     });
     lenisRef.current = lenis;
@@ -58,7 +57,7 @@ export function AryanHotelClient() {
 
     const refreshTimer = setTimeout(() => {
       ScrollTrigger.refresh();
-    }, 300);
+    }, 250);
 
     return () => {
       clearTimeout(refreshTimer);
@@ -68,7 +67,6 @@ export function AryanHotelClient() {
     };
   }, []);
 
-  // Pause background smooth scroll when a modal is open
   useEffect(() => {
     const lenis = lenisRef.current;
     if (!lenis) return;
@@ -89,14 +87,14 @@ export function AryanHotelClient() {
 
   const handleCopyEmail = useCallback(async () => {
     try {
-      await navigator.clipboard.writeText("concierge@aryanhotel.com");
-      showToast("Concierge email copied");
+      await navigator.clipboard.writeText("concierge@aryanhotel.in");
+      showToast("Reservations email copied");
     } catch {
-      showToast("concierge@aryanhotel.com");
+      showToast("concierge@aryanhotel.in");
     }
   }, [showToast]);
 
-  const handleOpenReserveWithRoom = useCallback((room?: RoomType) => {
+  const handleOpenReserveWithRoom = useCallback((room?: SuiteType) => {
     if (room) {
       setReserveRoom(room);
     }
@@ -106,7 +104,6 @@ export function AryanHotelClient() {
   return (
     <>
       <Navbar
-        visible={true}
         onOpenReserve={() => handleOpenReserveWithRoom(reserveRoom)}
       />
 
@@ -120,8 +117,9 @@ export function AryanHotelClient() {
         <SpacesShowcase />
 
         <RoomsCollection
-          onBookRoom={(room) => handleOpenReserveWithRoom(room)}
-          onViewRoom={(room) => setDetailRoom(room)}
+          searchQuery={searchQuery}
+          onBookRoom={(suite) => handleOpenReserveWithRoom(suite)}
+          onViewRoom={(suite) => setDetailRoom(suite)}
         />
 
         <AmenitiesAndSanctuary />
@@ -139,8 +137,9 @@ export function AryanHotelClient() {
 
       <RoomDetailModal
         room={detailRoom}
+        searchQuery={searchQuery}
         onClose={() => setDetailRoom(null)}
-        onReserve={(room) => handleOpenReserveWithRoom(room)}
+        onReserve={(suite) => handleOpenReserveWithRoom(suite)}
       />
 
       <ReservationModal
