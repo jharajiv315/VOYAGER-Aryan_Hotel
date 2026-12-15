@@ -96,19 +96,25 @@ export function HeroSection({
           </div>
         </div>
 
-        {/* Soft bottom-left scrim purely for typography legibility */}
+        {/* Soft bottom-left scrim purely for crisp legibility */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-[#1A1918]/78 via-[#1A1918]/22 to-transparent"
+          className="absolute inset-0 bg-gradient-to-t from-[#1A1918]/72 via-[#1A1918]/18 to-transparent"
         />
 
+        {/* Subtle Top-Right Waterfront Coordinate Line on Desktop */}
+        <div className="hidden lg:flex relative z-10 mx-auto w-full max-w-[1360px] px-16 pt-8 justify-between items-center text-[11px] font-medium uppercase tracking-[0.18em] text-[#FAF8F4]/85">
+          <span>Apollo Bunder Waterfront</span>
+          <span>38 Private Pavilions &amp; Suites</span>
+        </div>
+
         {/* Editorial Headline */}
-        <div className="relative z-10 mx-auto w-full max-w-[1360px] px-5 sm:px-10 lg:px-16 pb-6 sm:pb-8 lg:pb-24">
-          <div ref={headlineRef} className="hero-copy-reveal max-w-2xl will-change-transform">
-            <h1 className="font-display-sans text-[clamp(2.1rem,4.6vw,4rem)] font-light leading-[1.08] tracking-[-0.03em] text-[#FAF8F4]">
-              Quiet evenings by the water.
+        <div className="relative z-10 mx-auto w-full max-w-[1360px] px-5 sm:px-10 lg:px-16 pb-6 sm:pb-8 lg:pb-24 mt-auto">
+          <div ref={headlineRef} className="hero-copy-reveal max-w-3xl will-change-transform">
+            <h1 className="font-display-sans text-[clamp(2.35rem,5.2vw,4.65rem)] font-light leading-[1.06] tracking-[-0.035em] text-[#FAF8F4]">
+              Quiet mornings by the water.
             </h1>
-            <p className="mt-2.5 text-[14px] sm:text-[15px] font-normal tracking-[0.02em] text-[#FAF8F4]/90">
+            <p className="mt-3 text-[14px] sm:text-[15px] font-normal tracking-[0.02em] text-[#FAF8F4]/90">
               Aryan Hotel &middot; Apollo Bunder, Mumbai
             </p>
           </div>

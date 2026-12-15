@@ -2,6 +2,7 @@
 
 import React, { useCallback, useEffect, useMemo, useState } from "react";
 import Image from "next/image";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { SUITES, SuiteType, formatInr } from "@/data/hotel";
 import type { SearchQuery } from "./HeroSection";
 import { formatShortDate } from "./BookingDock";
@@ -21,11 +22,13 @@ export function RoomDetailModal({
 }: RoomDetailModalProps) {
   const [closing, setClosing] = useState(false);
   const [renderedRoom, setRenderedRoom] = useState<SuiteType | null>(room);
+  const [galleryIdx, setGalleryIdx] = useState(0);
 
   useEffect(() => {
     if (room) {
       const raf = requestAnimationFrame(() => {
         setRenderedRoom(room);
+        setGalleryIdx(0);
         setClosing(false);
       });
       return () => cancelAnimationFrame(raf);
@@ -115,16 +118,63 @@ export function RoomDetailModal({
           / <span className="text-[#64605A]">{active.name}</span>
         </p>
 
-        {/* Wide Architectural Photograph */}
-        <div className="mt-6 relative aspect-[16/9] max-h-[540px] w-full overflow-hidden rounded-[4px] bg-[#ECE7DF]">
-          <Image
-            src={active.image}
-            alt={active.name}
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover"
-          />
+        {/* Multi-Angle Suite Photograph Switcher */}
+        <div className="mt-6">
+          <div className="relative aspect-[16/9] max-h-[540px] w-full overflow-hidden rounded-[4px] bg-[#ECE7DF]">
+            {active.gallery.map((photo, idx) => (
+              <div
+                key={photo.src + idx}
+                className={`absolute inset-0 transition-opacity duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                  idx === galleryIdx
+                    ? "opacity-100"
+                    : "opacity-0 pointer-events-none"
+                }`}
+              >
+                <Image
+                  src={photo.src}
+                  alt={photo.caption}
+                  fill
+                  priority={idx === 0}
+                  sizes="100vw"
+                  className="object-cover"
+                />
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-3 flex items-center justify-between text-[12px] text-[#64605A]">
+            <span>{active.gallery[galleryIdx]?.caption ?? active.name}</span>
+            {active.gallery.length > 1 && (
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  aria-label="Previous suite angle"
+                  onClick={() =>
+                    setGalleryIdx(
+                      (i) =>
+                        (i - 1 + active.gallery.length) % active.gallery.length
+                    )
+                  }
+                  className="cursor-pointer flex h-8 w-8 items-center justify-center rounded-[4px] border border-[#E4DFD6] bg-white text-[#1A1918] transition-colors hover:border-[#182922]"
+                >
+                  <ChevronLeft className="h-3.5 w-3.5" />
+                </button>
+                <span className="px-1.5 tabular-nums text-[#8F8A82]">
+                  {galleryIdx + 1} / {active.gallery.length}
+                </span>
+                <button
+                  type="button"
+                  aria-label="Next suite angle"
+                  onClick={() =>
+                    setGalleryIdx((i) => (i + 1) % active.gallery.length)
+                  }
+                  className="cursor-pointer flex h-8 w-8 items-center justify-center rounded-[4px] border border-[#E4DFD6] bg-white text-[#1A1918] transition-colors hover:border-[#182922]"
+                >
+                  <ChevronRight className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            )}
+          </div>
         </div>
 
         {/* Two-Column Content Layout (62% Left / 38% Right) */}

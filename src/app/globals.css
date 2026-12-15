@@ -147,7 +147,7 @@ body {
   right: 0;
   bottom: -4px;
   height: 1px;
-  background-color: #182922;
+  background-color: var(--accent-bronze);
   transform: scaleX(0);
   transform-origin: left center;
   transition: transform 250ms var(--ease-architectural);
