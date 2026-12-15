@@ -174,15 +174,15 @@ export function BookingDock({
 
   return (
     <div ref={containerRef} className="relative">
-      {/* Inline Architectural Availability Bar */}
-      <div className="border border-[#2E2C29] bg-[#181817]">
+      {/* Warm White Architectural Availability Bar */}
+      <div className="rounded-[6px] border border-[#E4DFD6] bg-white shadow-[0_10px_30px_rgba(26,25,24,0.05)]">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12">
           {/* Destination */}
-          <div className="lg:col-span-3 px-4 sm:px-5 py-3.5 flex flex-col justify-center border-b sm:border-r border-[#2E2C29] lg:border-b-0">
-            <span className="text-[11px] tracking-[0.04em] text-[#9E9A93]">
+          <div className="lg:col-span-3 px-4 sm:px-5 py-3.5 flex flex-col justify-center border-b sm:border-r border-[#E4DFD6] lg:border-b-0">
+            <span className="text-[11px] uppercase tracking-[0.06em] text-[#8F8A82]">
               Destination
             </span>
-            <span className="mt-0.5 text-[14px] font-normal text-[#F2EFE9]">
+            <span className="mt-0.5 text-[14px] font-medium text-[#1A1918]">
               Mumbai, Maharashtra
             </span>
           </div>
@@ -195,16 +195,16 @@ export function BookingDock({
                 ? closePopover()
                 : openPopover("checkIn")
             }
-            className={`cursor-pointer lg:col-span-2 px-4 sm:px-5 py-3.5 text-left transition-colors duration-300 border-b lg:border-b-0 lg:border-r border-[#2E2C29] ${
+            className={`cursor-pointer lg:col-span-2 px-4 sm:px-5 py-3.5 text-left transition-colors duration-200 border-b lg:border-b-0 lg:border-r border-[#E4DFD6] ${
               activePopover === "checkIn"
-                ? "bg-[#1F1E1C]"
-                : "hover:bg-[#1F1E1C]"
+                ? "bg-[#F2EFE9]"
+                : "hover:bg-[#F9F7F3]"
             }`}
           >
-            <span className="block text-[11px] tracking-[0.04em] text-[#9E9A93]">
+            <span className="block text-[11px] uppercase tracking-[0.06em] text-[#8F8A82]">
               Check-in
             </span>
-            <span className="mt-0.5 block text-[14px] font-normal text-[#F2EFE9] tabular-nums whitespace-nowrap">
+            <span className="mt-0.5 block text-[14px] font-medium text-[#1A1918] tabular-nums whitespace-nowrap">
               {formatShortDate(searchQuery.checkIn)}
             </span>
           </button>
@@ -217,16 +217,16 @@ export function BookingDock({
                 ? closePopover()
                 : openPopover("checkOut")
             }
-            className={`cursor-pointer lg:col-span-2 px-4 sm:px-5 py-3.5 text-left transition-colors duration-300 border-b sm:border-r lg:border-b-0 border-[#2E2C29] ${
+            className={`cursor-pointer lg:col-span-2 px-4 sm:px-5 py-3.5 text-left transition-colors duration-200 border-b sm:border-r lg:border-b-0 border-[#E4DFD6] ${
               activePopover === "checkOut"
-                ? "bg-[#1F1E1C]"
-                : "hover:bg-[#1F1E1C]"
+                ? "bg-[#F2EFE9]"
+                : "hover:bg-[#F9F7F3]"
             }`}
           >
-            <span className="block text-[11px] tracking-[0.04em] text-[#9E9A93]">
+            <span className="block text-[11px] uppercase tracking-[0.06em] text-[#8F8A82]">
               Check-out
             </span>
-            <span className="mt-0.5 block text-[14px] font-normal text-[#F2EFE9] tabular-nums whitespace-nowrap">
+            <span className="mt-0.5 block text-[14px] font-medium text-[#1A1918] tabular-nums whitespace-nowrap">
               {formatShortDate(searchQuery.checkOut)}
             </span>
           </button>
@@ -239,27 +239,27 @@ export function BookingDock({
                 ? closePopover()
                 : openPopover("guests")
             }
-            className={`cursor-pointer lg:col-span-2 px-4 sm:px-5 py-3.5 text-left transition-colors duration-300 border-b lg:border-b-0 lg:border-r border-[#2E2C29] ${
+            className={`cursor-pointer lg:col-span-2 px-4 sm:px-5 py-3.5 text-left transition-colors duration-200 border-b lg:border-b-0 lg:border-r border-[#E4DFD6] ${
               activePopover === "guests"
-                ? "bg-[#1F1E1C]"
-                : "hover:bg-[#1F1E1C]"
+                ? "bg-[#F2EFE9]"
+                : "hover:bg-[#F9F7F3]"
             }`}
           >
-            <span className="block text-[11px] tracking-[0.04em] text-[#9E9A93]">
+            <span className="block text-[11px] uppercase tracking-[0.06em] text-[#8F8A82]">
               Guests
             </span>
-            <span className="mt-0.5 block text-[14px] font-normal text-[#F2EFE9] tabular-nums whitespace-nowrap">
+            <span className="mt-0.5 block text-[14px] font-medium text-[#1A1918] tabular-nums whitespace-nowrap">
               {searchQuery.guests}{" "}
               {searchQuery.guests === 1 ? "Adult" : "Adults"}
             </span>
           </button>
 
-          {/* Primary Bone-White Availability CTA */}
-          <div className="sm:col-span-2 lg:col-span-3 p-2 flex items-center bg-[#181817]">
+          {/* Primary Charcoal Availability CTA */}
+          <div className="sm:col-span-2 lg:col-span-3 p-2 flex items-center">
             <button
               type="button"
               onClick={handleCheckAvailability}
-              className="btn-primary-bone cursor-pointer w-full h-full whitespace-nowrap px-5 py-3.5"
+              className="btn-primary-dark cursor-pointer w-full h-full whitespace-nowrap px-5 py-3.5"
             >
               Check Availability
             </button>
@@ -267,7 +267,7 @@ export function BookingDock({
         </div>
       </div>
 
-      {/* Flat Architectural Date Picker Popover */}
+      {/* Warm White Date Picker Popover */}
       {(activePopover === "checkIn" ||
         activePopover === "checkOut" ||
         (closing && activePopover !== "guests")) && (
@@ -275,19 +275,19 @@ export function BookingDock({
           role="dialog"
           aria-label="Select stay dates"
           data-lenis-prevent
-          className={`flat-dropdown absolute left-0 right-0 sm:right-auto sm:left-1/4 top-[calc(100%+8px)] z-40 w-full sm:w-[360px] border border-[#2E2C29] bg-[#181817] p-5 ${
+          className={`flat-dropdown absolute left-0 right-0 sm:right-auto sm:left-1/4 top-[calc(100%+8px)] z-40 w-full sm:w-[360px] rounded-[6px] border border-[#E4DFD6] bg-white p-5 ${
             dropdownOpen ? "is-open" : ""
           } ${closing ? "is-closing" : ""}`}
         >
-          <div className="flex items-center justify-between pb-4 border-b border-[#2E2C29]">
+          <div className="flex items-center justify-between pb-4 border-b border-[#E4DFD6]">
             <div className="flex items-center gap-4 text-[12px]">
               <button
                 type="button"
                 onClick={() => setActivePopover("checkIn")}
                 className={`cursor-pointer pb-1 border-b transition-colors ${
                   activePopover === "checkIn"
-                    ? "border-[#F2EFE9] text-[#F2EFE9]"
-                    : "border-transparent text-[#9E9A93]"
+                    ? "border-[#1A1918] text-[#1A1918] font-medium"
+                    : "border-transparent text-[#64605A]"
                 }`}
               >
                 Check-in
@@ -297,8 +297,8 @@ export function BookingDock({
                 onClick={() => setActivePopover("checkOut")}
                 className={`cursor-pointer pb-1 border-b transition-colors ${
                   activePopover === "checkOut"
-                    ? "border-[#F2EFE9] text-[#F2EFE9]"
-                    : "border-transparent text-[#9E9A93]"
+                    ? "border-[#1A1918] text-[#1A1918] font-medium"
+                    : "border-transparent text-[#64605A]"
                 }`}
               >
                 Check-out
@@ -310,7 +310,7 @@ export function BookingDock({
                 type="button"
                 aria-label="Previous month"
                 onClick={() => shiftMonth(-1)}
-                className="cursor-pointer flex h-7 w-7 items-center justify-center border border-[#2E2C29] text-[#9E9A93] hover:border-[#4A4640] hover:text-[#F2EFE9]"
+                className="cursor-pointer flex h-7 w-7 items-center justify-center rounded-[4px] border border-[#E4DFD6] text-[#64605A] hover:border-[#1A1918] hover:text-[#1A1918] transition-colors"
               >
                 <ChevronLeft className="h-3.5 w-3.5" />
               </button>
@@ -318,18 +318,18 @@ export function BookingDock({
                 type="button"
                 aria-label="Next month"
                 onClick={() => shiftMonth(1)}
-                className="cursor-pointer flex h-7 w-7 items-center justify-center border border-[#2E2C29] text-[#9E9A93] hover:border-[#4A4640] hover:text-[#F2EFE9]"
+                className="cursor-pointer flex h-7 w-7 items-center justify-center rounded-[4px] border border-[#E4DFD6] text-[#64605A] hover:border-[#1A1918] hover:text-[#1A1918] transition-colors"
               >
                 <ChevronRight className="h-3.5 w-3.5" />
               </button>
             </div>
           </div>
 
-          <p className="mt-4 mb-3 text-center text-[13px] font-medium text-[#F2EFE9]">
+          <p className="mt-4 mb-3 text-center text-[13px] font-medium text-[#1A1918]">
             {monthLabel}
           </p>
 
-          <div className="grid grid-cols-7 text-center text-[11px] text-[#6B6760] mb-1.5">
+          <div className="grid grid-cols-7 text-center text-[11px] text-[#8F8A82] mb-1.5">
             {WEEKDAYS.map((d) => (
               <span key={d} className="py-1">
                 {d}
@@ -353,14 +353,14 @@ export function BookingDock({
                   type="button"
                   disabled={disabled}
                   onClick={() => handleSelectDay(day)}
-                  className={`mx-auto flex h-9 w-9 items-center justify-center transition-colors ${
+                  className={`mx-auto flex h-9 w-9 items-center justify-center rounded-[4px] transition-colors ${
                     disabled
-                      ? "text-[#6B6760]/40 cursor-not-allowed"
+                      ? "text-[#8F8A82]/40 cursor-not-allowed"
                       : isStart || isEnd
-                      ? "cursor-pointer bg-[#F2EFE9] text-[#111111] font-medium"
+                      ? "cursor-pointer bg-[#182922] text-[#F9F7F3] font-medium"
                       : inRange
-                      ? "cursor-pointer bg-[#1F1E1C] text-[#F2EFE9]"
-                      : "cursor-pointer text-[#F2EFE9] hover:bg-[#1F1E1C]"
+                      ? "cursor-pointer bg-[#F2EFE9] text-[#182922]"
+                      : "cursor-pointer text-[#1A1918] hover:bg-[#F2EFE9]"
                   }`}
                 >
                   {day}
@@ -371,19 +371,19 @@ export function BookingDock({
         </div>
       )}
 
-      {/* Flat Architectural Guests Stepper Popover */}
+      {/* Warm White Guests Stepper Popover */}
       {activePopover === "guests" && (
         <div
           role="dialog"
           aria-label="Select number of guests"
-          className={`flat-dropdown absolute right-0 top-[calc(100%+8px)] z-40 w-[260px] border border-[#2E2C29] bg-[#181817] p-5 ${
+          className={`flat-dropdown absolute right-0 top-[calc(100%+8px)] z-40 w-[260px] rounded-[6px] border border-[#E4DFD6] bg-white p-5 ${
             dropdownOpen ? "is-open" : ""
           }`}
         >
           <div className="flex items-center justify-between">
             <div>
-              <p className="text-[13px] font-medium text-[#F2EFE9]">Adults</p>
-              <p className="text-[11px] text-[#9E9A93]">Up to 4 per pavilion</p>
+              <p className="text-[13px] font-medium text-[#1A1918]">Adults</p>
+              <p className="text-[11px] text-[#64605A]">Up to 4 per pavilion</p>
             </div>
             <div className="flex items-center gap-2">
               <button
@@ -396,11 +396,11 @@ export function BookingDock({
                     guests: Math.max(1, searchQuery.guests - 1),
                   })
                 }
-                className="cursor-pointer disabled:opacity-40 flex h-8 w-8 items-center justify-center border border-[#2E2C29] text-[#F2EFE9] hover:border-[#4A4640]"
+                className="cursor-pointer disabled:opacity-40 flex h-8 w-8 items-center justify-center rounded-[4px] border border-[#E4DFD6] text-[#1A1918] hover:border-[#1A1918] transition-colors"
               >
                 &minus;
               </button>
-              <span className="w-6 text-center text-[13px] text-[#F2EFE9] tabular-nums">
+              <span className="w-6 text-center text-[13px] font-medium text-[#1A1918] tabular-nums">
                 {searchQuery.guests}
               </span>
               <button
@@ -413,7 +413,7 @@ export function BookingDock({
                     guests: Math.min(4, searchQuery.guests + 1),
                   })
                 }
-                className="cursor-pointer disabled:opacity-40 flex h-8 w-8 items-center justify-center border border-[#2E2C29] text-[#F2EFE9] hover:border-[#4A4640]"
+                className="cursor-pointer disabled:opacity-40 flex h-8 w-8 items-center justify-center rounded-[4px] border border-[#E4DFD6] text-[#1A1918] hover:border-[#1A1918] transition-colors"
               >
                 +
               </button>

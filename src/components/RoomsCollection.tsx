@@ -51,20 +51,39 @@ export function RoomsCollection({
         gsap.utils.toArray<HTMLElement>(".suite-row-reveal").forEach((row) => {
           gsap.fromTo(
             row,
-            { y: 14, opacity: 0.01 },
+            { y: 12, opacity: 0 },
             {
               y: 0,
               opacity: 1,
-              duration: 0.6,
+              duration: 0.5,
               ease: "power3.out",
               clearProps: "opacity,transform",
               scrollTrigger: {
                 trigger: row,
-                start: "top 88%",
+                start: "top 90%",
                 once: true,
               },
             }
           );
+
+          const depthEl = row.querySelector<HTMLElement>(".suite-photo-depth");
+          if (depthEl) {
+            gsap.fromTo(
+              depthEl,
+              { yPercent: -2.5, scale: 1.03 },
+              {
+                yPercent: 2.5,
+                scale: 1.03,
+                ease: "none",
+                scrollTrigger: {
+                  trigger: row,
+                  start: "top bottom",
+                  end: "bottom top",
+                  scrub: true,
+                },
+              }
+            );
+          }
         });
       });
     }, sectionRef);
@@ -76,17 +95,19 @@ export function RoomsCollection({
     <section
       ref={sectionRef}
       id="stays"
-      className="bg-[#111111] py-12 sm:py-20 lg:py-28 border-t border-[#2E2C29]"
+      className="bg-white py-14 sm:py-22 lg:py-28 border-t border-[#E4DFD6]"
     >
       <div className="mx-auto max-w-[1360px] px-5 sm:px-10 lg:px-16">
-        {/* Page / Section Header */}
-        <h2 className="font-editorial text-[clamp(2.25rem,4vw,3.4rem)] font-normal leading-[1.08] tracking-[-0.02em] text-[#F2EFE9]">
+        <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-[#8E714F]">
+          Accommodations
+        </p>
+        <h2 className="mt-2.5 font-display-sans text-[clamp(2rem,3.6vw,3rem)] font-light leading-[1.1] tracking-[-0.025em] text-[#1A1918]">
           Suites &amp; Pavilions
         </h2>
 
         {/* Inline Summary & Filter Bar */}
-        <div className="mt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-y border-[#2E2C29] py-4">
-          <p className="text-[13px] text-[#9E9A93] tabular-nums">
+        <div className="mt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-y border-[#E4DFD6] py-4">
+          <p className="text-[13px] text-[#64605A] tabular-nums">
             {formatShortDate(searchQuery.checkIn)} &ndash;{" "}
             {formatShortDate(searchQuery.checkOut)} ({nightCount}{" "}
             {nightCount === 1 ? "Night" : "Nights"}) &middot;{" "}
@@ -108,10 +129,10 @@ export function RoomsCollection({
                   role="tab"
                   aria-selected={active}
                   onClick={() => setFilter(tab.id)}
-                  className={`cursor-pointer pb-1.5 text-[13px] transition-colors duration-300 border-b ${
+                  className={`cursor-pointer pb-1.5 text-[13px] transition-all duration-200 border-b ${
                     active
-                      ? "border-[#F2EFE9] text-[#F2EFE9] font-medium"
-                      : "border-transparent text-[#9E9A93] hover:text-[#F2EFE9]"
+                      ? "border-[#182922] text-[#182922] font-medium"
+                      : "border-transparent text-[#64605A] hover:text-[#1A1918]"
                   }`}
                 >
                   {tab.label}
@@ -121,54 +142,63 @@ export function RoomsCollection({
           </div>
         </div>
 
-        {/* Full-Width Horizontal Suite Rows (NO Card Grid) */}
-        <div className="divide-y divide-[#2E2C29] border-b border-[#2E2C29]">
+        {/* Full-Width Horizontal Suite Rows */}
+        <div className="divide-y divide-[#E4DFD6] border-b border-[#E4DFD6]">
           {filteredSuites.map((suite) => (
             <article
               key={suite.id}
-              className="suite-row-reveal group grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 py-8 sm:py-12 lg:py-14 items-center"
+              className="suite-row-reveal group grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-12 py-9 sm:py-12 lg:py-14 items-center"
             >
-              {/* Left 50% (6 cols): Borderless 16:10 Photography */}
+              {/* Left 50% (6 cols): 16:10 Photography */}
               <div className="lg:col-span-6">
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#181817]">
-                  <Image
-                    src={suite.image}
-                    alt={suite.name}
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 50vw"
-                    className="suite-image-zoom object-cover"
-                  />
+                <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[4px] bg-[#ECE7DF]">
+                  <div className="suite-photo-depth absolute inset-0 will-change-transform">
+                    <Image
+                      src={suite.image}
+                      alt={suite.name}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 50vw"
+                      className="suite-image-zoom object-cover"
+                    />
+                  </div>
                 </div>
               </div>
 
-              {/* Right 50% (6 cols): Details, Tabular Pricing, Sharp Actions */}
+              {/* Right 50% (6 cols): Details, Tabular Pricing, Crisp Actions */}
               <div className="lg:col-span-6 flex flex-col justify-center">
-                <h3 className="font-editorial text-[28px] sm:text-[34px] font-normal leading-[1.12] tracking-[-0.02em] text-[#F2EFE9]">
+                <h3 className="font-display-sans text-[24px] sm:text-[28px] font-normal leading-[1.16] tracking-[-0.02em] text-[#1A1918]">
                   {suite.name}
                 </h3>
 
-                <p className="mt-2.5 text-[12px] tracking-[0.04em] text-[#9E9A93] tabular-nums">
+                <p className="mt-2 text-[12px] tracking-[0.03em] text-[#8E714F] tabular-nums">
                   {suite.specLine}
                 </p>
 
-                <p className="mt-5 max-w-[52ch] text-[15px] leading-[1.65] text-[#9E9A93]">
+                <p className="mt-4 max-w-[52ch] text-[15px] leading-[1.65] text-[#64605A]">
                   {suite.description}
                 </p>
 
-                <div className="mt-7 flex items-baseline gap-2.5">
-                  <span className="text-[22px] sm:text-[24px] font-medium tracking-[-0.01em] text-[#F2EFE9] tabular-nums">
-                    {formatInr(suite.pricePerNightInr)} / night
-                  </span>
-                  <span className="text-[12px] text-[#6B6760]">
-                    (excl. taxes)
-                  </span>
+                <div className="mt-6">
+                  <div className="flex items-baseline gap-2">
+                    <span className="text-[20px] sm:text-[22px] font-medium tracking-[-0.015em] text-[#1A1918] tabular-nums">
+                      {formatInr(suite.pricePerNightInr)} / night
+                    </span>
+                    <span className="text-[12px] text-[#8F8A82]">
+                      (excl. taxes)
+                    </span>
+                  </div>
+                  <p className="mt-1 text-[13px] text-[#64605A] tabular-nums">
+                    {formatInr(suite.pricePerNightInr * nightCount)} total for{" "}
+                    {nightCount} {nightCount === 1 ? "night" : "nights"} &middot;
+                    excl. GST
+                  </p>
                 </div>
 
-                <div className="mt-7 flex flex-wrap items-center gap-7">
+                <div className="mt-6 flex flex-wrap items-center gap-7">
                   <button
                     type="button"
                     onClick={() => onBookRoom(suite)}
-                    className="btn-primary-bone cursor-pointer"
+                    className="btn-primary-dark cursor-pointer"
                   >
                     Select Suite
                   </button>

@@ -1,23 +1,25 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-serif: var(--font-serif);
+  --font-display: var(--font-display);
   --font-sans: var(--font-sans);
 }
 
 :root {
-  /* ── Aryan Hotel Architectural Obsidian & Warm Bone Palette ─────── */
-  --bg-canvas: #111111;
-  --bg-surface: #181817;
-  --bg-surface-hover: #1f1e1c;
+  /* ── Aryan Hotel Warm White Luxury Palette ──────────────────────── */
+  --bg-canvas: #f9f7f3;
+  --bg-surface: #ffffff;
+  --bg-surface-alt: #f2efe9;
+  --bg-surface-hover: #ede9e0;
 
-  --text-primary: #f2efe9;
-  --text-secondary: #9e9a93;
-  --text-muted: #6b6760;
+  --text-primary: #1a1918;
+  --text-secondary: #64605a;
+  --text-muted: #8f8a82;
 
-  --border-hairline: #2e2c29;
-  --border-strong: #4a4640;
-  --cta-text-dark: #111111;
+  --accent-bronze: #8e714f;
+  --border-hairline: #e4dfd6;
+  --border-strong: #c7c0b4;
+  --cta-text-light: #f9f7f3;
 
   --ease-architectural: cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -25,7 +27,7 @@
 html {
   background-color: var(--bg-canvas);
   color: var(--text-primary);
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 body {
@@ -36,83 +38,76 @@ body {
   overflow-x: clip;
 }
 
-.font-editorial {
-  font-family: var(--font-serif), Georgia, serif;
+.font-display-sans {
+  font-family: var(--font-display), var(--font-sans), -apple-system,
+    BlinkMacSystemFont, sans-serif;
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-/* Zero-box-shadow architectural guarantee */
-* {
-  box-shadow: none !important;
-}
-
-/* ── Primary & Secondary Architectural Apple-Smooth Controls ──────── */
-.btn-primary-bone {
-  background-color: var(--text-primary);
-  color: var(--cta-text-dark);
-  border: 1px solid rgba(255, 255, 255, 0.32);
+/* ── Primary & Secondary Refined Controls ───────────────────────── */
+.btn-primary-dark {
+  background-color: #182922;
+  color: var(--cta-text-light);
+  border: 1px solid #182922;
   border-radius: 6px;
-  padding: 13px 28px;
+  padding: 13px 26px;
   font-size: 13px;
   font-weight: 500;
   letter-spacing: 0.015em;
   will-change: transform;
   transition:
-    background-color 280ms var(--ease-architectural),
-    border-color 280ms var(--ease-architectural),
-    color 280ms var(--ease-architectural),
-    transform 240ms var(--ease-architectural),
-    opacity 240ms var(--ease-architectural);
+    background-color 220ms var(--ease-architectural),
+    border-color 220ms var(--ease-architectural),
+    transform 220ms var(--ease-architectural);
 }
 
-.btn-primary-bone:hover {
-  background-color: #ffffff;
-  border-color: #ffffff;
-  transform: translateY(-1.5px);
+.btn-primary-dark:hover {
+  background-color: #233b31;
+  border-color: #233b31;
+  transform: translateY(-1px);
 }
 
-.btn-primary-bone:active {
-  background-color: #e2ddd3;
-  border-color: #e2ddd3;
-  transform: translateY(0) scale(0.98);
+.btn-primary-dark:active {
+  background-color: #111e19;
+  transform: translateY(0) scale(0.985);
 }
 
-.btn-primary-bone:focus-visible {
-  outline: 1px solid var(--text-primary);
+.btn-primary-dark:focus-visible {
+  outline: 1.5px solid #182922;
   outline-offset: 3px;
 }
 
 .btn-secondary-hairline {
-  background-color: rgba(242, 239, 233, 0.03);
+  background-color: transparent;
   color: var(--text-primary);
   border: 1px solid var(--border-strong);
   border-radius: 6px;
-  padding: 13px 28px;
+  padding: 13px 26px;
   font-size: 13px;
   font-weight: 500;
   letter-spacing: 0.015em;
   will-change: transform;
   transition:
-    border-color 280ms var(--ease-architectural),
-    background-color 280ms var(--ease-architectural),
-    transform 240ms var(--ease-architectural);
+    border-color 220ms var(--ease-architectural),
+    background-color 220ms var(--ease-architectural),
+    transform 220ms var(--ease-architectural);
 }
 
 .btn-secondary-hairline:hover {
   border-color: var(--text-primary);
-  background-color: rgba(242, 239, 233, 0.08);
+  background-color: var(--bg-surface-alt);
   transform: translateY(-1px);
 }
 
 .btn-secondary-hairline:active {
-  transform: translateY(0) scale(0.98);
+  transform: translateY(0) scale(0.985);
 }
 
 .btn-secondary-hairline:focus-visible {
-  outline: 1px solid var(--text-primary);
+  outline: 1.5px solid var(--text-primary);
   outline-offset: 3px;
 }
 
@@ -124,16 +119,42 @@ body {
   font-size: 13px;
   font-weight: 500;
   color: var(--text-primary);
-  transition: color 300ms var(--ease-architectural);
+  transition: color 220ms var(--ease-architectural);
 }
 
 .link-arrow .link-arrow-glyph {
   display: inline-block;
-  transition: transform 350ms var(--ease-architectural);
+  transition: transform 280ms var(--ease-architectural);
+}
+
+.link-arrow:hover {
+  color: var(--accent-bronze);
 }
 
 .link-arrow:hover .link-arrow-glyph {
   transform: translateX(4px);
+}
+
+/* ── Nav Link Subtle Underline ──────────────────────────────────── */
+.nav-item-link {
+  position: relative;
+}
+
+.nav-item-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 1px;
+  background-color: #182922;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 250ms var(--ease-architectural);
+}
+
+.nav-item-link:hover::after {
+  transform: scaleX(1);
 }
 
 /* ── Flat Underline Inputs ──────────────────────────────────────── */
@@ -141,12 +162,12 @@ body {
   width: 100%;
   background: transparent;
   border: none;
-  border-bottom: 1px solid var(--border-hairline);
+  border-bottom: 1px solid var(--border-strong);
   border-radius: 0;
-  padding: 12px 0;
+  padding: 11px 0;
   font-size: 15px;
   color: var(--text-primary);
-  transition: border-color 300ms var(--ease-architectural);
+  transition: border-color 220ms var(--ease-architectural);
 }
 
 .input-underline::placeholder {
@@ -158,14 +179,45 @@ body {
   border-bottom-color: var(--text-primary);
 }
 
-/* ── Full-Viewport Architectural Overlay Transition ─────────────── */
+/* ── Hero Calm Entrance Animation ───────────────────────────────── */
+@keyframes heroMediaFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(1.02);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes heroCopyFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-media-reveal {
+  animation: heroMediaFadeIn 700ms var(--ease-architectural) both;
+}
+
+.hero-copy-reveal {
+  animation: heroCopyFadeUp 600ms var(--ease-architectural) 100ms both;
+}
+
+/* ── Full-Viewport Warm White Overlay Transition ────────────────── */
 .overlay-screen {
   opacity: 0;
-  transform: translateY(10px);
+  transform: translateY(8px);
   pointer-events: none;
   transition:
-    opacity 350ms var(--ease-architectural),
-    transform 350ms var(--ease-architectural);
+    opacity 280ms var(--ease-architectural),
+    transform 280ms var(--ease-architectural);
 }
 
 .overlay-screen.is-open {
@@ -176,7 +228,7 @@ body {
 
 .overlay-screen.is-closing {
   opacity: 0;
-  transform: translateY(8px);
+  transform: translateY(6px);
   pointer-events: none;
 }
 
@@ -185,9 +237,10 @@ body {
   opacity: 0;
   transform: translateY(-4px);
   pointer-events: none;
+  box-shadow: 0 12px 32px rgba(26, 25, 24, 0.08);
   transition:
-    opacity 260ms var(--ease-architectural),
-    transform 260ms var(--ease-architectural);
+    opacity 220ms var(--ease-architectural),
+    transform 220ms var(--ease-architectural);
 }
 
 .flat-dropdown.is-open {
@@ -202,9 +255,9 @@ body {
   pointer-events: none;
 }
 
-/* ── Suite Image Imperceptible Zoom ─────────────────────────────── */
+/* ── Suite Image Gentle Zoom ────────────────────────────────────── */
 .suite-image-zoom {
-  transition: transform 700ms var(--ease-architectural);
+  transition: transform 650ms var(--ease-architectural);
 }
 
 .group:hover .suite-image-zoom {
@@ -217,8 +270,8 @@ body {
   grid-template-rows: 0fr;
   opacity: 0;
   transition:
-    grid-template-rows 360ms var(--ease-architectural),
-    opacity 280ms var(--ease-architectural);
+    grid-template-rows 300ms var(--ease-architectural),
+    opacity 240ms var(--ease-architectural);
 }
 
 .acc-row[data-open="true"] .acc-body {
@@ -239,20 +292,23 @@ body {
   display: none;
 }
 
-/* Date input dark indicator cleanup */
 input[type="date"]::-webkit-calendar-picker-indicator {
-  filter: invert(0.85);
   cursor: pointer;
+  opacity: 0.65;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .btn-primary-bone,
+  .btn-primary-dark,
   .btn-secondary-hairline,
   .link-arrow .link-arrow-glyph,
+  .nav-item-link::after,
+  .hero-media-reveal,
+  .hero-copy-reveal,
   .overlay-screen,
   .flat-dropdown,
   .suite-image-zoom,
   .acc-body {
+    animation: none !important;
     transition: none !important;
   }
 }

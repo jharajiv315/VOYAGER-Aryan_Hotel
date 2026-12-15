@@ -34,7 +34,7 @@ export function RoomDetailModal({
       const t = setTimeout(() => {
         setClosing(false);
         setRenderedRoom(null);
-      }, 350);
+      }, 280);
       return () => {
         cancelAnimationFrame(raf);
         clearTimeout(t);
@@ -82,20 +82,20 @@ export function RoomDetailModal({
       aria-modal="true"
       aria-label={active.name}
       data-lenis-prevent
-      className={`overlay-screen fixed inset-0 z-50 overflow-y-auto bg-[#111111] text-[#F2EFE9] ${
+      className={`overlay-screen fixed inset-0 z-50 overflow-y-auto bg-[#F9F7F3] text-[#1A1918] ${
         isOpen ? "is-open" : ""
       } ${closing ? "is-closing" : ""}`}
     >
       {/* Persistent Overlay Top Header */}
-      <header className="sticky top-0 z-20 h-[72px] border-b border-[#2E2C29] bg-[#111111]">
+      <header className="sticky top-0 z-20 h-[72px] border-b border-[#E4DFD6] bg-[#F9F7F3]/95 backdrop-blur-md">
         <div className="mx-auto flex h-full max-w-[1360px] items-center justify-between px-5 sm:px-10 lg:px-16">
-          <span className="font-editorial text-[17px] font-normal uppercase tracking-[0.14em] text-[#F2EFE9]">
+          <span className="font-display-sans text-[15px] sm:text-[16px] font-medium uppercase tracking-[0.18em] text-[#1A1918]">
             ARYAN HOTEL
           </span>
           <button
             type="button"
             onClick={onClose}
-            className="cursor-pointer text-[13px] text-[#9E9A93] transition-colors duration-300 hover:text-[#F2EFE9]"
+            className="cursor-pointer text-[13px] font-medium text-[#64605A] transition-colors duration-200 hover:text-[#1A1918]"
           >
             &larr; Back to Suites
           </button>
@@ -104,19 +104,19 @@ export function RoomDetailModal({
 
       <div className="mx-auto max-w-[1360px] px-5 sm:px-10 lg:px-16 pt-8 pb-28 sm:pb-24">
         {/* Quiet Breadcrumb */}
-        <p className="text-[12px] tracking-[0.02em] text-[#6B6760]">
+        <p className="text-[12px] tracking-[0.02em] text-[#8F8A82]">
           <button
             type="button"
             onClick={onClose}
-            className="cursor-pointer hover:text-[#9E9A93] transition-colors"
+            className="cursor-pointer hover:text-[#1A1918] transition-colors"
           >
             Stays
           </button>{" "}
-          / <span className="text-[#9E9A93]">{active.name}</span>
+          / <span className="text-[#64605A]">{active.name}</span>
         </p>
 
-        {/* Borderless Wide Architectural Photograph */}
-        <div className="mt-6 relative aspect-[16/9] max-h-[540px] w-full overflow-hidden bg-[#181817]">
+        {/* Wide Architectural Photograph */}
+        <div className="mt-6 relative aspect-[16/9] max-h-[540px] w-full overflow-hidden rounded-[4px] bg-[#ECE7DF]">
           <Image
             src={active.image}
             alt={active.name}
@@ -127,29 +127,32 @@ export function RoomDetailModal({
           />
         </div>
 
-        {/* Two-Column Content Layout (62% Left / 38% Right, 64px gap) */}
+        {/* Two-Column Content Layout (62% Left / 38% Right) */}
         <div className="mt-12 sm:mt-16 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
           {/* Left Narrative & Hairline Spec Table */}
           <div className="lg:col-span-7">
-            <h1 className="font-editorial text-[clamp(2.2rem,4vw,3.4rem)] font-normal leading-[1.08] tracking-[-0.02em] text-[#F2EFE9]">
+            <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-[#8E714F]">
+              {active.specLine}
+            </p>
+            <h1 className="mt-2.5 font-display-sans text-[clamp(2rem,3.6vw,3rem)] font-light leading-[1.1] tracking-[-0.025em] text-[#1A1918]">
               {active.name}
             </h1>
 
-            <p className="mt-6 max-w-[52ch] text-[15px] sm:text-[16px] leading-[1.65] text-[#9E9A93]">
+            <p className="mt-6 max-w-[52ch] text-[15px] sm:text-[16px] leading-[1.65] text-[#64605A]">
               {active.narrative}
             </p>
 
-            {/* Hairline-Ruled Specification List (Zero Icons / Zero Boxes) */}
-            <dl className="mt-12 divide-y divide-[#2E2C29] border-y border-[#2E2C29]">
+            {/* Hairline-Ruled Specification List */}
+            <dl className="mt-10 divide-y divide-[#E4DFD6] border-y border-[#E4DFD6]">
               {specs.map((row) => (
                 <div
                   key={row.label}
                   className="grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 py-5"
                 >
-                  <dt className="sm:col-span-4 text-[12px] tracking-[0.04em] text-[#9E9A93]">
+                  <dt className="sm:col-span-4 text-[12px] uppercase tracking-[0.06em] text-[#8E714F]">
                     {row.label}
                   </dt>
-                  <dd className="sm:col-span-8 text-[14px] text-[#F2EFE9]">
+                  <dd className="sm:col-span-8 text-[14px] text-[#1A1918]">
                     {row.value}
                   </dd>
                 </div>
@@ -157,55 +160,57 @@ export function RoomDetailModal({
             </dl>
           </div>
 
-          {/* Right Sticky Tariff Summary Panel (1px border) */}
-          <aside className="lg:col-span-5 lg:sticky lg:top-[104px] border border-[#2E2C29] bg-[#181817] p-8">
-            <div className="flex items-baseline justify-between border-b border-[#2E2C29] pb-6">
+          {/* Right Sticky Tariff Summary Panel (Pure White + Subtle Border) */}
+          <aside className="lg:col-span-5 lg:sticky lg:top-[104px] rounded-[6px] border border-[#E4DFD6] bg-white p-8">
+            <div className="flex items-baseline justify-between border-b border-[#E4DFD6] pb-6">
               <div>
-                <p className="text-[11px] tracking-[0.04em] text-[#9E9A93]">
+                <p className="text-[11px] uppercase tracking-[0.06em] text-[#8F8A82]">
                   Nightly Tariff
                 </p>
-                <p className="mt-1 text-[26px] font-medium tracking-[-0.01em] text-[#F2EFE9] tabular-nums">
+                <p className="mt-1 text-[26px] font-medium tracking-[-0.01em] text-[#1A1918] tabular-nums">
                   {formatInr(active.pricePerNightInr)}
                 </p>
               </div>
-              <span className="text-[12px] text-[#6B6760]">excl. GST</span>
+              <span className="text-[12px] text-[#8F8A82]">excl. GST</span>
             </div>
 
-            <div className="py-5 border-b border-[#2E2C29] space-y-2 text-[13px] tabular-nums">
+            <div className="py-5 border-b border-[#E4DFD6] space-y-2 text-[13px] tabular-nums">
               <div className="flex justify-between">
-                <span className="text-[#9E9A93]">Dates</span>
-                <span className="text-[#F2EFE9]">
+                <span className="text-[#64605A]">Dates</span>
+                <span className="font-medium text-[#1A1918]">
                   {formatShortDate(searchQuery.checkIn)} &ndash;{" "}
                   {formatShortDate(searchQuery.checkOut)}
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#9E9A93]">Guests</span>
-                <span className="text-[#F2EFE9]">
+                <span className="text-[#64605A]">Guests</span>
+                <span className="font-medium text-[#1A1918]">
                   {searchQuery.guests}{" "}
                   {searchQuery.guests === 1 ? "Adult" : "Adults"}
                 </span>
               </div>
             </div>
 
-            <div className="py-5 border-b border-[#2E2C29] space-y-2.5 text-[13px] tabular-nums">
+            <div className="py-5 border-b border-[#E4DFD6] space-y-2.5 text-[13px] tabular-nums">
               <div className="flex justify-between">
-                <span className="text-[#9E9A93]">
+                <span className="text-[#64605A]">
                   {nights} {nights === 1 ? "Night" : "Nights"}
                 </span>
-                <span className="text-[#F2EFE9]">
+                <span className="text-[#1A1918]">
                   {formatInr(roomSubtotal)}
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#9E9A93]">Taxes &amp; GST (18%)</span>
-                <span className="text-[#F2EFE9]">{formatInr(gst)}</span>
+                <span className="text-[#64605A]">Taxes &amp; GST (18%)</span>
+                <span className="text-[#1A1918]">{formatInr(gst)}</span>
               </div>
             </div>
 
             <div className="py-6 flex items-baseline justify-between tabular-nums">
-              <span className="text-[14px] text-[#9E9A93]">Total</span>
-              <span className="text-[22px] font-medium text-[#F2EFE9]">
+              <span className="text-[14px] font-medium text-[#64605A]">
+                Total
+              </span>
+              <span className="text-[22px] font-medium text-[#1A1918]">
                 {formatInr(totalInr)}
               </span>
             </div>
@@ -216,7 +221,7 @@ export function RoomDetailModal({
                 onClose();
                 onReserve(active);
               }}
-              className="btn-primary-bone cursor-pointer w-full"
+              className="btn-primary-dark cursor-pointer w-full"
             >
               Reserve Suite
             </button>
@@ -225,12 +230,12 @@ export function RoomDetailModal({
       </div>
 
       {/* Clean Mobile Sticky Bottom Reservation Bar */}
-      <div className="lg:hidden fixed bottom-0 inset-x-0 z-30 border-t border-[#2E2C29] bg-[#181817] px-5 py-3.5 flex items-center justify-between gap-4">
+      <div className="lg:hidden fixed bottom-0 inset-x-0 z-30 border-t border-[#E4DFD6] bg-white px-5 py-3.5 flex items-center justify-between gap-4">
         <div className="tabular-nums">
-          <p className="text-[11px] text-[#9E9A93]">
+          <p className="text-[11px] text-[#64605A]">
             Total ({nights} {nights === 1 ? "night" : "nights"})
           </p>
-          <p className="text-[16px] font-medium text-[#F2EFE9]">
+          <p className="text-[16px] font-medium text-[#1A1918]">
             {formatInr(totalInr)}
           </p>
         </div>
@@ -240,7 +245,7 @@ export function RoomDetailModal({
             onClose();
             onReserve(active);
           }}
-          className="btn-primary-bone cursor-pointer px-6 py-3"
+          className="btn-primary-dark cursor-pointer px-6 py-3"
         >
           Reserve Suite
         </button>
@@ -301,7 +306,7 @@ export function ReservationModal({
     setTimeout(() => {
       setClosing(false);
       onClose();
-    }, 350);
+    }, 280);
   }, [onClose]);
 
   useEffect(() => {
@@ -355,20 +360,20 @@ export function ReservationModal({
       aria-modal="true"
       aria-label="Complete Reservation at Aryan Hotel"
       data-lenis-prevent
-      className={`overlay-screen fixed inset-0 z-50 overflow-y-auto bg-[#111111] text-[#F2EFE9] ${
+      className={`overlay-screen fixed inset-0 z-50 overflow-y-auto bg-[#F9F7F3] text-[#1A1918] ${
         isOpen ? "is-open" : ""
       } ${closing ? "is-closing" : ""}`}
     >
       {/* Distraction-Free Checkout Header */}
-      <header className="sticky top-0 z-20 h-[72px] border-b border-[#2E2C29] bg-[#111111]">
+      <header className="sticky top-0 z-20 h-[72px] border-b border-[#E4DFD6] bg-[#F9F7F3]/95 backdrop-blur-md">
         <div className="mx-auto flex h-full max-w-[1360px] items-center justify-between px-5 sm:px-10 lg:px-16">
-          <span className="font-editorial text-[17px] font-normal uppercase tracking-[0.14em] text-[#F2EFE9]">
+          <span className="font-display-sans text-[15px] sm:text-[16px] font-medium uppercase tracking-[0.18em] text-[#1A1918]">
             ARYAN HOTEL
           </span>
           <button
             type="button"
             onClick={handleClose}
-            className="cursor-pointer text-[13px] text-[#9E9A93] transition-colors duration-300 hover:text-[#F2EFE9]"
+            className="cursor-pointer text-[13px] font-medium text-[#64605A] transition-colors duration-200 hover:text-[#1A1918]"
           >
             &larr; Return to Suite
           </button>
@@ -377,34 +382,34 @@ export function ReservationModal({
 
       <div className="mx-auto max-w-[1360px] px-5 sm:px-10 lg:px-16 py-12 sm:py-16">
         {confirmedCode ? (
-          <div className="mx-auto max-w-2xl border border-[#2E2C29] bg-[#181817] p-8 sm:p-12">
-            <p className="text-[11px] uppercase tracking-[0.06em] text-[#9E9A93] tabular-nums">
+          <div className="mx-auto max-w-2xl rounded-[6px] border border-[#E4DFD6] bg-white p-8 sm:p-12">
+            <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-[#8E714F] tabular-nums">
               Confirmation Reference &middot; {confirmedCode}
             </p>
-            <h1 className="mt-4 font-editorial text-[32px] sm:text-[40px] font-normal leading-[1.1] tracking-[-0.02em] text-[#F2EFE9]">
+            <h1 className="mt-3 font-display-sans text-[28px] sm:text-[34px] font-light leading-[1.12] tracking-[-0.02em] text-[#1A1918]">
               We look forward to welcoming you, {guestName}.
             </h1>
-            <p className="mt-4 text-[15px] leading-[1.65] text-[#9E9A93]">
+            <p className="mt-4 text-[15px] leading-[1.65] text-[#64605A]">
               Your stay in {activeSuite.name} has been confirmed. A complete
               itinerary has been prepared for {guestEmail}.
             </p>
 
-            <dl className="mt-8 divide-y divide-[#2E2C29] border-y border-[#2E2C29] text-[13px] tabular-nums">
+            <dl className="mt-8 divide-y divide-[#E4DFD6] border-y border-[#E4DFD6] text-[13px] tabular-nums">
               <div className="py-4 flex justify-between">
-                <dt className="text-[#9E9A93]">Check-in</dt>
-                <dd className="text-[#F2EFE9]">
+                <dt className="text-[#64605A]">Check-in</dt>
+                <dd className="font-medium text-[#1A1918]">
                   {formatShortDate(searchQuery.checkIn)} &middot; 2:00 PM
                 </dd>
               </div>
               <div className="py-4 flex justify-between">
-                <dt className="text-[#9E9A93]">Check-out</dt>
-                <dd className="text-[#F2EFE9]">
+                <dt className="text-[#64605A]">Check-out</dt>
+                <dd className="font-medium text-[#1A1918]">
                   {formatShortDate(searchQuery.checkOut)} &middot; 12:00 PM
                 </dd>
               </div>
               <div className="py-4 flex justify-between">
-                <dt className="text-[#9E9A93]">Total (incl. 18% GST)</dt>
-                <dd className="text-[16px] font-medium text-[#F2EFE9]">
+                <dt className="text-[#64605A]">Total (incl. 18% GST)</dt>
+                <dd className="text-[16px] font-medium text-[#1A1918]">
                   {formatInr(totalInr)}
                 </dd>
               </div>
@@ -414,7 +419,7 @@ export function ReservationModal({
               <button
                 type="button"
                 onClick={handleClose}
-                className="btn-primary-bone cursor-pointer"
+                className="btn-primary-dark cursor-pointer"
               >
                 Return to Property
               </button>
@@ -430,21 +435,21 @@ export function ReservationModal({
               className="lg:col-span-7 space-y-12"
             >
               <div>
-                <h1 className="font-editorial text-[clamp(2rem,3.6vw,3rem)] font-normal leading-[1.1] tracking-[-0.02em] text-[#F2EFE9]">
+                <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-[#8E714F]">
+                  Direct Booking &middot; Mumbai
+                </p>
+                <h1 className="mt-2 font-display-sans text-[clamp(1.85rem,3.4vw,2.75rem)] font-light leading-[1.12] tracking-[-0.025em] text-[#1A1918]">
                   Complete Reservation
                 </h1>
-                <p className="mt-2 text-[14px] text-[#9E9A93]">
-                  Direct booking at Aryan Hotel, Mumbai.
-                </p>
               </div>
 
               {/* Suite & Date Selector */}
               <div className="space-y-6">
-                <p className="text-[11px] uppercase tracking-[0.06em] text-[#9E9A93]">
+                <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-[#8E714F]">
                   Suite Selection &amp; Dates
                 </p>
 
-                <div className="divide-y divide-[#2E2C29] border-y border-[#2E2C29]">
+                <div className="divide-y divide-[#E4DFD6] border-y border-[#E4DFD6] bg-white">
                   {SUITES.map((suite) => {
                     const selected = suite.id === activeSuite.id;
                     return (
@@ -452,21 +457,21 @@ export function ReservationModal({
                         key={suite.id}
                         type="button"
                         onClick={() => setSelectedRoomId(suite.id)}
-                        className={`cursor-pointer w-full flex items-center justify-between gap-4 px-4 py-4 text-left transition-colors duration-300 ${
+                        className={`cursor-pointer w-full flex items-center justify-between gap-4 px-5 py-4 text-left transition-colors duration-200 ${
                           selected
-                            ? "bg-[#1F1E1C] text-[#F2EFE9]"
-                            : "bg-transparent text-[#9E9A93] hover:bg-[#181817] hover:text-[#F2EFE9]"
+                            ? "bg-[#F2EFE9] text-[#1A1918]"
+                            : "bg-white text-[#64605A] hover:bg-[#F9F7F3] hover:text-[#1A1918]"
                         }`}
                       >
                         <div>
-                          <p className="font-editorial text-[20px] font-normal text-[#F2EFE9]">
+                          <p className="font-display-sans text-[17px] font-medium text-[#1A1918]">
                             {suite.name}
                           </p>
-                          <p className="mt-0.5 text-[12px] text-[#9E9A93] tabular-nums">
+                          <p className="mt-0.5 text-[12px] text-[#64605A] tabular-nums">
                             {suite.specLine}
                           </p>
                         </div>
-                        <span className="text-[14px] text-[#F2EFE9] tabular-nums shrink-0">
+                        <span className="text-[14px] font-medium text-[#1A1918] tabular-nums shrink-0">
                           {formatInr(suite.pricePerNightInr)} / night
                         </span>
                       </button>
@@ -476,7 +481,7 @@ export function ReservationModal({
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-2">
                   <label className="block">
-                    <span className="block text-[11px] uppercase tracking-[0.04em] text-[#9E9A93]">
+                    <span className="block text-[11px] uppercase tracking-[0.06em] text-[#64605A]">
                       Check-in
                     </span>
                     <input
@@ -494,7 +499,7 @@ export function ReservationModal({
                   </label>
 
                   <label className="block">
-                    <span className="block text-[11px] uppercase tracking-[0.04em] text-[#9E9A93]">
+                    <span className="block text-[11px] uppercase tracking-[0.06em] text-[#64605A]">
                       Check-out
                     </span>
                     <input
@@ -512,7 +517,7 @@ export function ReservationModal({
                   </label>
 
                   <label className="block">
-                    <span className="block text-[11px] uppercase tracking-[0.04em] text-[#9E9A93]">
+                    <span className="block text-[11px] uppercase tracking-[0.06em] text-[#64605A]">
                       Guests
                     </span>
                     <select
@@ -523,10 +528,10 @@ export function ReservationModal({
                           guests: Number(e.target.value),
                         })
                       }
-                      className="input-underline cursor-pointer bg-[#111111] text-[14px] tabular-nums"
+                      className="input-underline cursor-pointer bg-[#F9F7F3] text-[14px] tabular-nums"
                     >
                       {[1, 2, 3, 4].map((n) => (
-                        <option key={n} value={n} className="bg-[#181817]">
+                        <option key={n} value={n} className="bg-white">
                           {n} {n === 1 ? "Adult" : "Adults"}
                         </option>
                       ))}
@@ -537,7 +542,7 @@ export function ReservationModal({
 
               {/* GUEST DETAILS (Underline-only inputs) */}
               <div className="space-y-6">
-                <p className="text-[11px] uppercase tracking-[0.06em] text-[#9E9A93]">
+                <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-[#8E714F]">
                   Guest Details
                 </p>
 
@@ -545,14 +550,14 @@ export function ReservationModal({
                   <div>
                     <label
                       htmlFor="res-name"
-                      className="block text-[11px] tracking-[0.04em] text-[#9E9A93]"
+                      className="block text-[11px] tracking-[0.04em] text-[#64605A]"
                     >
                       Full Name *
                     </label>
                     <input
                       id="res-name"
                       type="text"
-                      placeholder="Vikramaditya Singh"
+                      placeholder="Aarav Mehta"
                       value={guestName}
                       onChange={(e) => {
                         setGuestName(e.target.value);
@@ -561,7 +566,7 @@ export function ReservationModal({
                       className="input-underline"
                     />
                     {nameError && (
-                      <p className="mt-1.5 text-[12px] text-[#E5A99B]">
+                      <p className="mt-1.5 text-[12px] text-[#B43C32]">
                         Please enter your full name.
                       </p>
                     )}
@@ -570,7 +575,7 @@ export function ReservationModal({
                   <div>
                     <label
                       htmlFor="res-email"
-                      className="block text-[11px] tracking-[0.04em] text-[#9E9A93]"
+                      className="block text-[11px] tracking-[0.04em] text-[#64605A]"
                     >
                       Email Address *
                     </label>
@@ -586,7 +591,7 @@ export function ReservationModal({
                       className="input-underline"
                     />
                     {emailError && (
-                      <p className="mt-1.5 text-[12px] text-[#E5A99B]">
+                      <p className="mt-1.5 text-[12px] text-[#B43C32]">
                         Please enter a valid email address.
                       </p>
                     )}
@@ -597,7 +602,7 @@ export function ReservationModal({
                   <div>
                     <label
                       htmlFor="res-phone"
-                      className="block text-[11px] tracking-[0.04em] text-[#9E9A93]"
+                      className="block text-[11px] tracking-[0.04em] text-[#64605A]"
                     >
                       Phone (+91)
                     </label>
@@ -614,14 +619,14 @@ export function ReservationModal({
                   <div>
                     <label
                       htmlFor="res-notes"
-                      className="block text-[11px] tracking-[0.04em] text-[#9E9A93]"
+                      className="block text-[11px] tracking-[0.04em] text-[#64605A]"
                     >
                       Special Requests
                     </label>
                     <input
                       id="res-notes"
                       type="text"
-                      placeholder="Jetty arrival time, dietary notes"
+                      placeholder="Chauffeur arrival time, dietary notes"
                       value={specialRequest}
                       onChange={(e) => setSpecialRequest(e.target.value)}
                       className="input-underline"
@@ -630,16 +635,16 @@ export function ReservationModal({
                 </div>
               </div>
 
-              {/* PAYMENT METHOD (Flat hairline segmented tabs + underline inputs) */}
+              {/* PAYMENT METHOD */}
               <div className="space-y-6">
-                <p className="text-[11px] uppercase tracking-[0.06em] text-[#9E9A93]">
+                <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-[#8E714F]">
                   Payment Method
                 </p>
 
                 <div
                   role="tablist"
                   aria-label="Payment method"
-                  className="grid grid-cols-3 border border-[#2E2C29] divide-x divide-[#2E2C29]"
+                  className="grid grid-cols-3 rounded-[4px] border border-[#E4DFD6] divide-x divide-[#E4DFD6] bg-white overflow-hidden"
                 >
                   {[
                     { id: "upi" as const, label: "UPI" },
@@ -654,10 +659,10 @@ export function ReservationModal({
                         role="tab"
                         aria-selected={active}
                         onClick={() => setPaymentMethod(tab.id)}
-                        className={`cursor-pointer py-3.5 px-2 text-[12px] sm:text-[13px] transition-colors duration-300 border-t-2 ${
+                        className={`cursor-pointer py-3.5 px-2 text-[12px] sm:text-[13px] transition-colors duration-200 border-t-2 ${
                           active
-                            ? "border-t-[#F2EFE9] bg-[#181817] text-[#F2EFE9] font-medium"
-                            : "border-t-transparent bg-transparent text-[#9E9A93] hover:text-[#F2EFE9]"
+                            ? "border-t-[#1A1918] bg-[#F2EFE9] text-[#1A1918] font-medium"
+                            : "border-t-transparent bg-white text-[#64605A] hover:text-[#1A1918]"
                         }`}
                       >
                         {tab.label}
@@ -670,7 +675,7 @@ export function ReservationModal({
                   <div>
                     <label
                       htmlFor="pay-upi"
-                      className="block text-[11px] tracking-[0.04em] text-[#9E9A93]"
+                      className="block text-[11px] tracking-[0.04em] text-[#64605A]"
                     >
                       UPI ID / VPA
                     </label>
@@ -690,7 +695,7 @@ export function ReservationModal({
                     <div>
                       <label
                         htmlFor="pay-card"
-                        className="block text-[11px] tracking-[0.04em] text-[#9E9A93]"
+                        className="block text-[11px] tracking-[0.04em] text-[#64605A]"
                       >
                         Card Number
                       </label>
@@ -706,7 +711,7 @@ export function ReservationModal({
                     <div>
                       <label
                         htmlFor="pay-exp"
-                        className="block text-[11px] tracking-[0.04em] text-[#9E9A93]"
+                        className="block text-[11px] tracking-[0.04em] text-[#64605A]"
                       >
                         Expiry (MM / YY)
                       </label>
@@ -726,7 +731,7 @@ export function ReservationModal({
                   <div>
                     <label
                       htmlFor="pay-bank"
-                      className="block text-[11px] tracking-[0.04em] text-[#9E9A93]"
+                      className="block text-[11px] tracking-[0.04em] text-[#64605A]"
                     >
                       Select Bank
                     </label>
@@ -734,18 +739,18 @@ export function ReservationModal({
                       id="pay-bank"
                       value={bankName}
                       onChange={(e) => setBankName(e.target.value)}
-                      className="input-underline cursor-pointer bg-[#111111]"
+                      className="input-underline cursor-pointer bg-[#F9F7F3]"
                     >
-                      <option value="HDFC Bank" className="bg-[#181817]">
+                      <option value="HDFC Bank" className="bg-white">
                         HDFC Bank
                       </option>
-                      <option value="ICICI Bank" className="bg-[#181817]">
+                      <option value="ICICI Bank" className="bg-white">
                         ICICI Bank
                       </option>
-                      <option value="State Bank of India" className="bg-[#181817]">
+                      <option value="State Bank of India" className="bg-white">
                         State Bank of India
                       </option>
-                      <option value="Axis Bank" className="bg-[#181817]">
+                      <option value="Axis Bank" className="bg-white">
                         Axis Bank
                       </option>
                     </select>
@@ -754,15 +759,18 @@ export function ReservationModal({
               </div>
 
               <div className="lg:hidden">
-                <button type="submit" className="btn-primary-bone cursor-pointer w-full">
+                <button
+                  type="submit"
+                  className="btn-primary-dark cursor-pointer w-full"
+                >
                   Confirm Reservation &middot; {formatInr(totalInr)}
                 </button>
               </div>
             </form>
 
             {/* Right Sticky Stay Summary (42% / 5 cols) */}
-            <aside className="lg:col-span-5 lg:sticky lg:top-[104px] border border-[#2E2C29] bg-[#181817]">
-              <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#111111]">
+            <aside className="lg:col-span-5 lg:sticky lg:top-[104px] rounded-[6px] border border-[#E4DFD6] bg-white overflow-hidden">
+              <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#ECE7DF]">
                 <Image
                   src={activeSuite.image}
                   alt={activeSuite.name}
@@ -773,10 +781,10 @@ export function ReservationModal({
               </div>
 
               <div className="p-8">
-                <h2 className="font-editorial text-[26px] font-normal text-[#F2EFE9]">
+                <h2 className="font-display-sans text-[22px] font-medium text-[#1A1918]">
                   {activeSuite.name}
                 </h2>
-                <p className="mt-1.5 text-[12px] text-[#9E9A93] tabular-nums">
+                <p className="mt-1.5 text-[12px] text-[#64605A] tabular-nums">
                   {formatShortDate(searchQuery.checkIn)} &ndash;{" "}
                   {formatShortDate(searchQuery.checkOut)} ({nights}{" "}
                   {nights === 1 ? "Night" : "Nights"}) &middot;{" "}
@@ -784,39 +792,41 @@ export function ReservationModal({
                   {searchQuery.guests === 1 ? "Adult" : "Adults"}
                 </p>
 
-                <div className="mt-6 pt-5 border-t border-[#2E2C29] space-y-3 text-[13px] tabular-nums">
+                <div className="mt-6 pt-5 border-t border-[#E4DFD6] space-y-3 text-[13px] tabular-nums">
                   <div className="flex justify-between">
-                    <span className="text-[#9E9A93]">
+                    <span className="text-[#64605A]">
                       Suite Tariff ({nights}{" "}
                       {nights === 1 ? "night" : "nights"})
                     </span>
-                    <span className="text-[#F2EFE9]">
+                    <span className="text-[#1A1918]">
                       {formatInr(roomSubtotal)}
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-[#9E9A93]">
+                    <span className="text-[#64605A]">
                       Taxes &amp; GST (18%)
                     </span>
-                    <span className="text-[#F2EFE9]">{formatInr(gst)}</span>
+                    <span className="text-[#1A1918]">{formatInr(gst)}</span>
                   </div>
                 </div>
 
-                <div className="mt-5 pt-5 border-t border-[#2E2C29] flex items-baseline justify-between tabular-nums">
-                  <span className="text-[14px] text-[#9E9A93]">Total</span>
-                  <span className="text-[22px] font-medium text-[#F2EFE9]">
+                <div className="mt-5 pt-5 border-t border-[#E4DFD6] flex items-baseline justify-between tabular-nums">
+                  <span className="text-[14px] font-medium text-[#64605A]">
+                    Total
+                  </span>
+                  <span className="text-[22px] font-medium text-[#1A1918]">
                     {formatInr(totalInr)}
                   </span>
                 </div>
 
-                <p className="mt-5 text-[12px] leading-[1.6] text-[#6B6760]">
+                <p className="mt-5 text-[12px] leading-[1.6] text-[#8F8A82]">
                   Complimentary cancellation up to 7 days prior to check-in.
                 </p>
 
                 <button
                   type="submit"
                   form="reservation-checkout-form"
-                  className="hidden lg:block btn-primary-bone cursor-pointer w-full mt-6"
+                  className="hidden lg:block btn-primary-dark cursor-pointer w-full mt-6"
                 >
                   Confirm Reservation
                 </button>

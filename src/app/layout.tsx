@@ -1,13 +1,12 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Inter } from "next/font/google";
+import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 
-const cormorant = Cormorant_Garamond({
-  variable: "--font-serif",
+const plusJakarta = Plus_Jakarta_Sans({
+  variable: "--font-display",
   subsets: ["latin"],
-  weight: ["400", "500"],
-  style: ["normal", "italic"],
+  weight: ["300", "400", "500", "600"],
   display: "swap",
 });
 
@@ -32,10 +31,10 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      data-theme="dark"
-      className={`${cormorant.variable} ${inter.variable} h-full antialiased`}
+      data-theme="light"
+      className={`${plusJakarta.variable} ${inter.variable} h-full antialiased`}
     >
-      <body className="min-h-full bg-[#111111] text-[#F2EFE9] font-sans text-[15px] sm:text-[16px] leading-[1.65] selection:bg-[#F2EFE9]/15 selection:text-[#F2EFE9]">
+      <body className="min-h-full bg-[#F9F7F3] text-[#1A1918] font-sans text-[15px] sm:text-[16px] leading-[1.65] selection:bg-[#1A1918]/10 selection:text-[#1A1918]">
         {children}
       </body>
     </html>
